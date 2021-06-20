@@ -13,6 +13,24 @@ public class MileageFeeController {
         return calc.mileageCharge(miles);
     }
 }
+----------------------------------------------------
+@Service
+public class MileageFeeCalculator {
+
+    @Autowired
+    private MileageRateService rateService; // <--- should be autowired, is null
+
+    public float mileageCharge(final int miles) {
+        return (miles * rateService.ratePerMile()); // <--- throws NPE
+    }
+}
+----------------------------------------------------
+@Service
+public class MileageRateService {
+    public float ratePerMile() {
+        return 0.565f;
+    }
+}
 ```
 
 
