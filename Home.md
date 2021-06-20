@@ -1,2 +1,11 @@
 ## Catogories of Bug Patterns
 * [Bad Practice](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice)
+* [Correctness](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness)
+* [Experimental](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Experimental)
+* [Internationalization](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Internationalization)
+* [Malicious Code Vulnerability](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/MaliciousCodeVulnerability)
+* [Multithreaded Correctness](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/MultithreadedCorrectness)
+* [Bogus Random Noise](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BogusRandomNoise)
+* [Performance](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Performance)
+* [Security](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Security)
+* [Dodgy Code](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/DodgyCode)
