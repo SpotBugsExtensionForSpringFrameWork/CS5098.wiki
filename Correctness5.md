@@ -1,3 +1,4 @@
+## Description
 One of three forms (Java, XML, Annotation-based) must exist for Spring configuration.
 
 ```java
@@ -15,7 +16,7 @@ public class AccountConfig {
     return new AccountRepository();
   }
 }
-====================================================================================
+--------------------------------------------------------------------
 //Annotation-Based Configuration 
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -26,11 +27,21 @@ public class AccountConfig {
     http://www.springframework.org/schema/context
     http://www.springframework.org/schema/context/spring-context.xsd">
   
-  <context:annotation-config/>
-  <context:component-scan base-package="com.baeldung.applicationcontext"/>
+  <context:annotation-config/> // enables annotation-based mappings
+  <context:component-scan base-package="com.baeldung.applicationcontext"/> // tells Spring where to look for annotated classes
 
 </beans>
-====================================================================================
+
+@Component
+public class UserService {
+  // user service code
+}
+
+ApplicationContext context = new ClassPathXmlApplicationContext("applicationcontext/user-bean-config.xml");
+UserService userService = context.getBean(UserService.class);
+assertNotNull(userService);
+
+--------------------------------------------------------------------
 //XML-Based Configuration
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
