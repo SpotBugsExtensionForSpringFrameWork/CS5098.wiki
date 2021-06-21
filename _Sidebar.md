@@ -1,6 +1,6 @@
 # Categories
-## [Bad Practice](BadPractice)
-## [Correctness](Correctness)
-## [Performance](Performance)
-## [MultithreadedCorrectness](MultithreadedCorrectness)
-## [Security](Security)
+### [Bad Practice](BadPractice)
+### [Correctness](Correctness)
+### [Performance](Performance)
+### [MultithreadedCorrectness](MultithreadedCorrectness)
+### [Security](Security)
