@@ -53,6 +53,8 @@ public class Sample {
 
 - [Baeldung - Injecting a Value in a Static Field in Spring](https://www.baeldung.com/spring-inject-static-field)
 - [Stack Overflow - Spring: How to inject a value to static field?](https://stackoverflow.com/questions/7253694/spring-how-to-inject-a-value-to-static-field)
+- [Baeldung - Spring PostConstruct and PreDestroy Annotations](https://www.baeldung.com/spring-postconstruct-predestroy)
+
 
 
 
