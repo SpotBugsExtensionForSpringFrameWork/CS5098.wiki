@@ -39,4 +39,4 @@ public class ShoeRepository implements InventoryRepository {
 
 
 ## Reference List
-[]()
+[baeldung - spring unsatisfied dependency](https://www.baeldung.com/spring-unsatisfied-dependency)
