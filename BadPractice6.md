@@ -24,6 +24,7 @@ ResponseStatusException(
 
 Example
 ```java
+// Example 1
 @GetMapping("/actor/{id}")
 public String getActorName(@PathVariable("id") int id) {
     try {
@@ -33,7 +34,7 @@ public String getActorName(@PathVariable("id") int id) {
           HttpStatus.NOT_FOUND, "Actor Not Found", ex); 
     }
 }
-----------------------------------------------------
+
 // Client-side result
 $ curl -i -s -X GET http://localhost:8081/actor/8
 HTTP/1.1 404
@@ -47,6 +48,33 @@ Date: Sat, 26 Dec 2020 19:38:09 GMT
     "error": "Not Found",
     "message": "",
     "path": "/actor/8"
+}
+
+----------------------------------------------------
+// Example 2
+@PutMapping("/actor/{id}/{name}")
+public String updateActorName(
+  @PathVariable("id") int id, 
+  @PathVariable("name") String name) {
+ 
+    try {
+        return actorService.updateActor(id, name);
+    } catch (ActorNotFoundException ex) {
+        throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST, "Provide correct Actor Id", ex);
+    }
+}
+
+// Client-side result
+$ curl -i -s -X PUT http://localhost:8081/actor/8/BradPitt
+HTTP/1.1 400
+...
+{
+    "timestamp": "2018-02-01T04:28:32.917+0000",
+    "status": 400,
+    "error": "Bad Request",
+    "message": "Provide correct Actor Id",
+    "path": "/actor/8/BradPitt"
 }
 ```
 
