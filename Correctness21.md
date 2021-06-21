@@ -1,5 +1,4 @@
-# (Suitable) Bug Name 
-
+Bug name: Bad SQL Grammar
 
 ## Description
 thrown when attempting to run a query with invalid SQL:
