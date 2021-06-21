@@ -10,9 +10,6 @@ public class DressRepository implements InventoryRepository {
 }
 ```
 
-## Reasons
-
-
 ## Solutions
 
 ```java
