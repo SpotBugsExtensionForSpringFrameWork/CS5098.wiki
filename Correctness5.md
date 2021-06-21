@@ -1,4 +1,3 @@
-[baeldung](https://www.baeldung.com/spring-application-context)
 One of three forms (Java, XML, Annotation-based) must exist for Spring configuration.
 
 ```java
@@ -47,6 +46,9 @@ public class AccountConfig {
   <bean id="accountRepository" class="com.baeldung.applicationcontext.AccountRepository" />
 </beans>
 ```
+## Reference List
+https://www.baeldung.com/spring-application-context
+
 
 
 
