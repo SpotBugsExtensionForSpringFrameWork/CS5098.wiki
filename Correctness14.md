@@ -31,7 +31,7 @@ Spring wasn't instructed to wire a ShoeRepository bean and add it to the applica
 
 
 ## Solutions
-Write `@Repository`
+add `@Repository`
 
 ## Reference List
 [baeldung - spring unsatisfied dependency](https://www.baeldung.com/spring-unsatisfied-dependency)
