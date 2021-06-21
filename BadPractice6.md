@@ -1,7 +1,7 @@
 Bug name:
 
 ## Description
-It creates tight coupling. All exceptions of type ActorNotFoundException will generate the same error message and status code in the response.
+We can use the @ResponseStatus annotation to set the status and reason in our HTTP response, BUT it creates tight coupling. All exceptions of type ActorNotFoundException will generate the same error message and status code in the response.
 ```java
 @ResponseStatus(code = HttpStatus.NOT_FOUND, reason = "Actor Not Found")
 public class ActorNotFoundException extends Exception {
