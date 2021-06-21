@@ -4,13 +4,13 @@
 [link](https://stackoverflow.com/questions/97197/what-is-the-n1-selects-problem-in-orm-object-relational-mapping/97253)
 [link](https://stackoverflow.com/questions/32453989/what-is-the-solution-for-the-n1-issue-in-jpa-and-hibernate)
 
-#What is it?
+# What is it?
 The N+1 query problem happens when the data access framework executed N additional SQL statements to fetch the same data that could have been retrieved when executing the primary SQL query.
 
-#Why does it happen?
+# Why does it happen?
 
 
 
-#Solution?
+# Solution?
 
 
