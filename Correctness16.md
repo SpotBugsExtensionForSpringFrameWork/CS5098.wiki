@@ -47,6 +47,49 @@ public class SpringBootBeanDefinitionOverrideExceptionIntegrationTest {
 
 
 ## Solutions
+```java
+// Solution 1
+@Bean
+public TestBean1 testBean1() { // not duplicate name
+    return new TestBean1(); 
+}
+
+@Bean
+public TestBean2 testBean2() { // not duplicate name
+    return new TestBean2();
+}
+------------------------------------------------------------
+// Solution 1
+@Bean("testBean1") // like this
+public TestBean1 testBean() {
+    return new TestBean1();
+}
+
+@Bean("testBean2") // like this
+public TestBean1 testBean() {
+    return new TestBean2();
+}
+------------------------------------------------------------
+// Solution 3
+@Component("testBean1") // class level definition
+class TestBean1 {
+
+    private String name;
+
+    // standard getters and setters
+
+}
+================================================
+@Component("testBean2") // class level definition
+class TestBean2 {
+
+    private String name;
+
+    // standard getters and setters
+
+}
+
+```
 
 
 ## Reference List
