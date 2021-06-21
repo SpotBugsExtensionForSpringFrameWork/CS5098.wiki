@@ -1,6 +1,5 @@
 ## Description
-Could Not Resolve Placeholder <br>
-Assummed that 'some.property' is not defined.
+Could Not Resolve Placeholder - assummed that 'some.property' is not defined.
 ```java
 ... value="${some.property}" ... // error
 ------------------------------------------------
