@@ -4,7 +4,7 @@
 ## What is it?
 @OneToMany (maybe) should define mappedBy and @ManyToOne should be defined 
 
-```
+```java
 @Entity
 public class UserDetails {
 
@@ -58,7 +58,11 @@ private BigDecimal price;
 
 
 ## Solution
-
+```java
+@ManyToOne
+@JoinColumn(name = 'id_details_offer')
+private DetailsOffer detailsOffer;
+```
 
 
 
