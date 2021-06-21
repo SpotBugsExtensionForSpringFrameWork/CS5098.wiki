@@ -15,6 +15,30 @@ Because Spring doesn't support `@Value` on static fields.
 
 ### Reasons
 
+```java
+	private InjectionMetadata buildAutowiringMetadata(final Class<?> clazz) {
+		
+			ReflectionUtils.doWithLocalFields(targetClass, new ReflectionUtils.FieldCallback() {
+				@Override
+				public void doWith(Field field) throws IllegalArgumentException, IllegalAccessException {
+					AnnotationAttributes ann = findAutowiredAnnotation(field);
+					if (ann != null) {
+						if (Modifier.isStatic(field.getModifiers())) {
+							if (logger.isWarnEnabled()) {
+								logger.warn("Autowired annotation is not supported on static fields: " + field);
+							}
+							return;
+						}
+						boolean required = determineRequiredStatus(ann);
+						currElements.add(new AutowiredFieldElement(field, required));
+					}
+				}
+			});
+ 
+			
+        ... ...
+	}
+```
 
 ### Solution
 
