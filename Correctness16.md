@@ -92,7 +92,7 @@ class TestBean2 {
 // if the 3rd party library has same bean name,
 // Solution 4
 spring.main.allow-bean-definition-overriding=true
-
+// but allowing bean overriding can produce unexpected behavior unless we know the dependency hierarchy of our beans well enough.
 ```
 
 
