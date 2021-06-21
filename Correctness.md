@@ -21,4 +21,6 @@
 * [ BadSqlGrammarException #JPA #Hibernate #Spring Data  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness21) 
 * [ @ManyToOne @OneToMany Relationships #JPA @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness4) 
 * [ HTTP element should be defined if we use Spring security #Spring Security @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness22) 
+* [ LazyInitializationException #JPA @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness23) 
+
 
