@@ -26,4 +26,4 @@ public void whenInvalidEntityIsCreated_thenDataException() {
 
 
 ## Reference List
-[]()
+[baeldung](https://www.baeldung.com/spring-dataIntegrityviolationexception#cause-2)
