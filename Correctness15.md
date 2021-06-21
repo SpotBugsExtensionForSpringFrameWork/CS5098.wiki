@@ -4,7 +4,7 @@
 ## Description
 
 ```java
-//이 클래스 추가한다고 가정 -> UnsatisfiedDependencyException 에러 
+// UnsatisfiedDependencyException occur
 @Repository
 public class DressRepository implements InventoryRepository { 
 }
