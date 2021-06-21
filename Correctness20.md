@@ -13,7 +13,7 @@ public void whenRetrievingMultipleColumns_thenIncorrectResultSetColumnCountExcep
 ```
 
 ## Solutions
-
+https://stackoverflow.com/questions/33008205/incorrectresultsetcolumncountexception-incorrect-column-count-expected-1-actu
 
 ## Reference List
 [baeldung - incorrect resultset column count exception](https://www.baeldung.com/nontransientdataaccessexception#1-incorrectresultsetcolumncountexception)
