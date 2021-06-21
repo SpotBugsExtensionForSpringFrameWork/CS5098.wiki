@@ -3,3 +3,4 @@
 * [BugPatternName2 @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness2) 
 * [InjectValueToStaticField @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness3) 
 * [ @ManyToOne @OneToMany Relationships @YooChul #JPA ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness4) 
+* [ Spring Configuration (Java, XML, Annotation-based) @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness5) 
