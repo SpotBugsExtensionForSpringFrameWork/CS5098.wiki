@@ -1,4 +1,4 @@
-# Categories
+# [Categories]()
 ### [Bad Practice](BadPractice)
 ### [Correctness](Correctness)
 ### [Performance](Performance)
