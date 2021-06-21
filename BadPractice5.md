@@ -1,5 +1,3 @@
-[JPA] @Enumerated better to be String @YooChul
-
 # [Topic] Error Name
 
 ## What is it?
