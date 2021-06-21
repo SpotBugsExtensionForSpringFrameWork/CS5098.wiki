@@ -19,3 +19,14 @@ public class BeanA {
 ## Solution
 - use @Primary 
 - use @Qualifier 
+
+```java
+@Component
+public class BeanA {
+    @Autowired
+    @Qualifier("beanB2") // 해결
+    private IBeanB dependency;
+    ...
+}
+
+```
