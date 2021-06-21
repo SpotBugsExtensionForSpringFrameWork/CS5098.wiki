@@ -46,6 +46,8 @@ The third is to use Constructor @Autowired For Static Field.
 
 (Need to add more)
 
+### Reason
+
 
 ### Solution
 
