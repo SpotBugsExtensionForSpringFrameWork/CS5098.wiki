@@ -1,3 +1,4 @@
+[Baeldung](https://www.baeldung.com/spring-beancreationexception)
 
 It inherits the same interface.
 ```java
@@ -14,3 +15,7 @@ public class BeanA {
     ...
 }
 ```
+
+## Solution
+- @Primary 사용
+- @Qualifier 사용
