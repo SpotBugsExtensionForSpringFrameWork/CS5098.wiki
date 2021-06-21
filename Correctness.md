@@ -12,5 +12,6 @@
 * [ CannotLoadBeanClassException @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness11) 
 * [ BeanCurrentlyInCreationException @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness12) 
 * [ Proxied Beans @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness13) 
+* [ Component Annotation Missing @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness14) 
 
 
