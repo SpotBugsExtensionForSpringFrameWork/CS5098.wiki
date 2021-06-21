@@ -21,3 +21,15 @@ public class Article {
 
 
 ## Solution
+```java
+@Entity
+public class Article {
+    @Id
+    private int id;
+
+    private String title;
+
+    @Enumerated(EnumType.STRING) // ORDINAL to STRING 
+    private Status status;
+}
+```
