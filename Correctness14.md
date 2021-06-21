@@ -6,7 +6,7 @@ Example Application
 ```java
 @Service
 public class PurchaseDeptService {
-    public PurchaseDeptService(InventoryRepository repository) { // 주입받음
+    public PurchaseDeptService(InventoryRepository repository) { // Inject
         this.repository = repository;
     }
 }
@@ -14,7 +14,7 @@ public class PurchaseDeptService {
 public interface InventoryRepository {
 }
 ===========================================================================
-@Repository
+// Not added @Repository -> UnsatisfiedDependencyException
 public class ShoeRepository implements InventoryRepository {
 }
 ===========================================================================
@@ -26,17 +26,12 @@ public class SpringDependenciesExampleApplication {
 }
 ```
 
-```java
-// No @Repository !? -> UnsatisfiedDependencyException
-public class ShoeRepository implements InventoryRepository {
-}
-```
-
 ## Reasons
+Spring wasn't instructed to wire a ShoeRepository bean and add it to the application context, hence couldn't inject it and threw the exception.
 
 
 ## Solutions
-
+Write '@Repository'
 
 ## Reference List
 [baeldung - spring unsatisfied dependency](https://www.baeldung.com/spring-unsatisfied-dependency)
