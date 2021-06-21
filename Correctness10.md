@@ -22,7 +22,7 @@ public class BeanB implements IBeanB { ... }
 public class BeanA {
     private IBeanB dependency;
 
-    public void setDependency(final IBeanB dependency) {
+    public void setDependency(final IBeanB dependency) { // add setter
         this.dependency = dependency;
     }
 }
