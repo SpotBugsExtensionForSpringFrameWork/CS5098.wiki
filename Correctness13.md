@@ -7,7 +7,7 @@ Because of this, if the bean is injected by an interface, it will be correctly w
 
 A very common reason the bean may be proxied is the Spring transactional support – namely beans that are annotated with @Transactional.
 
-For example, if ServiceA injects ServiceB, and both services are transactional, injecting by the class definition will not work:
+For example, **if** ServiceA injects ServiceB, and **both services are transactional**, **injecting by the class definition will not work**:
 
 ```java
 @Transactional
