@@ -1,4 +1,4 @@
-(baeldung)[https://www.baeldung.com/spring-application-context]
+[baeldung](https://www.baeldung.com/spring-application-context)
 One of three forms (Java, XML, Annotation-based) must exist for Spring configuration.
 
 ```java
