@@ -88,6 +88,10 @@ class TestBean2 {
     // standard getters and setters
 
 }
+------------------------------------------------------------
+// if the 3rd party library has same bean name,
+// Solution 4
+spring.main.allow-bean-definition-overriding=true
 
 ```
 
