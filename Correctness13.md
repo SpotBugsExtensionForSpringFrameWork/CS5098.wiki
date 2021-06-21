@@ -1,3 +1,4 @@
+[baeldung](https://www.baeldung.com/spring-nosuchbeandefinitionexception)
 
 ## Cause: Proxied Beans
 
