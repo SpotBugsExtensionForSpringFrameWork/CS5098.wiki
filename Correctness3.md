@@ -11,7 +11,7 @@ Injected a value from a Java properties file to a static field with Spring, the 
 private static String A_NULL_PARAMETER;
 ```
 
-Because Spring doesn't support *@Value* on static fields.
+Because Spring doesn't support `@Value` on static fields.
 
 
 
