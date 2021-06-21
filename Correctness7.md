@@ -24,7 +24,7 @@ public class BeanA {
 @Component
 public class BeanA {
     @Autowired
-    @Qualifier("beanB2") // 해결
+    @Qualifier("beanB2") // solved
     private IBeanB dependency;
     ...
 }
