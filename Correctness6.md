@@ -10,7 +10,7 @@ private String someProperty;
 
 ## Solution
 ```java
-// property must be defined
+// define a property 
 some.property=someValue
 ```
 
