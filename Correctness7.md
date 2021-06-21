@@ -17,5 +17,5 @@ public class BeanA {
 ```
 
 ## Solution
-- @Primary use
-- @Qualifier use
+- use @Primary 
+- use @Qualifier 
