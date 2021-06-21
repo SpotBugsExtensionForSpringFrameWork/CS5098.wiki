@@ -11,6 +11,6 @@
 * [ [will delete] Dodgy Code](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/DodgyCode)
 
 
-## Catogories of Bug Patterns
+## Templates 
 * [ Explanaition Template ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/template)
 
