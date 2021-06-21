@@ -12,5 +12,5 @@
 
 
 ## Templates 
-* [ Explanaition Template ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/template)
+* [ Explanation Template ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/template)
 
