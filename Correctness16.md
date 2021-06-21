@@ -59,7 +59,7 @@ public TestBean2 testBean2() { // not duplicate name
     return new TestBean2();
 }
 ------------------------------------------------------------
-// Solution 1
+// Solution 2
 @Bean("testBean1") // like this
 public TestBean1 testBean() {
     return new TestBean1();
@@ -79,7 +79,7 @@ class TestBean1 {
     // standard getters and setters
 
 }
-================================================
+
 @Component("testBean2") // class level definition
 class TestBean2 {
 
