@@ -1,0 +1,16 @@
+
+It inherits the same interface.
+```java
+@Component
+public class BeanB1 implements IBeanB { ... } 
+@Component
+public class BeanB2 implements IBeanB { ... }
+
+@Component
+public class BeanA {
+
+    @Autowired
+    private IBeanB dependency; // error
+    ...
+}
+```
