@@ -40,7 +40,8 @@ public class SpringBootBeanDefinitionOverrideExceptionIntegrationTest {
     public void whenBeanOverridingAllowed_thenTestBean2OverridesTestBean1() {
         Object testBean = applicationContext.getBean("testBean"); // Multiple testBean!!
         assertThat(testBean.getClass()).isEqualTo(TestConfiguration2.TestBean2.class);
-				// BeanDefinitionOverrideException error occur    }
+				// BeanDefinitionOverrideException error occur    
+    }
 }
 ```
 
@@ -49,4 +50,4 @@ public class SpringBootBeanDefinitionOverrideExceptionIntegrationTest {
 
 
 ## Reference List
-[]()
+[baeldung](https://www.baeldung.com/spring-boot-bean-definition-override-exception#identifying-the-beans-in-conflict)
