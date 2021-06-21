@@ -1,0 +1,19 @@
+Bug Name: Incorrect Result Set Column Count
+
+
+## Description
+This exception subclass is thrown when attempting to retrieve multiple columns from a table without creating the proper RowMapper:
+```java
+@Test(expected = IncorrectResultSetColumnCountException.class)
+public void whenRetrievingMultipleColumns_thenIncorrectResultSetColumnCountException() {
+    JdbcTemplate jdbcTemplate = new JdbcTemplate(restDataSource);
+    jdbcTemplate.execute("insert into foo(id,name) values (1,'a')");
+    jdbcTemplate.queryForList("select id,name from foo where id=1", Foo.class);
+}
+```
+
+## Solutions
+
+
+## Reference List
+[baeldung - incorrect resultset column count exception](https://www.baeldung.com/nontransientdataaccessexception#1-incorrectresultsetcolumncountexception)
