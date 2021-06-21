@@ -1,6 +1,6 @@
 ## Description
 One of three forms (Java, XML, Annotation-based) must exist for Spring configuration.
-Java-based config 
+### Java-based config 
 ```java
 @Configuration
 public class AccountConfig {
@@ -16,7 +16,7 @@ public class AccountConfig {
   }
 }
 ```
-Annotation-Based Configuration
+### Annotation-Based Configuration
 ```java
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -41,7 +41,7 @@ ApplicationContext context = new ClassPathXmlApplicationContext("applicationcont
 UserService userService = context.getBean(UserService.class);
 assertNotNull(userService);
 ```
-XML-Based Configuration
+### XML-Based Configuration
 ```java
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
