@@ -18,4 +18,4 @@
 * [ Violation of DB integrity constraint #JPA #Hibernate #Spring Data  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness17) 
 * [ PropertyValueException #JPA #Hibernate #Spring Data  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness18) 
 * [ DuplicateKeyException #JPA #Hibernate #Spring Data  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness19) 
-
+* [ IncorrectResultSetColumnCountException #JPA #Hibernate #Spring Data  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness20) 
