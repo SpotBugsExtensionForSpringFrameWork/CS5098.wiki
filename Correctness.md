@@ -6,3 +6,7 @@
 * [ Spring Configuration (Java, XML, Annotation-based) @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness5) 
 * [ Placeholder @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness6) 
 * [ NoUniqueBeanDefinitionException @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness7) 
+* [ InstantiationException @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness8) 
+
+
+
