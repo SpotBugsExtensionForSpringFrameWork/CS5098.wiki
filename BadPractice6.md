@@ -1,5 +1,4 @@
-# (Suitable) Bug Name 
-
+Bug name:
 
 ## Description
 It creates tight coupling. All exceptions of type ActorNotFoundException will generate the same error message and status code in the response.
