@@ -1,7 +1,6 @@
-[Baeldung](https://www.baeldung.com/spring-beandefinitionstoreexception)
-
-Cause: Could Not Resolve Placeholder
-
+## Description
+Could Not Resolve Placeholder
+Assummed that 'some.property' is not defined.
 ```java
 ... value="${some.property}" ... // error
 ------------------------------------------------
@@ -15,7 +14,8 @@ private String someProperty;
 some.property=someValue
 ```
 
-
+## Reference List
+https://www.baeldung.com/spring-beandefinitionstoreexception
 
 
 
