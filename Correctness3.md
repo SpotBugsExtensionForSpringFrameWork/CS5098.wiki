@@ -46,4 +46,4 @@ public class PropertyController {
 
 ### Relevant Patterns
 
-1. 
+1. [Bad Practice - Injected a Value to static field](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice2)
