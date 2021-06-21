@@ -23,7 +23,7 @@ ResponseStatusException(
 ```
 
 Example
-```
+```java
 @GetMapping("/actor/{id}")
 public String getActorName(@PathVariable("id") int id) {
     try {
