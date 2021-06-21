@@ -2,8 +2,6 @@
 [stackoverflow](https://stackoverflow.com/questions/49756738/hibernate-jpa-mappedby-exception#comment86528591_49756738)
 
 ## What is it?
-@OneToMany (maybe) should define mappedBy and @ManyToOne should be defined 
-
 ```java
 @Entity
 public class UserDetails {
