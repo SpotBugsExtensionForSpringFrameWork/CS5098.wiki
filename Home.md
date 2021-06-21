@@ -9,3 +9,8 @@
 * [Performance](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Performance)
 * [Security](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Security)
 * [ [will delete] Dodgy Code](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/DodgyCode)
+
+
+## Catogories of Bug Patterns
+* [ Explanaition Template ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/template)
+
