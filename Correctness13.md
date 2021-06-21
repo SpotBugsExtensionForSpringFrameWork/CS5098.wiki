@@ -31,7 +31,7 @@ public class ServiceB implements IServiceB{
 public class ServiceA implements IServiceA{
 
     @Autowired
-    private IServiceB serviceB; // 인터페이스로 변경
+    private IServiceB serviceB; // Change to interface 
     ...
 }
 
