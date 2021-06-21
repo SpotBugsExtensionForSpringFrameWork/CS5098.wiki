@@ -1,6 +1,8 @@
-[Baeldung](https://www.baeldung.com/spring-beancreationexception)
 
-It inherits the same interface.
+
+## Description
+It inherits the same interface without specifying.
+Example 1
 ```java
 @Component
 public class BeanB1 implements IBeanB { ... } 
@@ -16,7 +18,7 @@ public class BeanA {
 }
 ```
 
-## Solution
+## Solutions
 - use @Primary 
 - use @Qualifier 
 
@@ -30,3 +32,6 @@ public class BeanA {
 }
 
 ```
+
+## Reference List
+[Baeldung](https://www.baeldung.com/spring-beancreationexception#cause-2)
