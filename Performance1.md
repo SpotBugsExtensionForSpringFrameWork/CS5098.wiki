@@ -12,5 +12,6 @@ The N+1 query problem happens when the data access framework executed N addition
 
 
 ## Solution
-
+- Join Fetch 
+- @EntityGraph
 
