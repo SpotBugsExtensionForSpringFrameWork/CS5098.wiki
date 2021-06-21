@@ -2,7 +2,7 @@
 
 
 ## Description
-
+The dependency cannot be resolved when there's more than one bean that satisfies it.
 ```java
 // UnsatisfiedDependencyException occur
 @Repository
