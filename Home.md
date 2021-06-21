@@ -14,3 +14,5 @@
 ## Templates 
 * [ Explanation Template ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/template)
 
+## Already defined programming errors by other research
+* [ Detecting Spring Configurations Errors ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/research1)
