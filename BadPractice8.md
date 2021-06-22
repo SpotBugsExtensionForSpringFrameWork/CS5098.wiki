@@ -2,7 +2,7 @@ Bug Name:
 
 
 ## Description
-When a method return type is a Future, exception handling is easy. Future.get() method will throw the exception. But if the return type is void, exceptions will not be propagated to the calling thread. So, we need to add extra configurations to handle exceptions.
+When a method return type is a Future, exception handling is easy. `Future.get()` method will throw the exception. But if the return type is void, exceptions will not be propagated to the calling thread. So, we need to add extra configurations to handle exceptions.
 
 ```java
 @Async
@@ -19,7 +19,7 @@ public Future<String> asyncMethodWithReturnType() {
 ```
 
 ## Solutions
-We'll create a custom async exception handler by implementing AsyncUncaughtExceptionHandler interface. The handleUncaughtException() method is invoked when there are any uncaught asynchronous exceptions:
+We'll create a custom async exception handler by implementing `AsyncUncaughtExceptionHandler` interface. The `handleUncaughtException()` method is invoked when there are any uncaught asynchronous exceptions:
 ```java
 public class CustomAsyncExceptionHandler
   implements AsyncUncaughtExceptionHandler {
