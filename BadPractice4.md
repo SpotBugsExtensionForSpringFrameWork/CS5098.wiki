@@ -1,7 +1,7 @@
 Bug Name: Use DTO rather than directly sending Entity.
 
 ## Description
-Exposing your internal structure is never a good idea because it creates inflexibility in service design and consequently promotes bad coding practices. 
+Exposing your internal structure is never a good idea because it creates inflexibility in service design and consequently promotes bad coding practices. Also, unnecessary transmitted values make the speed slow down.
 ```java
 @Entity
 @NoArgsConstructor
