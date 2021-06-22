@@ -15,7 +15,7 @@
 * [ Spotbugs Plugin Extension find-sec-bugs ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/research2)
 
 ## Spring Study
-* [ Pro Spring 5 ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/ProSpring5)
+* [ Pro Spring 5 ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Spring-Study)
 
 ## Templates 
 * [ Explanation Template ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/template)
