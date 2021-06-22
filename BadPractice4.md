@@ -22,11 +22,6 @@ public class TopTalentEntity {
 }
 ```
 
-
-```java
-
-```
-
 ## Solutions
 a more flexible solution would be creating a new class to represent the TopTalentEntity data on the API endpoint
 
