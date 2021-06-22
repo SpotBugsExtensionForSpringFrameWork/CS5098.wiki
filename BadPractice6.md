@@ -1,4 +1,4 @@
-Bug name:
+Summary: 
 
 ## Description
 We can use the @ResponseStatus annotation to set the status and reason in our HTTP response, BUT it creates tight coupling - all exceptions of type ActorNotFoundException will generate the same error message and status code in the response.
