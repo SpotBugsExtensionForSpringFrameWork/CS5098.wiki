@@ -33,3 +33,5 @@ public class Article {
     private Status status;
 }
 ```
+## Reference List
+[baeldung : jpa-persisting-enums-in-jpa](https://www.baeldung.com/jpa-persisting-enums-in-jpa#ordinal)
