@@ -1,7 +1,7 @@
-[top-10-most-common-spring-framework-mistakes](https://www.toptal.com/spring/top-10-most-common-spring-framework-mistakes)
+Bug Name: Use DTO rather than directly sending Entity.
 
+## Description
 Exposing your internal structure is never a good idea because it creates inflexibility in service design and consequently promotes bad coding practices. 
-
 ```java
 @Entity
 @NoArgsConstructor
@@ -21,6 +21,13 @@ public class TopTalentEntity {
 
 }
 ```
+
+
+```java
+
+```
+
+## Solutions
 a more flexible solution would be creating a new class to represent the TopTalentEntity data on the API endpoint
 
 ```java
@@ -31,6 +38,9 @@ public class TopTalentData {
     private String name;
 }
 ```
+
+## Reference List
+[top-10-most-common-spring-framework-mistakes](https://www.toptal.com/spring/top-10-most-common-spring-framework-mistakes)
 
 
 
