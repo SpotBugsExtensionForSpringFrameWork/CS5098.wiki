@@ -10,10 +10,12 @@
 * [ [will delete] Bogus Random Noise](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BogusRandomNoise)
 * [ [will delete] Dodgy Code](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/DodgyCode)
 
-
-## Templates 
-* [ Explanation Template ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/template)
-
 ## Already defined programming errors by other research
 * [ Detecting Spring Configurations Errors ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/research1)
 * [ Spotbugs Plugin Extension find-sec-bugs ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/research2)
+
+## Spring Study
+* [ Pro Spring 5 ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/ProSpring5)
+
+## Templates 
+* [ Explanation Template ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/template)
