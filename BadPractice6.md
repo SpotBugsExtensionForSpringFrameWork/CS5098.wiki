@@ -1,6 +1,8 @@
 Summary: 
 
 ## Description
+History: (Before Spring 3.2) HandlerExceptionResolver and @ExceptionHandler annotation, (Since 3.2) @ControllerAdvice, (Spring 5) ResponseStatusException.
+
 We can use the @ResponseStatus annotation to set the status and reason in our HTTP response, BUT it creates tight coupling - all exceptions of type ActorNotFoundException will generate the same error message and status code in the response.
 ```java
 @ResponseStatus(code = HttpStatus.NOT_FOUND, reason = "Actor Not Found")
@@ -80,3 +82,4 @@ HTTP/1.1 400
 
 ## Reference List
 https://www.baeldung.com/spring-response-status-exception#responsestatus
+https://www.baeldung.com/exception-handling-for-rest-with-spring
