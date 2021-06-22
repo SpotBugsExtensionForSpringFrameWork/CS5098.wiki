@@ -1,4 +1,4 @@
-
+Summary: 
 
 ## Description
 BeanB1 and BeanB2 inherit the same interface. BeanA wire IBeanB, but Spring doesn't know which one to wire.
