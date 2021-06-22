@@ -2,9 +2,8 @@ Bug Name: Do not access an autowired field in the constructor
 
 
 ## Description
-Running logic during/after Spring application's startup is a common scenario, but one that causes multiple problems.
-
-In order to benefit from Inverse of Control, we naturally need to renounce partial control over the application's flow to the container – which is why instantiation, setup logic on startup, etc needs special attention.
+Running logic during/after Spring application's startup is a common scenario, but one that causes multiple problems. <br>
+In order to benefit from Inverse of Control, we naturally need to renounce partial control over the application's flow to the container – which is why instantiation, setup logic on startup, etc needs special attention.<br>
 We can't simply include our logic in the beans' constructors or call methods after instantiation of any object; we are simply not in control during those processes.
 
 ```java
@@ -21,7 +20,7 @@ public class InvalidInitExampleBean {
 ```
 
 ## Solutions
-use @PostConstruct
+- Solution 1: use @PostConstruct
 ```java
 @Component
 public class PostConstructExampleBean {
@@ -38,6 +37,30 @@ public class PostConstructExampleBean {
     }
 }
 ```
+-  Solution 2: Implement InitializingBean Interface
+```java
+@Component
+public class InitializingBeanExampleBean implements InitializingBean {
+
+    private static final Logger LOG 
+      = Logger.getLogger(InitializingBeanExampleBean.class);
+
+    @Autowired
+    private Environment environment;
+
+    @Override
+    public void afterPropertiesSet() throws Exception {
+        LOG.info(Arrays.asList(environment.getDefaultProfiles()));
+    }
+}
+```
+
+#### Need to see later
+- Solution 3: An ApplicationListener
+- Solution 4: The @Bean Initmethod Attribute
+- Solution 5: Constructor Injection
+- Solution 6: Spring Boot CommandLineRunner
+- Solution 7: Spring Boot ApplicationRunner 
 
 ## Reference List
 []()
