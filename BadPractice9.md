@@ -1,5 +1,5 @@
 ## Description
-Spring will not call this method for those beans with prototype scope.
+Spring will not call the destruction method for those beans with prototype scope.
 So, `destroy()` in a bean + `destroy-method` attribute in XML configuration file would not be needed.
 
 ## Solutions
