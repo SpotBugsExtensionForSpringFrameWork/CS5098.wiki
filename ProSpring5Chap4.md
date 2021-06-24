@@ -2,10 +2,6 @@
 
 (??) = could not understand
 
-> [https://www.baeldung.com/running-setup-logic-on-startup-in-spring](https://www.baeldung.com/running-setup-logic-on-startup-in-spring)
->
-> In order to benefit from Inverse of Control, we naturally need to renounce partial control over the application's flow to the container – which is why instantiation, setup logic on startup, etc needs special attention. 
-
 In this chapter,
 
 - Managing the bean life cycle
