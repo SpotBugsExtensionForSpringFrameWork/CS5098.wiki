@@ -29,11 +29,11 @@ In this chapter,
 > - Custom `init()` and `destroy()` methods in bean configuration file
 > - `@PostConstruct` and `@PreDestroy` annotations
 
-## Spring’s Impact on Application Portability
+## 1 Spring’s Impact on Application Portability
 
 (??)
 
-## Bean Life-Cycle Management
+## 2 Bean Life-Cycle Management
 
 #### Two bean life-cycle events 
 
