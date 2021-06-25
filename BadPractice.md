@@ -7,3 +7,4 @@
 * [ Use ApplicationContext  over BeanFactory #SpringCore @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice7) 
 * [ If @Async method return void, make custom exception handler @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice8) 
 * [ Spring will not invoke destruction process for beans with prototype scope @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice9) 
+* [  @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice10) 
