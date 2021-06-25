@@ -1,11 +1,12 @@
 ## Description
 "The @Autowired annotation can be applied to only one of the constructor methods. If we apply the annotation to more than one constructor method, Spring will complain while bootstrapping ApplicationContext." 
 
-'''java
+```java
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.support.GenericXmlApplicationContext;
 import org.springframework.stereotype.Service;
+
 @Service("constructorConfusion")
 public class ConstructorConfusion {
     private String someValue;
@@ -33,8 +34,7 @@ public class ConstructorConfusion {
         ctx.close();
     }
 }
-
-'''
+```
 
 ## Solution
 
