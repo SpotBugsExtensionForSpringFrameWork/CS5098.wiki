@@ -26,6 +26,30 @@
 * [ @Async must be applied to public methods only @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness25) 
 * [ @Async - calling the async method from within the same class won't work @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness26) 
 * [ @Autowired annotation can be applied to only one of the constructor methods @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness27) 
+* [ Field injection cannot be used for final fields. @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness28) 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
