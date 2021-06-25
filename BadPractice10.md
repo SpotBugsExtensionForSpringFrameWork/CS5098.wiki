@@ -36,7 +36,7 @@ public class ConfigurableMessageProvider implements MessageProvider {
 ```
 
 ## Reference List
-Pro Spring - chapter 3 (60 page)
+Pro Spring - chapter 3 (60 page) <br>
 "However, hard-coding the value in the code is not a good idea; to change it, we would need to recompile the program. Even if you choose annotation-style DI, a good practice is to externalize those values for injection. To externalize the message, let’s define the message as a Spring bean in the annotation configuration file, as shown in the following code snippet:"
 
 ```xml
