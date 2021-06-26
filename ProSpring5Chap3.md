@@ -18,14 +18,14 @@ Previously Chapter : dependency injection = IoC (interchangeable)
   - XML configuration
   - Annotation configuration
 
-## Inversion of Control and Dependency Injection
+## 1 Inversion of Control and Dependency Injection
 
 Two subtypes of IoC
 
 - Dependency **Lookup** 
 - Dependency **Injection**
 
-## Types of Inversion of Control
+## 2 Types of Inversion of Control
 
 DL vs DI
 
@@ -88,7 +88,7 @@ public class SetterInjection {
 }
 ```
 
-### Injection vs. Lookup
+### 2.1 Injection vs. Lookup
 
 Which one should use?
 
@@ -104,7 +104,7 @@ Overall: write **simple and less** **code** using injection
 
 
 
-### Setter Injection vs. Constructor Injection
+### 2.2 Setter Injection vs. Constructor Injection
 
 
 
@@ -157,7 +157,7 @@ See whether a dependency should be classified as a **configuration parameter**.
 
 #### 
 
-### Inversion of Control in Spring
+## 3 Inversion of Control in Spring
 
 **Spring's dependency injection mechanism**: In a Spring-based application, it is always preferable to use dependency injection to pass collaborators to dependent objects.
 
@@ -178,7 +178,7 @@ Although dependency injection is the preferred mechanism for wiring together col
 
 
 
-## Dependency Injection in Spring
+## 4 Dependency Injection in Spring
 
 - Basics of **Spring’s dependency injection container**, 
 - Looking at **setter, constructor, and Method Injection**, 
@@ -186,7 +186,7 @@ Although dependency injection is the preferred mechanism for wiring together col
 
 
 
-### Beans and BeanFactory
+### 4.1 Beans and BeanFactory
 
 `BeanFactory` Interface: Managing components
 
@@ -212,7 +212,7 @@ Each bean can be assigned an **ID**, a **name**, or both.
 
 
 
-### BeanFactory Implementations
+### 4.2 BeanFactory Implementations
 
 ```java
 //interface package com.apress.prospring5.ch3;
@@ -276,7 +276,7 @@ In addition to XmlBeanDefinitionReader, Spring also provides PropertiesBeanDefin
 
 
 
-### ApplicationContext
+### 4.3 ApplicationContext
 
 In Spring, the ApplicationContext interface is an extension to BeanFactory.
 
@@ -298,13 +298,13 @@ In developing Spring-based applications, it’s recommended that you interact wi
 
 
 
-## Configuring ApplicationContext
+## 5 Configuring ApplicationContext
 
 Details of how to configure a Spring application, various aspects of configuring Spring application
 
 ApplicationContext interface, which provides many more configuration options than the traditional BeanFactory interface.
 
-### Setting Spring Configuration Options
+### 5.1 Setting Spring Configuration Options
 
 Types of configuration:
 
@@ -321,7 +321,7 @@ One common approach is:
 
 
 
-### Basic Configuration Overview
+### 5.2 Basic Configuration Overview
 
 For XML configuration, you need to declare the **required namespace base** provided by Spring that your application requires.
 
@@ -374,7 +374,7 @@ The previous tag tells Spring to scan the package as specified but omit the clas
 
 
 
-### Declaring Spring Components
+### 5.3 Declaring Spring Components
 
 After you develop some kind of service class and want to use it in a Spring-based application, you need to **tell Spring that** **those beans are eligible for injection to other beans** and have **Spring manage them** for you.
 
@@ -508,7 +508,7 @@ Instead of `DefaultListableBeanFactory`, an instance of `GenericXmlApplicationCo
 
 
 
-### Using Java Configuration: xml -> Java configuration class
+### 5.3.1 Using Java Configuration: xml -> Java configuration class
 
 app-context-xml.xml can be **replaced with a configuration class**, **without modifying the classes representing the bean types** being created
 
@@ -617,7 +617,7 @@ public class HelloWorldConfiguration {
 
 
 
-### Using Setter Injection
+### 5.3.2 Using Setter Injection
 
 #### XML configuration
 
@@ -660,7 +660,7 @@ public class StandardOutMessageRenderer implements MessageRenderer {
 
 
 
-### Using Constructor Injection
+### 5.3.3 Using Constructor Injection
 
 ```java
 package com.apress.prospring5.ch3.xml;
@@ -804,7 +804,7 @@ If:
 
 
 
-### Using Field Injection
+### 5.3.4 Using Field Injection
 
 There is a third type of dependency injection supported in Spring called **field injection**. As the name says, the dependency is **injected directly in the field**, with no constructor or setter needed.
 
@@ -854,7 +854,7 @@ public class FieldInjection {
 
 
 
-### Injecting Simple Values 
+### 5.3.5 Injecting Simple Values 
 
 #### Using `<value>` tag:
 
@@ -884,7 +884,7 @@ public class InjectSimple {
 }
 ```
 
-### Injecting Values by Using SpEL
+### 5.3.6 Injecting Values by Using SpEL
 
 **SpEL** enables you to **evaluate an expression dynamically** and then use it in Spring’s **ApplicationContext**.
 
@@ -898,7 +898,7 @@ Practically, @Service is a specialization of @Component, which indicates that th
 
 
 
-### Injection and ApplicationContext Nesting
+### 5.3.7 Injection and ApplicationContext Nesting
 
 Spring supports a **hierarchical structure** for ApplicationContext so that one context (and hence the associating BeanFactory) is considered the parent of another.
 
@@ -996,10 +996,303 @@ from parent ctx: Daughters
 
 
 
-### Injecting Collections
+### 5.3.8 Injecting Collections
 
 Using the collection is simple: you choose either `<list>`, `<map>`, `<set>`, or `<props`> to represent a *List*, *Map*, *Set*, or *Properties* instance, and then you pass in the individual items just as you would with any other injection.
 
+```java
+public class CollectionInjection {
+
+
+  private Map<String, Object> map; 
+  private Properties props; 
+  private Set set;
+  private List list;
+  
+  // main method
+  GenericXmlApplicationContext ctx = new GenericXmlApplicationContext(); 
+  ctx.load("classpath:spring/app-context-xml.xml"); 
+  ctx.refresh();
+
+  CollectionInjection instance = (CollectionInjection) ctx.getBean("injectCollection"); 
+  instance.displayInfo();
+  
+  // set method
+}
+```
+
+`main()` method retrieves a CollectionInjection bean from Spring and then calls the displayInfo() method.
+
+```xml
+<bean id="injectCollection" class="com.apress.prospring5.ch3.xml.CollectionInjection">
+
+	<property name="map"> 
+    <map> 
+      <entry key="someValue">
+        <value>It's a Friday, we finally made it</value> 
+      </entry>
+      <entry key="someBean">
+        <ref bean="lyricHolder"/>
+      </entry> 
+    </map> 
+  </property> 
+  
+  <property name="props"> 
+    <props> 
+      <prop key="firstName">John</prop>
+      <prop key="secondName">Mayer</prop>
+    </props> 
+  </property>
+  
+  ...
+```
+
+injected values into all four setters exposed on the CollectionInjection class.
+
+---
+
+with the `<list>`, `<map>`, and `<set>` elements, you can employ any of the tags used to set the value of noncollection properties to specify the value of one of the entries in the collection.
+
+Using this functionality, it is much easier to **modularize your application** and provide **different, userselectable** implementations of key pieces of application logic.
+
+Using Spring’s collection injection, you can create a standard interface for this functionality, as shown:
+
+```java
+public interface ArtworkSender { 
+  void sendArtwork(String artworkPath, Recipient recipient); 
+  String getFriendlyName(); 
+  String getShortName(); 
+}
+```
+
+From this interface, you can create multiple implementations, each of which is capable of describing itself to a human, such as the one shown here:
+
+```java
+public class FtpArtworkSender implements ArtworkSender {
+
+  @Override
+  public void sendArtwork(String artworkPath, Recipient recipient) { 
+    // ftp logic here...
+  }
+  @Override
+  public String getFriendlyName() { return "File Transfer Protocol"; }
+  @Override 
+  public String getShortName() { return "ftp"; }
+}
+```
+
+Imagine that you then develop an **ArtworkManager class** that supports all available implementations of the **Artwork-Sender interface**. With the implementations in place, you **simply pass a List to your ArtworkManager class**, and you are on your way. Using the `getFriendlyName()` method, you can **display a list of delivery options** for the system administrator to choose from when you are configuring each stationery template.
+
+```java
+public class ArtworkManager {
+  private List<ArtworkSender> senders;
+
+  public ArtworkManager(List<ArtworkSender> senders) {
+    this.senders = senders;
+  }
+
+  public void displaySenders() {
+    System.out.println("All Senders:\n");
+
+    for (ArtworkSender sender : senders) {
+      System.out.println("Sender: " + sender.getFriendlyName());
+    }
+  }
+
+  public static void main(String[] args) {
+    GenericXmlApplicationContext context = new GenericXmlApplicationContext();
+    context.load("classpath:sender.xml");
+    context.refresh();
+
+    ArtworkManager manager = (ArtworkManager) context.getBean("artworkManager");
+    manager.displaySenders();
+  }
+}
+```
+
+
+
+
+
+### 5.3.9 Using Method Injection
+
+- Lookup Method Injection
+- Method Replacement
+
+**Lookup Method Injection** provides another mechanism by which a bean can obtain one of its dependencies. 
+
+**Method replacement** allows you to replace the implementation of any method on a bean arbitrarily, without having to change the original source code.
+
+
+
+#### 5.3.9.1 Lookup Method Injection
+
+Lookup Method Injection was added to Spring in version 1.1 to overcome the problems encountered when **a bean depends on another bean with a different life cycle**, specifically, when a **singleton** **depends on a** **nonsingleton**.
+
+##### Sample:
+
+`LockOpener` class - relies on a `KeyHelper` class.
+
+`KeyHelper` class is not suitable for reuse. Every time the `openLock()` method is called, a new **KeyHelper** instance is required.
+
+Therefore, `LockOpener` will be a singleton.
+
+To make sure that a new instance of the KeyHelper instance is passed into the `openLock()` method every time it is invoked, we need to use Lookup Method Injection.
+
+you can achieve this by having the singleton bean implement the `ApplicationContextAware` interface (we discuss this interface in the next chapter). Then, using the ApplicationContext **instance**, the **singleton bean can look up a new instance of the nonsingleton dependency every time** it needs it.
+
+```java
+public interface DemoBean {
+  Singer getMySinger();
+  void doSomething(); 
+}
+```
+
+The `doSomething()` method is a simple method that depends on the Singer class to do its processing.
+
+```java
+public class StandardLookupDemoBean implements DemoBean {
+
+	private Singer mySinger;
+
+	public void setMySinger(Singer mySinger) {
+		this.mySinger = mySinger;
+	}
+
+	@Override
+	public Singer getMySinger() {
+		return this.mySinger;
+	}
+
+	@Override
+	public void doSomething() {
+		mySinger.sing();
+	}
+}
+
+```
+
+but notice that the `doSomething()` method uses the stored instance of Singer to complete its processing.
+
+**Method Injection** to obtain an instance of the `Singer` class.
+
+```java
+public abstract class AbstractLookupDemoBean implements DemoBean {
+    public abstract Singer getMySinger();
+
+    @Override
+    public void doSomething() {
+        getMySinger().sing();
+    }
+}
+
+```
+
+```xml
+<bean id="abstractLookupBean" class="com.apress.prospring5.ch3.AbstractLookupDemoBean">
+  <lookup-method name="getMySinger" bean="singer"/> 
+</bean>
+```
+
+For abstract-LookupBean, you need to configure the lookup method by using the `<lookup-method>` tag. The name attribute of the `<lookup-method>` tag tells Spring the name of the method on the bean that it should override.
+
+```java
+DemoBean abstractBean = ctx.getBean("abstractLookupBean", DemoBean.class); 
+DemoBean standardBean = ctx.getBean("standardLookupBean", DemoBean.class);
+
+displayInfo("abstractLookupBean", abstractBean); displayInfo("standardLookupBean", standardBean);
+```
+
+Compared to two methods, Clearly, standardLookupBean should be faster because it returns the same instance each time. 
+
+```
+[abstractLookupBean]: Singer Instances the Same? false 100000 gets took 431 ms
+
+[standardLookupBean]: Singer Instances the Same? true 100000 gets took 1 ms
+```
+
+As you can see, the Singer instances are, as expected, the same when we use standardLookupBean and different when we use abstractLookupBean
+
+
+
+#### 5.3.9.2 Considerations for Lookup Method Injection
+
+Lookup Method Injection is intended for use when you want to work with two beans of different life cycles. Avoid the temptation to use Lookup Method Injection when the beans share the same life cycle, especially if they are singletons.
+
+> When we define a bean with the *singleton* scope, the  container creates a single instance of that bean; all requests for that  bean name will return the same object, which is cached. Any  modifications to the object will be reflected in all references to the  bean. This scope is the default value if no other scope is specified.
+
+
+
+#### 5.3.9.3 Method Replacement
+
+Using method replacement, you can **replace the implementation of any method on any beans** arbitrarily without having to change the source of the bean you are modifying.
+
+For example, change a third-party library.
+
+Internally, you achieve this by **creating a subclass of the bean class dynamically**. You use CGLIB and redirect calls to the method you want to replace to another bean that implements the MethodReplacer interface.
+
+```java
+public class ReplacementTarget {
+    public String formatMessage(String msg) {
+        return "<h1>" + msg + "</h1>"; 
+    }
+
+    public String formatMessage(Object msg) {
+        return "<h1>" + msg + "</h1>"; 
+    }
+}
+```
+
+You can replace any of the methods on the ReplacementTarget class by using Spring’s method replacement functionality.
+
+Replacing `formatMessage(String)` method:
+
+first need to create an implementation of the `MethodReplacer` interface
+
+```java
+public class FormatMessageReplacer implements MethodReplacer {
+
+	@Override
+	public Object reimplement(Object arg0, Method method, Object[] args)
+			throws Throwable {
+		if (isFormatMessageMethod(method)) {
+			String msg = (String) args[0];
+			return "<h2>" + msg + "</h2>";
+		} else {
+			throw new IllegalArgumentException("Unable to reimplement method "
+					+ method.getName());
+		}
+	}
+
+	private boolean isFormatMessageMethod(Method method) {
+		if (method.getParameterTypes().length != 1) {
+			return false;
+		}
+		if (!("formatMessage".equals(method.getName()))) {
+			return false;
+		}
+		if (method.getReturnType() != String.class) {
+			return false;
+		}
+		if (method.getParameterTypes()[0] != String.class) {
+			return false;
+		}
+		return true;
+	}
+}
+```
+
+
+
+#### 5.3.9.4 When to Use Method Replacement
+
+Method replacement can prove quite useful in a variety of circumstances, especially when you want to override only a particular method for a single bean rather than all beans of the same type.
+
+
+
+
+
+### 5.4 Understanding Bean Naming
 
 
 
@@ -1009,12 +1302,9 @@ Using the collection is simple: you choose either `<list>`, `<map>`, `<set>`, or
 
 
 
+### 
 
-### Using Method Injection
-
-### Understanding Bean Naming
-
-### Understanding Bean Instantiation Mode
+### 5.5 Understanding Bean Instantiation Mode
 
 
 
