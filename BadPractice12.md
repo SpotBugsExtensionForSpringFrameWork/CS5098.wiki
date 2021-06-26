@@ -14,7 +14,7 @@ public class AccessingFactoryBeans {
         ctx.refresh();
         ctx.getBean("shaDigest", MessageDigest.class);
         MessageDigestFactoryBean factoryBean =
-            (MessageDigestFactoryBean) ctx.getBean("&shaDigest"); // ■■■■■■■
+            (MessageDigestFactoryBean) ctx.getBean("&shaDigest"); 
         try {
             MessageDigest shaDigest = factoryBean.getObject(); // Avoid this
             System.out.println(shaDigest.digest("Hello world".getBytes()));
