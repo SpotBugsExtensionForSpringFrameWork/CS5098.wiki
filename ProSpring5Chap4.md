@@ -675,20 +675,33 @@ public class DestructiveBeanConfigDemo {
 }
 ```
 
+```
+Initializing Bean
+File exists: true
+Calling destroy()
+Destroying Bean
+File exists: false
+Called destroy()
+```
+
 ## 9 Understanding Order of Resolution
 
-- can use all mechanisms on the same bean instance for bean destruction	
-- Order: `@PreDestroy`  -> `DisposableBean.destroy()` -> `destroy()` method configured in your XML definition
+- We can use **all mechanisms on the same bean** instance for bean destruction	
+- If you use all mechanism the order is like,
+  -  `@PreDestroy` -> `DisposableBean.destroy()` -> destroy method configured in your XML definition
 
 #### 9.1 Using a Shutdown Hook
 
-- To do destruction callback, (drawback) we should remember to call `AbstractApplicationContext.destroy()` before application is closed. 
-  - Not simple in stand-alone application (e.g., multiple exit)
+- To do destruction callback, **(drawback)** we **should remember to call** `AbstractApplicationContext.destroy()` before application is closed. - `ctx.destroy();`
+  - Not simple in stand-alone application (e.g., multiple exit) (??)
   - solution: `registerShutdownHook()` method
-  - Not need  `ctx.destroy()` or `close()` any more.
+    - Not need to call `ctx.destroy()` or `close()` any more.
+  - Q. anyway we should call `registerShutdownHook()`, but why is it benfit?
+    - One problem is that *these destroy callback methods are not executed automatically* you do have to call **AbstractApplicationContext.destroy** or **AbstractApplicationContext.close** before shutting down the IOC container. There is another option to ensure graceful shutdown, you can register a shutdown hook with the [JVM](https://www.netjstech.com/2017/10/jvm-run-time-data-areas-java-memory-allocation.html) using **registerShutdownHook() method** in Spring.
+      [link](https://www.netjstech.com/2018/03/registershutdownhook-method-in-spring.html)
 
 ```java
-...
+// ...
     public class DestructiveBeanWithHook {
         public static void main(String... args) {
             GenericApplicationContext ctx =
@@ -698,7 +711,7 @@ public class DestructiveBeanConfigDemo {
             // ctx.destroy(); -> removed
             ctx.registerShutdownHook(); // ■■■■■■■■■
         }
-    }
+// ...
 ```
 
 ## 10 Making Your Beans “Spring Aware”
@@ -758,13 +771,11 @@ public class NamedSingerDemo {
 
 #### 10.2 Using the ApplicationContextAware Interface
 
-could not understand this section properly
-
-- to deal with beans that require other beans to function that are not injected using constructors or setters in the configuration (??)
-- possible for your beans to get a reference to the ApplicationContext instance that configured them  (??)
 - Why introduced? 
-  - to allow a bean to access Spring’s ApplicationContext in your application, e.g, to acquire other Spring beans programmatically
-- however, avoid this practice and use dependency injection to provide your beans with their collaborators
+  -  Spring can be used to deal with beans that require other beans to function that are not injected using constructors or setters in the configuration 
+  - Using the ApplicationContextAware interface, it is possible for your beans to get a reference to the ApplicationContext instance that configured them  
+  - (main reason) **to allow a bean to access Spring’s ApplicationContext in your application**, e.g, to acquire other Spring beans programmatically
+- however, **avoid this practice** and use dependency injection to provide your beans with their collaborators
 
 ```java
 import org.springframework.beans.BeansException;
@@ -843,17 +854,15 @@ public class DestructiveBeanWithInterface {
 
 > [How to use the Spring FactoryBean?](https://www.baeldung.com/spring-factorybean)
 >
-> - There are two kinds of beans in the Spring bean container: ordinary beans and factory beans. Spring uses the former directly, whereas latter can produce objects themselves, which are managed by the framework. Simply put, we can build a factory bean by implementing *org.springframework.beans.factory.FactoryBean* interface.
+> - There are **two kinds** of beans in the Spring bean container: **ordinary beans and factory beans.** Spring uses the former directly, whereas latter can produce objects themselves, which are managed by the framework. Simply put, we can build a factory bean by implementing *org.springframework.beans.factory.FactoryBean* interface.
 > - Spring container uses the object produced by the *FactoryBean* instead of itself for dependency injection.
-> - Using a *FactoryBean* can be a good practice to encapsulate complex construction logic or make configuring highly configurable objects easier in Spring.
+> - Using a *FactoryBean* can be a good practice **to encapsulate complex construction logic** or **make** **configuring** highly configurable objects **easier** in Spring.
 
-- Facing problems while using Spring = how to create and then inject dependencies that cannot be created simply by using the `new` operator.  (??)
+- Facing problems while using Spring = how to create and then inject dependencies that cannot be created simply by using the `new` operator. 
   - Solution: `FactoryBean` interface (acts as an adapter)
 - FactoryBeans are used to **great effect** in Spring; the most noticeable uses are the creation of **transactional proxies**, which we cover in Chapter 9, and the **automatic retrieval of resources from a JNDI context**.
 
 #### 11.1 FactoryBean Example: The MessageDigestFactoryBean 
-
-do not need to know?
 
 - cryptographic processing
   - generating a message digest
@@ -865,13 +874,45 @@ do not need to know?
   - any beans that require a `MessageDigest` instance can simply declare a property, `messageDigest`, and use the `FactoryBean` to obtain the instance. 
 
 ```java
+import org.springframework.context.support.GenericXmlApplicationContext;
+
+public class MessageDigestDemo {
+    public static void main(String... args) {
+        GenericXmlApplicationContext ctx =
+            new GenericXmlApplicationContext();
+        ctx.load("classpath:spring/app-context-xml.xml");
+        ctx.refresh();
+        MessageDigester digester = ctx.getBean("digester",
+                                               MessageDigester.class);
+        digester.digest("Hello World!");
+        ctx.close();
+    }
+}
+```
+
+```xml
+<beans ...>
+    <bean id="shaDigest"
+          class="com.apress.prospring5.ch4.MessageDigestFactoryBean"
+          p:algorithmName="SHA1"/>
+    <bean id="defaultDigest"
+          class="com.apress.prospring5.ch4.MessageDigestFactoryBean"/>
+    
+    <bean id="digester"
+          class="com.apress.prospring5.ch4.MessageDigester"
+          p:digest1-ref="shaDigest"
+          p:digest2-ref="defaultDigest"/>
+</beans>
+```
+
+```java
 import java.security.MessageDigest;
 import org.springframework.beans.factory.FactoryBean;
 import org.springframework.beans.factory.InitializingBean;
 
 public class MessageDigestFactoryBean implements
     FactoryBean<MessageDigest>, InitializingBean {
-    private String algorithmName = "MD5";
+    private String algorithmName = "MD5"; // default message-digest algorithm 
     private MessageDigest messageDigest = null;
     public MessageDigest getObject() throws Exception {
         return messageDigest;
@@ -898,10 +939,10 @@ import java.security.MessageDigest;
 public class MessageDigester {
     private MessageDigest digest1;
     private MessageDigest digest2;
-    public void setDigest1(MessageDigest digest1) {
+    public void setDigest1(MessageDigest digest1) {  // SHA1
         this.digest1 = digest1;
     }
-    public void setDigest2(MessageDigest digest2) {
+    public void setDigest2(MessageDigest digest2) { // MD5 
         this.digest2 = digest2;
     }
     public void digest(String msg) {
@@ -920,36 +961,16 @@ public class MessageDigester {
 }
 ```
 
-```xml
-<beans ...>
-    <bean id="shaDigest"
-          class="com.apress.prospring5.ch4.MessageDigestFactoryBean"
-          p:algorithmName="SHA1"/>
-    <bean id="defaultDigest"
-          class="com.apress.prospring5.ch4.MessageDigestFactoryBean"/>
-    <bean id="digester"
-          class="com.apress.prospring5.ch4.MessageDigester"
-          p:digest1-ref="shaDigest"
-          p:digest2-ref="defaultDigest"/>
-</beans>
+```
+Using digest1
+Using alogrithm: SHA1
+[B@679b62af // hello world 
+Using digest2
+Using alogrithm: MD5
+[B@5cdd8682 // hello world 
 ```
 
-```java
-import org.springframework.context.support.GenericXmlApplicationContext;
-
-public class MessageDigestDemo {
-    public static void main(String... args) {
-        GenericXmlApplicationContext ctx =
-            new GenericXmlApplicationContext();
-        ctx.load("classpath:spring/app-context-xml.xml");
-        ctx.refresh();
-        MessageDigester digester = ctx.getBean("digester",
-                                               MessageDigester.class);
-        digester.digest("Hello World!");
-        ctx.close();
-    }
-}
-```
+Another way - using Java configuration
 
 ```java
 import com.apress.prospring5.ch4.MessageDigestFactoryBean;
@@ -1025,8 +1046,6 @@ public class AccessingFactoryBeans {
 ## 13 Using the factory-bean and factory-method Attributes
 
 not know how the codes works
-
-보안에 연관된거 같으면서도, 스프링 기능을 설명해서 알아야할 거 같음
 
 ```java
 import java.security.MessageDigest;
