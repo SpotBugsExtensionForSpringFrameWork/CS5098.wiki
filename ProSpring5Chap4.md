@@ -980,323 +980,423 @@ public class MessageDigesterConfigDemo {
     }
 }
 ```
-
 ## 12 Accessing a FactoryBean Directly
 
-```
+- How access?
+  - Prefix the bean name with ampersand (&)
+- But **Avoid accessing FactoryBean directly**
+  - extra work and unnecessarily coupling
+
+```java
 import org.springframework.context.support.GenericXmlApplicationContext;
 import java.security.MessageDigest;
 public class AccessingFactoryBeans {
- public static void main(String... args) {
- GenericXmlApplicationContext ctx =
- new GenericXmlApplicationContext();
- ctx.load("classpath:spring/app-context-xml.xml");
- ctx.refresh();
- ctx.getBean("shaDigest", MessageDigest.class);
- MessageDigestFactoryBean factoryBean =
- (MessageDigestFactoryBean) ctx.getBean("&shaDigest");
- try {
- MessageDigest shaDigest = factoryBean.getObject();
-System.out.println(shaDigest.digest("Hello world".getBytes()));
- } catch (Exception ex) {
- ex.printStackTrace();
- }
- ctx.close();
- }
+    public static void main(String... args) {
+        GenericXmlApplicationContext ctx =
+            new GenericXmlApplicationContext();
+        ctx.load("classpath:spring/app-context-xml.xml");
+        ctx.refresh();
+        ctx.getBean("shaDigest", MessageDigest.class);
+        MessageDigestFactoryBean factoryBean =
+            (MessageDigestFactoryBean) ctx.getBean("&shaDigest"); // ■■■■■■■
+        try {
+            MessageDigest shaDigest = factoryBean.getObject();
+            System.out.println(shaDigest.digest("Hello world".getBytes()));
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+        ctx.close();
+    }
 }
+
+// Result: B@130f889
 ```
 
 ## 13 Using the factory-bean and factory-method Attributes
 
-```
+not know how the codes works
+
+보안에 연관된거 같으면서도, 스프링 기능을 설명해서 알아야할 거 같음
+
+```java
 import java.security.MessageDigest;
 public class MessageDigestFactory {
- private String algorithmName = "MD5";
- public MessageDigest createInstance() throws Exception {
- return MessageDigest.getInstance(algorithmName);
- }
- public void setAlgorithmName(String algorithmName) {
- this.algorithmName = algorithmName;
- }
+    private String algorithmName = "MD5";
+    public MessageDigest createInstance() throws Exception {
+        return MessageDigest.getInstance(algorithmName);
+    }
+    public void setAlgorithmName(String algorithmName) {
+        this.algorithmName = algorithmName;
+    }
 }
 ```
 
+```java
+import java.security.MessageDigest;
+
+public class MessageDigester {
+    private MessageDigest digest1;
+    private MessageDigest digest2;
+    public void setDigest1(MessageDigest digest1) {
+        this.digest1 = digest1;
+    }
+    public void setDigest2(MessageDigest digest2) {
+        this.digest2 = digest2;
+    }
+    public void digest(String msg) {
+        System.out.println("Using digest1");
+        digest(msg, digest1);
+        System.out.println("Using digest2");
+        digest(msg, digest2);
+    }
+    private void digest(String msg, MessageDigest digest) {
+        System.out.println("Using alogrithm: " + digest.getAlgorithm());
+        digest.reset();
+        byte[] bytes = msg.getBytes();
+        byte[] out = digest.digest(bytes);
+        System.out.println(out);
+    }
+}
 ```
-<beans...>
- <bean id="shaDigestFactory"
- class="com.apress.prospring5.ch4.MessageDigestFactory"
- p:algorithmName="SHA1"/>
- <bean id="defaultDigestFactory"
- class="com.apress.prospring5.ch4.MessageDigestFactory"/>
- <bean id="shaDigest"
- factory-bean="shaDigestFactory"
- factory-method="createInstance">
- </bean>
- <bean id="defaultDigest"
- factory-bean="defaultDigestFactory"
- factory-method="createInstance"/>
- <bean id="digester"
- class="com.apress.prospring5.ch4.MessageDigester"
- p:digest1-ref="shaDigest"
- p:digest2-ref="defaultDigest"/>
+
+- two digest factory beans , `shaDigestFactory` and `defaultDigestFactory`, were defined 
+  - SHA1 and default algorithm each
+- To designate digest factory bean, `factory-bean` attribute is used in `shaDigest` and `defaultDigest`
+
+```xml
+<beans ...>
+    <bean id="shaDigestFactory"
+          class="com.apress.prospring5.ch4.MessageDigestFactory"
+          p:algorithmName="SHA1"/>
+    <bean id="defaultDigestFactory"
+          class="com.apress.prospring5.ch4.MessageDigestFactory"/>
+    <bean id="shaDigest"
+          factory-bean="shaDigestFactory"
+          factory-method="createInstance">
+    </bean>
+    <bean id="defaultDigest"
+          factory-bean="defaultDigestFactory"
+          factory-method="createInstance"/>
+    <bean id="digester"
+          class="com.apress.prospring5.ch4.MessageDigester"
+          p:digest1-ref="shaDigest"
+          p:digest2-ref="defaultDigest"/>
 </beans>
 ```
 
-```
+```java
 import org.springframework.context.support.GenericXmlApplicationContext;
 public class MessageDigestFactoryDemo {
- public static void main(String... args) {
- GenericXmlApplicationContext ctx =
- new GenericXmlApplicationContext();
- ctx.load("classpath:spring/app-context-xml.xml");
- ctx.refresh();
- MessageDigester digester = ctx.getBean("digester",
- MessageDigester.class);
- digester.digest("Hello World!");
- ctx.close();
- }
+    public static void main(String... args) {
+        GenericXmlApplicationContext ctx =
+            new GenericXmlApplicationContext();
+        ctx.load("classpath:spring/app-context-xml.xml");
+        ctx.refresh();
+        MessageDigester digester = ctx.getBean("digester",
+                                               MessageDigester.class);
+        digester.digest("Hello World!");
+        ctx.close();
+    }
 }
+
+/*
+Result
+ Using digest1
+ Using alogrithm: SHA1 
+ [B@77a57272 
+ Using digest2
+ Using alogrithm: MD5 
+ [B@7181ae3f
+*/
 ```
 
 ## 14 JavaBeans PropertyEditors
 
+> https://docs.spring.io/spring-framework/docs/1.2.x/reference/validation.html
+>
+> `PropertyEditors` = converting types
+>
+> Sometimes it might be handy to be able to represent properties in a different way than the object itself. For example, a date can be represented in a human readable way, while we're still able to convert the human readable form back to the original date. This behavior can be achieved by *registering custom editors*, of type `java.beans.PropertyEditor`. 
+>
+> Examples where property editing is used in Spring
+>
+> - *setting properties on beans* is done using PropertyEditors. When mentioning `java.lang.String` as the value of a property of some bean you're declaring in XML file, Spring will (if the setter of the corresponding property has a Class-parameter) use the `ClassEditor` to try to resolve the parameter to a Class object
+> - *parsing HTTP request parameters* in Spring's MVC framework is done using all kinds of PropertyEditors that you can manually bind in all subclasses of the `CommandController`
+
+- `PropertyEditor` converts a property’s value to and from its native type representation into a String.
+  - e.g. date object -> human readable text (or vice versa)
+- `PropertyEditors` = lightweight classes
+- In spring,
+  - used to manage the conversion of String-based property values into the correct types
+
+Summary - Used for data conversion 
+
 #### 14.1 Using the Built-in PropertyEditors
 
-```
+```java
 import java.io.File;
 import java.io.InputStream;
 import java.net.URL; import java.util.Date; import java.util.List; import java.util.Locale;
 import java.util.Properties; import java.util.regex.Pattern; import java.text.
-SimpleDateFormat;
+    SimpleDateFormat;
 import org.springframework.beans.PropertyEditorRegistrar;
 import org.springframework.beans.PropertyEditorRegistry;
 import org.springframework.beans.propertyeditors.CustomDateEditor;
 import org.springframework.beans.propertyeditors.StringTrimmerEditor;
 import org.springframework.context.support.GenericXmlApplicationContext;
+
 public class PropertyEditorBean {
-)
- private byte[] bytes; // ByteArrayPropertyEditor
-)
- private Character character; //CharacterEditor
- private Class cls; // ClassEditor
- private Boolean trueOrFalse; // CustomBooleanEditor
- private List<String> stringList; // CustomCollectionEditor
- private Date date; // CustomDateEditor
- private Float floatValue; // CustomNumberEditor
- private File file; // FileEditor
- private InputStream stream; // InputStreamEditor
- private Locale locale; // LocaleEditor
- private Pattern pattern; // PatternEditor
- private Properties properties; // PropertiesEditor
- private String trimString; // StringTrimmerEditor
- private URL url; // URLEditor
- public void setCharacter(Character character) {
- System.out.println("Setting character: " + character);
- this.character = character;
- }
- public void setCls(Class cls) {
- System.out.println("Setting class: " + cls.getName());
- this.cls = cls;
- }
- public void setFile(File file) {
- System.out.println("Setting file: " + file.getName());
- this.file = file;
- }
- public void setLocale(Locale locale) {
- System.out.println("Setting locale: " + locale.getDisplayName());
- this.locale = locale;
- }
- public void setProperties(Properties properties) {
- System.out.println("Loaded " + properties.size() + " properties");
- this.properties = properties;
- }
- 
-public void setUrl(URL url) {
- System.out.println("Setting URL: " + url.toExternalForm());
- this.url = url;
- }
- public void setBytes(byte... bytes) {
- System.out.println("Setting bytes: " + Arrays.toString(bytes));
- this.bytes = bytes;
- }
- public void setTrueOrFalse(Boolean trueOrFalse) {
- System.out.println("Setting Boolean: " + trueOrFalse);
- this.trueOrFalse = trueOrFalse;
- }
- public void setStringList(List<String> stringList) {
- System.out.println("Setting string list with size: "
- + stringList.size());
- this.stringList = stringList;
- for (String string: stringList) {
- System.out.println("String member: " + string);
- }
- }
- public void setDate(Date date) {
- System.out.println("Setting date: " + date);
- this.date = date;
- }
- public void setFloatValue(Float floatValue) {
- System.out.println("Setting float value: " + floatValue);
- this.floatValue = floatValue;
- }
- public void setStream(InputStream stream) {
- System.out.println("Setting stream: " + stream);
- this.stream = stream;
- }
- public void setPattern(Pattern pattern) {
- System.out.println("Setting pattern: " + pattern);
- this.pattern = pattern;
- }
- public void setTrimString(String trimString) {
- System.out.println("Setting trim string: " + trimString);
- this.trimString = trimString;
- }
- public static class CustomPropertyEditorRegistrar
- implements PropertyEditorRegistrar {
- @Override
- public void registerCustomEditors(PropertyEditorRegistry registry) {
- SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
- registry.registerCustomEditor(Date.class,
- new CustomDateEditor(dateFormatter, true));
- registry.registerCustomEditor(String.class, new StringTrimmerEditor(true));
- }
- }
- public static void main(String... args) throws Exception {
- File file = File.createTempFile("test", "txt");
- file.deleteOnExit();
- GenericXmlApplicationContext ctx =
- new GenericXmlApplicationContext();
- ctx.load("classpath:spring/app-context-01.xml");
- ctx.refresh();
- PropertyEditorBean bean =
- (PropertyEditorBean) ctx.getBean("builtInSample");
- ctx.close();
- }
+    private byte[] bytes; // ByteArrayPropertyEditor
+    private Character character; //CharacterEditor
+    private Class cls; // ClassEditor
+    private Boolean trueOrFalse; // CustomBooleanEditor
+    private List<String> stringList; // CustomCollectionEditor
+    private Date date; // CustomDateEditor
+    private Float floatValue; // CustomNumberEditor
+    private File file; // FileEditor
+    private InputStream stream; // InputStreamEditor
+    private Locale locale; // LocaleEditor
+    private Pattern pattern; // PatternEditor
+    private Properties properties; // PropertiesEditor
+    private String trimString; // StringTrimmerEditor
+    private URL url; // URLEditor
+    
+    public void setCharacter(Character character) {
+        System.out.println("Setting character: " + character);
+        this.character = character;
+    }
+    public void setCls(Class cls) {
+        System.out.println("Setting class: " + cls.getName());
+        this.cls = cls;
+    }
+    public void setFile(File file) {
+        System.out.println("Setting file: " + file.getName());
+        this.file = file;
+    }
+    public void setLocale(Locale locale) {
+        System.out.println("Setting locale: " + locale.getDisplayName());
+        this.locale = locale;
+    }
+    public void setProperties(Properties properties) {
+        System.out.println("Loaded " + properties.size() + " properties");
+        this.properties = properties;
+    }
+
+    public void setUrl(URL url) {
+        System.out.println("Setting URL: " + url.toExternalForm());
+        this.url = url;
+    }
+    public void setBytes(byte... bytes) {
+        System.out.println("Setting bytes: " + Arrays.toString(bytes));
+        this.bytes = bytes;
+    }
+    public void setTrueOrFalse(Boolean trueOrFalse) {
+        System.out.println("Setting Boolean: " + trueOrFalse);
+        this.trueOrFalse = trueOrFalse;
+    }
+    public void setStringList(List<String> stringList) {
+        System.out.println("Setting string list with size: "
+                           + stringList.size());
+        this.stringList = stringList;
+        for (String string: stringList) {
+            System.out.println("String member: " + string);
+        }
+    }
+    public void setDate(Date date) {
+        System.out.println("Setting date: " + date);
+        this.date = date;
+    }
+    public void setFloatValue(Float floatValue) {
+        System.out.println("Setting float value: " + floatValue);
+        this.floatValue = floatValue;
+    }
+    public void setStream(InputStream stream) {
+        System.out.println("Setting stream: " + stream);
+        this.stream = stream;
+    }
+    public void setPattern(Pattern pattern) {
+        System.out.println("Setting pattern: " + pattern);
+        this.pattern = pattern;
+    }
+    public void setTrimString(String trimString) {
+        System.out.println("Setting trim string: " + trimString);
+        this.trimString = trimString;
+    }
+    public static class CustomPropertyEditorRegistrar
+        implements PropertyEditorRegistrar {
+        @Override
+        public void registerCustomEditors(PropertyEditorRegistry registry) {
+            SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
+            registry.registerCustomEditor(Date.class,
+                                          new CustomDateEditor(dateFormatter, true));
+            registry.registerCustomEditor(String.class, new StringTrimmerEditor(true));
+        }
+    }
+    public static void main(String... args) throws Exception {
+        File file = File.createTempFile("test", "txt");
+        file.deleteOnExit();
+        GenericXmlApplicationContext ctx =
+            new GenericXmlApplicationContext();
+        ctx.load("classpath:spring/app-context-01.xml");
+        ctx.refresh();
+        PropertyEditorBean bean =
+            (PropertyEditorBean) ctx.getBean("builtInSample");
+        ctx.close();
+    }
 }
 ```
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
- xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
- xmlns:util="http://www.springframework.org/schema/util"
- xmlns:p="http://www.springframework.org/schema/p"
- xsi:schemaLocation="http://www.springframework.org/schema/beans
- http://www.springframework.org/schema/beans/spring-beans.xsd
- http://www.springframework.org/schema/util
- http://www.springframework.org/schema/util/spring-util.xsd">
- <bean id="customEditorConfigurer"
- class="org.springframework.beans.factory.config.CustomEditorConfigurer"
- p:propertyEditorRegistrars-ref="propertyEditorRegistrarsList"/>
- <util:list id="propertyEditorRegistrarsList">
- <bean class="com.apress.prospring5.ch4.PropertyEditorBean$
- CustomPropertyEditorRegistrar"/>
- </util:list>
- <bean id="builtInSample"
- class="com.apress.prospring5.ch4.PropertyEditorBean"
- p:character="A"
- p:bytes="John Mayer"
- p:cls="java.lang.String"
- p:trueOrFalse="true"
- p:stringList-ref="stringList"
- p:stream="test.txt"
- p:floatValue="123.45678"
- p:date="05/03/13"
- p:file="#{systemProperties'java.io.tmpdir'}
- #{systemProperties'file.separator'}test.txt"
- p:locale="en_US"
- p:pattern="a*b"
- p:properties="name=Chris age=32"
- p:trimString=" String need trimming "
- p:url="https://spring.io/"
- />
- <util:list id="stringList">
- <value>String member 1</value>
- <value>String member 2</value>
- </util:list>
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd
+                           http://www.springframework.org/schema/util
+                           http://www.springframework.org/schema/util/spring-util.xsd">
+    <bean id="customEditorConfigurer"
+          class="org.springframework.beans.factory.config.CustomEditorConfigurer"
+          p:propertyEditorRegistrars-ref="propertyEditorRegistrarsList"/> 
+    <util:list id="propertyEditorRegistrarsList">
+        <bean class="com.apress.prospring5.ch4.PropertyEditorBean$
+                     CustomPropertyEditorRegistrar"/>
+    </util:list>
+    <bean id="builtInSample"
+          class="com.apress.prospring5.ch4.PropertyEditorBean"
+          p:character="A"
+          p:bytes="John Mayer"
+          p:cls="java.lang.String"
+          p:trueOrFalse="true"
+          p:stringList-ref="stringList"
+          p:stream="test.txt"
+          p:floatValue="123.45678"
+          p:date="05/03/13"
+          p:file="#{systemProperties'java.io.tmpdir'}
+                  #{systemProperties'file.separator'}test.txt"
+          p:locale="en_US"
+          p:pattern="a*b"
+          p:properties="name=Chris age=32"
+          p:trimString=" String need trimming "
+          p:url="https://spring.io/"
+          />
+    <util:list id="stringList">
+        <value>String member 1</value>
+        <value>String member 2</value>
+    </util:list>
 </beans>
 ```
+
+Result
+
+```
+Setting bytes: [74, 111, 104, 110, 32, 77, 97, 121, 101, 114] Setting character: A
+Setting class: java.lang.String Setting date: Wed May 03  00:00:00 EET 13 Setting file: test.txt Setting float value: 123.45678 Setting locale: English (United States) Setting pattern: a*b Loaded 1 properties
+Setting stream: java.io.BufferedInputStream@42e25b0b Setting string list with size: 2 String member: String member 1 String member: String member 2 Setting trim string: String need trimming Setting Boolean: true
+Setting URL: https://spring.io/
+```
+
+**Spring** has **converted** the **String** representations of the various properties **to the correct types**
 
 #### 14.2 Creating a Custom PropertyEditor
 
-```
+- should extend `PropertyEditorSupport`
+- only a single method: `setAsText()`
+- From Spring 3
+  - Spring introduced the **Type Conversion API** and the **Field Formatting Service Provider Interface** (**SPI**), which provide a simpler and well-structured API to perform type conversion and field formatting. It’s especially useful for web application development. (see details in chapter 10)
+
+어떻게 동작하는지 순서를 모르겠네 
+
+```java
 public class FullName {
- private String firstName;
- private String lastName;
- public FullName(String firstName, String lastName) {
- this.firstName = firstName;
- this.lastName = lastName;
- }
- public String getFirstName() {
- return firstName;
- }
- public void setFirstName(String firstName) {
- this.firstName = firstName;
- }
- public String getLastName() {
- return lastName;
- }
- public void setLastName(String lastName) {
- this.lastName = lastName;
- }
- public String toString() {
- return "First name: " + firstName + " - Last name: " + lastName;
- }
+    private String firstName;
+    private String lastName;
+    public FullName(String firstName, String lastName) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
+    public String getFirstName() {
+        return firstName;
+    }
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+    public String getLastName() {
+        return lastName;
+    }
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+    public String toString() {
+        return "First name: " + firstName + " - Last name: " + lastName;
+    }
 }
 ```
 
-```
+```java
 import java.beans.PropertyEditorSupport;
 public class NamePropertyEditor extends PropertyEditorSupport {
- @Override
- public void setAsText(String text) throws IllegalArgumentException {
- String[] name = text.split("\\s");
- setValue(new FullName(name[0], name[1]));
- }
+    @Override
+    public void setAsText(String text) throws IllegalArgumentException {
+        String[] name = text.split("\\s"); // space
+        setValue(new FullName(name[0], name[1])); // PropertyEditorSupport method
+    }
 }
 ```
 
-```
+`ApplicationContext` configuration of  `CustomEditorConfigurer` and `NamePropertyEditor`
+
+- should notice two things 어렵다
+  - custom `PropertyEditors` get injected into the `CustomEditorConfigurer` class by using the Map-typed `customEditors` property
+  - each entry in the Map represents a single `PropertyEditor`, with the key of the entry being the name of the class for which the `PropertyEditor` is used. 
+
+```xml
 <beans ...>
- <bean name="customEditorConfigurer"
- class="org.springframework.beans.factory.config.CustomEditorConfigurer">
- <property name="customEditors">
- <map>
- <entry key="com.apress.prospring5.ch4.custom.FullName"
- value="com.apress.prospring5.ch4.custom.NamePropertyEditor"/>
- </map>
- </property>
- </bean>
- <bean id="exampleBean"
- class="com.apress.prospring5.ch4.custom.CustomEditorExample"
- p:name="John Mayer"/>
+    <bean name="customEditorConfigurer" 
+          class="org.springframework.beans.factory.config.CustomEditorConfigurer">
+        <property name="customEditors">
+            <map>
+                <entry key="com.apress.prospring5.ch4.custom.FullName"
+                       value="com.apress.prospring5.ch4.custom.NamePropertyEditor"/>
+                // register NamePropertyEditor in Spring’s ApplicationContext
+            </map>
+        </property>
+    </bean>
+    <bean id="exampleBean" 
+          class="com.apress.prospring5.ch4.custom.CustomEditorExample"
+          p:name="John Mayer"/>
 </beans>
 ```
 
-```
+```java
 import org.springframework.context.support.GenericXmlApplicationContext;
 public class CustomEditorExample {
- private FullName name;
- public FullName getName() {
- return name;
- }
- public void setName(FullName name) {
- this.name = name;
- }
- public static void main(String... args) {
- GenericXmlApplicationContext ctx =
- new GenericXmlApplicationContext();
- ctx.load("classpath:spring/app-context-02.xml");
- ctx.refresh();
- CustomEditorExample bean =
- (CustomEditorExample) ctx.getBean("exampleBean");
- System.out.println(bean.getName());
- ctx.close();
- }
+    private FullName name; 
+    public FullName getName() {
+        return name;
+    }
+    public void setName(FullName name) { 
+        this.name = name;
+    }
+    public static void main(String... args) {
+        GenericXmlApplicationContext ctx =
+            new GenericXmlApplicationContext();
+        ctx.load("classpath:spring/app-context-02.xml"); // 1
+        ctx.refresh();
+        CustomEditorExample bean =
+            (CustomEditorExample) ctx.getBean("exampleBean"); 
+        System.out.println(bean.getName());
+        ctx.close();
+    }
 }
 ```
 
+```
+Result: First name: John - Last name: Mayer
+```
 
+the first name and last name of the `FullName` object were correctly populated by Spring by using the configured `NamePropertyEditor`
 
 ## 15 More Spring ApplicationContext Configuration
 
@@ -1307,516 +1407,6 @@ ApplicationContext supports the following features:
 - Resource management and access	 
 - Additional life-cycle interfaces 	 
 - Improved automatic configuration of infrastructure components
-
-#### 15.1 Internationalization with the MessageSource
-
-```
-import java.util.Locale;
-import org.springframework.context.support.GenericXmlApplicationContext;
-public class MessageSourceDemo {
- public static void main(String... args) {
- GenericXmlApplicationContext ctx = new GenericXmlApplicationContext();
- ctx.load("classpath:spring/app-context-xml.xml");
- ctx.refresh();
- Locale english = Locale.ENGLISH;
- Locale german = new Locale("de", "DE");
- System.out.println(ctx.getMessage("msg", null, english));
- System.out.println(ctx.getMessage("msg", null, german));
- System.out.println(ctx.getMessage("nameMsg", new Object[]
- { "John", "Mayer" }, english));
- System.out.println(ctx.getMessage("nameMsg", new Object[]
- { "John", "Mayer" }, german));
- ctx.close();
- }
-}
-```
-
-```
-<beans ...>
- <bean id="messageSource"
- class="org.springframework.context.support.ResourceBundleMessageSource"
- p:basenames-ref="basenames"/>
- <util:list id="basenames">
- <value>buttons</value>
- <value>labels</value>
- </util:list>
-</beans>
-```
-
-
-
-#### 15.2 Using MessageSource in Stand-Alone Applications
-
-#### 15.3 Application Events
-
-```
-import org.springframework.beans.BeansException;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.ApplicationContextAware;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
-public class Publisher implements ApplicationContextAware {
- private ApplicationContext ctx;
- public void setApplicationContext(ApplicationContext applicationContext)
- throws BeansException {
- this.ctx = applicationContext;
- }
- public void publish(String message) {
- ctx.publishEvent(new MessageEvent(this, message));
- }
- public static void main(String... args) {
- ApplicationContext ctx = new ClassPathXmlApplicationContext(
- "classpath:spring/app-context-xml.xml");
- Publisher pub = (Publisher) ctx.getBean("publisher");
- pub.publish("I send an SOS to the world... ");
- pub.publish("... I hope that someone gets my...");
- pub.publish("... Message in a bottle");
- }
-}
-```
-
-```
-<beans ...>
- <bean id="publisher"
- class="com.apress.prospring5.ch4.Publisher"/>
- <bean id="messageEventListener"
- class="com.apress.prospring5.ch4.MessageEventListener"/>
-</beans>
-```
-
-
-
-## 16 Accessing Resources
-
-```
-import java.io.File;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
-import org.springframework.core.io.Resource;
-public class ResourceDemo {
- public static void main(String... args) throws Exception{
- ApplicationContext ctx = new ClassPathXmlApplicationContext();
- File file = File.createTempFile("test", "txt");
- file.deleteOnExit();
- Resource res1 = ctx.getResource("file://" + file.getPath());
- displayInfo(res1);
- Resource res2 = ctx.getResource("classpath:test.txt");
- displayInfo(res2);
- Resource res3 = ctx.getResource("http://www.google.com");
- displayInfo(res3);
- }
- private static void displayInfo(Resource res) throws Exception{
- System.out.println(res.getClass());
- System.out.println(res.getURL().getContent());
- System.out.println("");
- }
-}
-```
-
-
-
-## 17 Configuration Using Java Classes
-
-#### 17.1 ApplicationContext Configuration in Java
-
-```
-public interface MessageProvider {
- String getMessage();
-}
-//chapter03/constructor-injection/src/main/java/com/apress/prospring5/
-// ch3/xml/ConfigurableMessageProvider.java
-package com.apress.prospring5.ch3.xml;
-import com.apress.prospring5.ch2.decoupled.MessageProvider;
-public class ConfigurableMessageProvider implements MessageProvider {
- private String message = "Default message";
- public ConfigurableMessageProvider() {
- }
- public ConfigurableMessageProvider(String message) {
- this.message = message;
- }
- public void setMessage(String message) {
- this.message = message;
- }
- public String getMessage() {
- return message;
- }
-}
-```
-
-```
-public interface MessageRenderer {
- void render();
- void setMessageProvider(MessageProvider provider);
- MessageProvider getMessageProvider();
-}
-//chapter02/hello-world/src/main/java/com/apress/prospring5/
-// ch2/decoupled/StandardOutMessageRenderer.java
-package com.apress.prospring5.ch2.decoupled;
-public class StandardOutMessageRenderer
- implements MessageRenderer {
- private MessageProvider messageProvider;
- public StandardOutMessageRenderer(){
- System.out.println(" -->
- StandardOutMessageRenderer: constructor called");
- }
- @Override
- public void render() {
- if (messageProvider == null) {
- throw new RuntimeException(
- "You must set the property messageProvider of class:"
- + StandardOutMessageRenderer.class.getName());
- } System.out.println(messageProvider.getMessage());
- }
- @Override
- public void setMessageProvider(MessageProvider provider) {
- System.out.println(" -->
- StandardOutMessageRenderer: setting the provider");
- this.messageProvider = provider;
- }
- @Override
- public MessageProvider getMessageProvider() {
- return this.messageProvider;
- }
-}
-```
-
-```
-<beans ...>
- <bean id="messageRenderer"
- class="com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer"
- p:messageProvider-ref="messageProvider"/>
- <bean id="messageProvider"
- class="com.apress.prospring5.ch3.xml.ConfigurableMessageProvider"
- c:message="This is a configurable message"/>
-</beans>
-```
-
-```
-import com.apress.prospring5.ch2.decoupled.MessageRenderer;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
-public class JavaConfigXMLExample {
-public static void main(String... args) {
- ApplicationContext ctx = new ClassPathXmlApplicationContext("
- classpath:spring/app-context-xml.xml");
- MessageRenderer renderer =
- ctx.getBean("messageRenderer", MessageRenderer.class);
- renderer.render();
- }
-}
-```
-
-```
-import com.apress.prospring5.ch2.decoupled.MessageProvider;
-import com.apress.prospring5.ch2.decoupled.MessageRenderer;
-import com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer;
-import com.apress.prospring5.ch3.xml.ConfigurableMessageProvider;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-@Configuration
-public class AppConfig {
- @Bean
- public MessageProvider messageProvider() {
- return new ConfigurableMessageProvider();
- }
- @Bean
- public MessageRenderer messageRenderer() {
- MessageRenderer renderer = new StandardOutMessageRenderer();
- renderer.setMessageProvider(messageProvider());
- return renderer;
- }
-}
-```
-
-```
-import com.apress.prospring5.ch2.decoupled.MessageRenderer;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-public class JavaConfigExampleOne {
- public static void main(String... args) {
- ApplicationContext ctx = new
- AnnotationConfigApplicationContext(AppConfig.class);
- MessageRenderer renderer =
- ctx.getBean("messageRenderer", MessageRenderer.class);
- renderer.render();
- }
-}
-
-```
-
-```
-import com.apress.prospring5.ch2.decoupled.MessageProvider;
-import com.apress.prospring5.ch2.decoupled.MessageRenderer;
-import com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer;
-import com.apress.prospring5.ch3.xml.ConfigurableMessageProvider;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-public class JavaConfigSimpleExample {
- @Configuration
- static class AppConfigOne {
- @Bean
- public MessageProvider messageProvider() {
- return new ConfigurableMessageProvider();
- }
- @Bean
- public MessageRenderer messageRenderer() {
- MessageRenderer renderer = new StandardOutMessageRenderer();
- renderer.setMessageProvider(messageProvider());
- return renderer;
- }
- }
- public static void main(String... args) {
- ApplicationContext ctx = new
- AnnotationConfigApplicationContext(AppConfig.class);
- MessageRenderer renderer =
- ctx.getBean("messageRenderer", MessageRenderer.class);
- renderer.render();
- }
-}
-```
-
-```
-import com.apress.prospring5.ch2.decoupled.MessageProvider;
-import com.apress.prospring5.ch2.decoupled.MessageRenderer;
-import com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.PropertySource;
-import org.springframework.core.env.Environment;
-@Configuration
-@PropertySource(value = "classpath:message.properties")
-public class AppConfigOne {
- @Autowired
- Environment env;
- @Bean
- public MessageProvider messageProvider() {
- return new ConfigurableMessageProvider(env.getProperty("message"));
- }
- @Bean(name = "messageRenderer")
- public MessageRenderer messageRenderer() {
- MessageRenderer renderer = new StandardOutMessageRenderer();
- renderer.setMessageProvider(messageProvider());
- return renderer;
- }
-}
-```
-
-```
-import com.apress.prospring5.ch2.decoupled.MessageProvider;
-import com.apress.prospring5.ch2.decoupled.MessageRenderer;
-import com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.*;
-import org.springframework.core.env.Environment;
-@Configuration
-@PropertySource(value = "classpath:message.properties")
-public class AppConfig {
- @Autowired
- Environment env;
- @Bean
- @Lazy
- public MessageProvider messageProvider() {
- return new ConfigurableMessageProvider(env.getProperty("message"));
- }
- @Bean(name = "messageRenderer")
- @Scope(value="prototype")
- @DependsOn(value="messageProvider")
- public MessageRenderer messageRenderer() {
- MessageRenderer renderer = new StandardOutMessageRenderer();
- renderer.setMessageProvider(messageProvider());
- return renderer;
- }
-}
-```
-
-```
-import com.apress.prospring5.ch2.decoupled.MessageProvider;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
-@Service("provider")
-public class ConfigurableMessageProvider implements MessageProvider {
- private String message;
- public ConfigurableMessageProvider(
- @Value("Love on the weekend")String message) {
- this.message = message;
- }
- @Override
- public String getMessage() {
- return this.message;
- }
-}
-```
-
-```
-import com.apress.prospring5.ch2.decoupled.MessageProvider;
-import com.apress.prospring5.ch2.decoupled.MessageRenderer;
-import com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.*;
-@Configuration
-@ComponentScan(basePackages={"com.apress.prospring5.ch4.annotated"})
-public class AppConfigTwo {
- @Autowired
- MessageProvider provider;
- @Bean(name = "messageRenderer")
- public MessageRenderer messageRenderer() {
- MessageRenderer renderer =
- new StandardOutMessageRenderer();
- renderer.setMessageProvider(provider);
- return renderer;
- }
-}
-```
-
-```
-import com.apress.prospring5.ch2.decoupled.MessageRenderer;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-public class JavaConfigExampleTwo {
- public static void main(String... args) {
- ApplicationContext ctx = new
- AnnotationConfigApplicationContext(AppConfigTwo.class);
- MessageRenderer renderer =
- ctx.getBean("messageRenderer", MessageRenderer.class);
- renderer.render();
- }
-}
-```
-
-```
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.Configuration;
-@Configuration
-@ComponentScan(basePackages={"com.apress.prospring5.ch4.annotated"})
-public class AppConfigFour { }
-package com.apress.prospring5.ch4.multiple;
-import com.apress.prospring5.ch2.decoupled.MessageProvider;
-import com.apress.prospring5.ch2.decoupled.MessageRenderer;
-import com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-@Configuration
-@Import(AppConfigFour.class)
-public class AppConfigThree {
- @Autowired
- MessageProvider provider;
- @Bean(name = "messageRenderer")
- public MessageRenderer messageRenderer() {
- MessageRenderer renderer = new StandardOutMessageRenderer();
- renderer.setMessageProvider(provider);
- return renderer;
- }
-}
-```
-
-#### 17.2 Spring Mixed Configuration
-
-```
-<beans ...>
- <bean id="provider"
- class="com.apress.prospring5.ch4.ConfigurableMessageProvider"
- p:message="Love on the weekend" />
-</beans>
-```
-
-```
-import com.apress.prospring5.ch2.decoupled.MessageProvider;
-import com.apress.prospring5.ch2.decoupled.MessageRenderer;
-import com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.ImportResource;
-@Configuration
-@ImportResource(value="classpath:spring/app-context-xml-01.xml")
-public class AppConfigFive {
- @Autowired
- MessageProvider provider;
- @Bean(name = "messageRenderer")
- public MessageRenderer messageRenderer() {
- MessageRenderer renderer = new StandardOutMessageRenderer();
- renderer.setMessageProvider(provider);
- return renderer;
- }
-}
-```
-
-```
-<beans ...>
- <context:annotation-config/>
- <bean class="com.apress.prospring5.ch4.mixed.AppConfigSix"/>
- <bean id="messageRenderer"
- class="com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer"
- p:messageProvider-ref="provider"/>
-</beans>
-```
-
-```
-import com.apress.prospring5.ch2.decoupled.MessageProvider;
-import com.apress.prospring5.ch4.annotated.ConfigurableMessageProvider;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-@Configuration
-public class AppConfigSix {
- @Bean
- public MessageProvider provider() {
- return new ConfigurableMessageProvider("Love on the weekend");
- }
-}
-```
-
-```
-import com.apress.prospring5.ch2.decoupled.MessageRenderer;
-import com.apress.prospring5.ch4.mixed.AppConfigFive;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
-public class JavaConfigExampleThree {
- public static void main(String... args) {
- ApplicationContext ctx =
- new ClassPathXmlApplicationContext
- ("classpath:spring/app-context-xml-02.xml");
- MessageRenderer renderer =
- ctx.getBean("messageRenderer", MessageRenderer.class);
- renderer.render();
- }
-}
-```
-
-
-
-#### 17.3 Java or XML Configuration?
-
-## 18 Profiles
-
-#### 18.1 An Example of Using the Spring Profiles Feature
-
-## 19 Spring Profiles Using Java Configuration
-
-#### 19.1 Considerations for Using Profiles 
-
-## 20 Environment and PropertySource Abstraction 
-
-
-
-## 21 Configuration Using JSR-330 Annotations
-
-
-
-## 22 Configuration Using Groovy xxx
-
-## 23 Spring Boot
-
-
-
-
-
-
 
 
 
