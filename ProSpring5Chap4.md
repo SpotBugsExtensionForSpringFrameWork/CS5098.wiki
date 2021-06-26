@@ -9,6 +9,7 @@ In this chapter,
 - Using FactoryBeans
 - Working with JavaBeans PropertyEditors
 - Learning more about the Spring ApplicationContext
+<br>
 - Using Java classes for configuration
 - Using Spring Boot
 - Using configuration enhancements
