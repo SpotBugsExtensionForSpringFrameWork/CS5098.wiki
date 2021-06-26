@@ -1016,8 +1016,6 @@ public class AccessingFactoryBeans {
 
 not know how the codes works
 
-보안에 연관된거 같으면서도, 스프링 기능을 설명해서 알아야할 거 같음
-
 ```java
 import java.security.MessageDigest;
 public class MessageDigestFactory {
@@ -1306,8 +1304,6 @@ Setting URL: https://spring.io/
 - From Spring 3
   - Spring introduced the **Type Conversion API** and the **Field Formatting Service Provider Interface** (**SPI**), which provide a simpler and well-structured API to perform type conversion and field formatting. It’s especially useful for web application development. (see details in chapter 10)
 
-어떻게 동작하는지 순서를 모르겠네 
-
 ```java
 public class FullName {
     private String firstName;
@@ -1347,7 +1343,7 @@ public class NamePropertyEditor extends PropertyEditorSupport {
 
 `ApplicationContext` configuration of  `CustomEditorConfigurer` and `NamePropertyEditor`
 
-- should notice two things 어렵다
+- should notice two things 
   - custom `PropertyEditors` get injected into the `CustomEditorConfigurer` class by using the Map-typed `customEditors` property
   - each entry in the Map represents a single `PropertyEditor`, with the key of the entry being the name of the class for which the `PropertyEditor` is used. 
 
