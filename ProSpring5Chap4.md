@@ -8,26 +8,11 @@ In this chapter,
 - Making your beans "Spring aware"
 - Using FactoryBeans
 - Working with JavaBeans PropertyEditors
-- Learning more about the Spring ApplicationContext <br>
+- Learning more about the Spring ApplicationContext
 - Using Java classes for configuration
 - Using Spring Boot
 - Using configuration enhancements
 - Using Groovy for configuration
-
->  [link](https://howtodoinjava.com/spring-core/spring-bean-life-cycle/)
-> Spring bean factory is responsible for managing the life cycle of beans created through spring container.
->
-> #### Life cycle callbacks
->
-> - **Post-initialization** call back methods
-> - **Pre-destruction** call back methods
->
-> #### **4 ways for controlling life cycle events**
->
-> - `InitializingBean` and `DisposableBean` callback interfaces
-> - *Aware interfaces for specific behavior
-> - Custom `init()` and `destroy()` methods in bean configuration file
-> - `@PostConstruct` and `@PreDestroy` annotations
 
 ## 1 Spring’s Impact on Application Portability
 
@@ -51,22 +36,21 @@ In this chapter,
 - annotation-based (recommended)
   - you can use JSR-250 annotations to specify the method that Spring should call after construction or before destruction.
 
-#### same goal 
+#### Goal 
 
-- We do not have to remember to specify the initialization or destruction each time you use one of Spring’s components 
-- Developer do not need to care about initialization and destruction
+- We do not need to care about initialization and destruction each time we use one of Spring’s components 
 
-#### When to use? 
+#### When to use? - skip
 
-- interface-based : If you are not too concerned about portability or you are defining many beans of the same type that need the life-cycle notifications, using the interface-based mechanism is the best way 
-- method-based : If you are concerned about portability or you are just defining one or two beans of a particular type that need the callbacks, **use the method-based mechanism.** 
-- annotation-based : If you use annotation-type configuration and are certain that you are using an IoC container that supports JSR-250, use the annotation mechanism. If you plan to use a bean across many different Spring projects, you almost certainly want the functionality of that bean to be as self-contained as possible, so you should definitely use the interface-based mechanism.
+- interface-based : **If** you are **not** too **concerned about portability or** you are **defining many beans of the same type** that need the life-cycle notifications, using the interface-based mechanism is the best way 
+- method-based : **If** you are **concerned about portability** **or** you are just **defining one or two beans of a particular type** that need the callbacks, use the method-based mechanism. 
+- annotation-based : If you use **annotation-type configuration** and are certain that you are using **an IoC container that supports JSR-250**, use the annotation mechanism.
 
 Summary : the **choice** of which mechanism you use for receiving life-cycle notifications **depends on your application requirements**. 
 
-#### :star:Sequence of life cycle
+#### :star:Sequence of life cycle (Figure 4-1)
 
-Bean instantiation and DI -> Check for Spring Awareness -> Bean Creation Lefe-Cycle Callback -> Bean Destrcution Life-Cycle Callbacks
+Bean instantiation and DI -> Check for Spring Awareness -> Bean Creation Life-Cycle Callback -> Bean Destruction Life-Cycle Callbacks
 
 - **Scan** for bean definition from XML files, annotated classes, java configuration classes -> **create** bean instance -> **inject** bean dependencies
 - ->  If bean type implements `BeanNameAware`, call `setBeanName()` -> If bean type implements `BeanClassLoaderAware`, call `setBeanClassLoader()` -> If bean type implements `AppplicationContextAware`, call `setApplicationContext()` 
@@ -83,13 +67,13 @@ Bean instantiation and DI -> Check for Spring Awareness -> Bean Creation Lefe-Cy
 - `InitializingBean` and `DisposableBean` callback interfaces
   - adv - being able to specify the initialization callback once for all instances of your bean class
   - disadv - have to couple your application 
--  `@PostConstruct` and `@PreDestroy` annotations
+- `@PostConstruct` and `@PreDestroy` annotations
   - adv - need to apply the annotation to the method 
   - disadv - make sure that the IoC container supports JSR-250
--  `@Bean(initMethod = "afterPropertiesSet", destroyMethod = "destroy")`
+- `@Bean(initMethod = "afterPropertiesSet", destroyMethod = "destroy")`
 - `*Aware` interfaces for specific behavior
 
-**Which one author recommand?**
+**Which one author recommand? **\- skip
 
 **If portability is an issue**, use the initialization or annotation method; **otherwise**, use the `InitializingBean` interface to reduce the amount of configuration your application needs and the chance of errors creeping into your application because of misconfiguration.
 
@@ -169,9 +153,23 @@ public class Singer {
 </beans>
 ```
 
+Result
+
 - `singerOne` 's name and ages passes through the init() method 
 - `singerTwo`  has no value for the name property, i.e., `DEFAULT_NAME` will be given
 - `singerThree`  throws `IllegalArgumentException`
+
+```
+Initializing bean
+    Name: John Mayer
+    Age: 39
+Initializing bean
+Using default name
+    Name: Eric Clapton
+    Age: 72
+Initializing bean
+IllegalArgumentException Error occur
+```
 
 Can use `default-init-method` for common init method.
 
@@ -363,6 +361,7 @@ public class SingerWithJSR250 {
 ##  4 Declaring an Initialization Method Using @Bean
 
 - `@Bean(initMethod = "init")` = Another way to declare the initialization method for a bean 
+- Not use xml, Just add @Configuration in java code to set properties
 - `@Lazy` = `default-lazy-init="true"` 
 
 ```java
@@ -418,7 +417,7 @@ public class SingerConfigDemo {
 - Bean creation process : (just see Order above)
   - constructor is called to create the bean.
   - dependencies are injected (setters are called).
-  -  pre-initialization `BeanPostProcessor` infrastructure beans are consulted to see whether they want to call anything from this bean 
+  - pre-initialization `BeanPostProcessor` infrastructure beans are consulted to see whether they want to call anything from this bean 
     - `@PostConstruct` annotation is registered by `CommonAnnotationBeanPostProcessor` and called
   - `InitializingBean`’s `afterPropertiesSet` is executed (invoked by a `BeanFactory`)
   - init-method attribute is executed
@@ -431,18 +430,16 @@ public class SingerConfigDemo {
   - allow beans to end any long-running processes they may have started.
     - Q. Does it mean that the application shuts down once the process finish? (??)
   - allow beans to receive notification that `destroySingletons()` has been called
-- Usually, create and configure a resource in the **initialization callback** and then release the resource in the **destruction callback**
+- Usually, **create and configure a resource in** the initialization callback and then **release the resource in** the destruction callback
 
 ## 6 Executing a Method When a Bean Is Destroyed
 
-- 4 way
-  - callback method mechanism (`destroy()` method + `destroy-method="destroy"` attribute)
-  - callback interface mechanism (`destroy()` method + `DisposableBean` interface)
+- 4 way to hook into bean destruction  [link](https://howtodoinjava.com/spring-core/spring-bean-life-cycle/)
+  - Custom `destroy()` methods in bean configuration file
+  - `DisposableBean` callback interfaces
     - not much difference between two above. 
-  - `@PreDestroy` 
-  - `@Bean(initMethod = "afterPropertiesSet", destroyMethod = "destroy")`
-- `destroy()` = designate a method to be called when a bean is destroyed
-- Spring will not call this method for those beans with **prototype scope**
+  - `@PreDestroy` annotations 
+  - `@Bean(initMethod = "afterPropertiesSet", destroyMethod = "destroy")` for Java Configuration
 
 ```java
 import java.io.File;
@@ -484,6 +481,9 @@ public class DestructiveBean implements InitializingBean {
     }
 }
 ```
+
+- `destroy()` = designate a method to be called when a bean is destroyed
+- Spring will not call this method for those beans with **prototype scope**
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -568,6 +568,15 @@ public class DestructiveBeanWithInterface implements InitializingBean, Disposabl
         p:filePath=
          "#{systemProperties'java.io.tmpdir'}#{systemProperties'file.separator'}test.txt"/>
 </beans>
+```
+
+```
+Initializing Bean
+File exists: true
+Calling destroy()
+Destroying Bean
+File exists: false
+Called destroy()
 ```
 
 ## 7 Using the JSR-250 @PreDestroy Annotation
@@ -698,17 +707,17 @@ public class DestructiveBeanConfigDemo {
 
 > [BeanNameAware and BeanFactoryAware Interfaces in Spring](https://www.baeldung.com/spring-bean-name-factory-aware)
 >
-> - BeanNameAware makes the object aware of the bean name defined in the container.
-> - BeanFactoryAware is used to inject the BeanFactory object
-> - The typical **use case** **for** ***BeanNameAware*** could be acquiring the bean name **for logging or wiring purposes**. For the ***BeanFactoryAware*** it could be the ability **to use a spring bean from legacy code**. **In most cases**, we should **avoid using** any of the *Aware* interfaces, unless we need them. Implementing these interfaces will **couple the code** to the Spring framework.
+> - `BeanNameAware` makes the object aware of the bean name defined in the container.
+> - `BeanFactoryAware` is used to inject the `BeanFactory` object
+> - The typical **use case** **for** `BeanNameAware` could be acquiring the bean name **for logging or wiring purposes**. For the ***BeanFactoryAware*** it could be the ability **to use a spring bean from legacy code**. **In most cases**, we should **avoid using** any of the *Aware* interfaces, **unless** we need them. Implementing these interfaces will **couple the code** to the Spring framework.
 
 #### 10.1 Using the BeanNameAware Interface
 
 - can be implemented by a bean that wants to obtain its own name
-- Spring calls the setBeanName() method after it has finished configuring your bean but before any life-cycle callbacks (initialization or destroy) are called (see sequence of life cycle above)
+- Spring calls the `setBeanName()` method after it has finished configuring your bean but before any life-cycle callbacks (initialization or destroy) are called (see sequence of life cycle above)
 - Call sequence: `BeanNameAware.setBeanName()` is called **before** the first instance of the bean is returned to your application via a call to `ApplicationContext.getBean()`
   - Q. Does this mean that one cannot use name in `sing()` method? then we can add it to bug pattern... (??)
-- Useful for improving quality of log messages
+- Useful for improving quality of **log** messages
 - Q. What does it mean? - "Avoid being tempted to give your bean names business meaning just because you can access them" (??)
 
 ```java
@@ -844,7 +853,7 @@ public class DestructiveBeanWithInterface {
 
 #### 11.1 FactoryBean Example: The MessageDigestFactoryBean 
 
-maybe we do not need to know?
+do not need to know?
 
 - cryptographic processing
   - generating a message digest
@@ -980,6 +989,7 @@ public class MessageDigesterConfigDemo {
     }
 }
 ```
+
 ## 12 Accessing a FactoryBean Directly
 
 - How access?
@@ -1015,6 +1025,8 @@ public class AccessingFactoryBeans {
 ## 13 Using the factory-bean and factory-method Attributes
 
 not know how the codes works
+
+보안에 연관된거 같으면서도, 스프링 기능을 설명해서 알아야할 거 같음
 
 ```java
 import java.security.MessageDigest;
@@ -1304,6 +1316,8 @@ Setting URL: https://spring.io/
 - From Spring 3
   - Spring introduced the **Type Conversion API** and the **Field Formatting Service Provider Interface** (**SPI**), which provide a simpler and well-structured API to perform type conversion and field formatting. It’s especially useful for web application development. (see details in chapter 10)
 
+어떻게 동작하는지 순서를 모르겠네 
+
 ```java
 public class FullName {
     private String firstName;
@@ -1343,7 +1357,7 @@ public class NamePropertyEditor extends PropertyEditorSupport {
 
 `ApplicationContext` configuration of  `CustomEditorConfigurer` and `NamePropertyEditor`
 
-- should notice two things 
+- should notice two things 어렵다
   - custom `PropertyEditors` get injected into the `CustomEditorConfigurer` class by using the Map-typed `customEditors` property
   - each entry in the Map represents a single `PropertyEditor`, with the key of the entry being the name of the class for which the `PropertyEditor` is used. 
 
@@ -1403,6 +1417,516 @@ ApplicationContext supports the following features:
 - Resource management and access	 
 - Additional life-cycle interfaces 	 
 - Improved automatic configuration of infrastructure components
+
+#### 15.1 Internationalization with the MessageSource
+
+```
+import java.util.Locale;
+import org.springframework.context.support.GenericXmlApplicationContext;
+public class MessageSourceDemo {
+ public static void main(String... args) {
+ GenericXmlApplicationContext ctx = new GenericXmlApplicationContext();
+ ctx.load("classpath:spring/app-context-xml.xml");
+ ctx.refresh();
+ Locale english = Locale.ENGLISH;
+ Locale german = new Locale("de", "DE");
+ System.out.println(ctx.getMessage("msg", null, english));
+ System.out.println(ctx.getMessage("msg", null, german));
+ System.out.println(ctx.getMessage("nameMsg", new Object[]
+ { "John", "Mayer" }, english));
+ System.out.println(ctx.getMessage("nameMsg", new Object[]
+ { "John", "Mayer" }, german));
+ ctx.close();
+ }
+}
+```
+
+```
+<beans ...>
+ <bean id="messageSource"
+ class="org.springframework.context.support.ResourceBundleMessageSource"
+ p:basenames-ref="basenames"/>
+ <util:list id="basenames">
+ <value>buttons</value>
+ <value>labels</value>
+ </util:list>
+</beans>
+```
+
+
+
+#### 15.2 Using MessageSource in Stand-Alone Applications
+
+#### 15.3 Application Events
+
+```
+import org.springframework.beans.BeansException;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationContextAware;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+public class Publisher implements ApplicationContextAware {
+ private ApplicationContext ctx;
+ public void setApplicationContext(ApplicationContext applicationContext)
+ throws BeansException {
+ this.ctx = applicationContext;
+ }
+ public void publish(String message) {
+ ctx.publishEvent(new MessageEvent(this, message));
+ }
+ public static void main(String... args) {
+ ApplicationContext ctx = new ClassPathXmlApplicationContext(
+ "classpath:spring/app-context-xml.xml");
+ Publisher pub = (Publisher) ctx.getBean("publisher");
+ pub.publish("I send an SOS to the world... ");
+ pub.publish("... I hope that someone gets my...");
+ pub.publish("... Message in a bottle");
+ }
+}
+```
+
+```
+<beans ...>
+ <bean id="publisher"
+ class="com.apress.prospring5.ch4.Publisher"/>
+ <bean id="messageEventListener"
+ class="com.apress.prospring5.ch4.MessageEventListener"/>
+</beans>
+```
+
+
+
+## 16 Accessing Resources
+
+```
+import java.io.File;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.core.io.Resource;
+public class ResourceDemo {
+ public static void main(String... args) throws Exception{
+ ApplicationContext ctx = new ClassPathXmlApplicationContext();
+ File file = File.createTempFile("test", "txt");
+ file.deleteOnExit();
+ Resource res1 = ctx.getResource("file://" + file.getPath());
+ displayInfo(res1);
+ Resource res2 = ctx.getResource("classpath:test.txt");
+ displayInfo(res2);
+ Resource res3 = ctx.getResource("http://www.google.com");
+ displayInfo(res3);
+ }
+ private static void displayInfo(Resource res) throws Exception{
+ System.out.println(res.getClass());
+ System.out.println(res.getURL().getContent());
+ System.out.println("");
+ }
+}
+```
+
+
+
+## 17 Configuration Using Java Classes
+
+#### 17.1 ApplicationContext Configuration in Java
+
+```
+public interface MessageProvider {
+ String getMessage();
+}
+//chapter03/constructor-injection/src/main/java/com/apress/prospring5/
+// ch3/xml/ConfigurableMessageProvider.java
+package com.apress.prospring5.ch3.xml;
+import com.apress.prospring5.ch2.decoupled.MessageProvider;
+public class ConfigurableMessageProvider implements MessageProvider {
+ private String message = "Default message";
+ public ConfigurableMessageProvider() {
+ }
+ public ConfigurableMessageProvider(String message) {
+ this.message = message;
+ }
+ public void setMessage(String message) {
+ this.message = message;
+ }
+ public String getMessage() {
+ return message;
+ }
+}
+```
+
+```
+public interface MessageRenderer {
+ void render();
+ void setMessageProvider(MessageProvider provider);
+ MessageProvider getMessageProvider();
+}
+//chapter02/hello-world/src/main/java/com/apress/prospring5/
+// ch2/decoupled/StandardOutMessageRenderer.java
+package com.apress.prospring5.ch2.decoupled;
+public class StandardOutMessageRenderer
+ implements MessageRenderer {
+ private MessageProvider messageProvider;
+ public StandardOutMessageRenderer(){
+ System.out.println(" -->
+ StandardOutMessageRenderer: constructor called");
+ }
+ @Override
+ public void render() {
+ if (messageProvider == null) {
+ throw new RuntimeException(
+ "You must set the property messageProvider of class:"
+ + StandardOutMessageRenderer.class.getName());
+ } System.out.println(messageProvider.getMessage());
+ }
+ @Override
+ public void setMessageProvider(MessageProvider provider) {
+ System.out.println(" -->
+ StandardOutMessageRenderer: setting the provider");
+ this.messageProvider = provider;
+ }
+ @Override
+ public MessageProvider getMessageProvider() {
+ return this.messageProvider;
+ }
+}
+```
+
+```
+<beans ...>
+ <bean id="messageRenderer"
+ class="com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer"
+ p:messageProvider-ref="messageProvider"/>
+ <bean id="messageProvider"
+ class="com.apress.prospring5.ch3.xml.ConfigurableMessageProvider"
+ c:message="This is a configurable message"/>
+</beans>
+```
+
+```
+import com.apress.prospring5.ch2.decoupled.MessageRenderer;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+public class JavaConfigXMLExample {
+public static void main(String... args) {
+ ApplicationContext ctx = new ClassPathXmlApplicationContext("
+ classpath:spring/app-context-xml.xml");
+ MessageRenderer renderer =
+ ctx.getBean("messageRenderer", MessageRenderer.class);
+ renderer.render();
+ }
+}
+```
+
+```
+import com.apress.prospring5.ch2.decoupled.MessageProvider;
+import com.apress.prospring5.ch2.decoupled.MessageRenderer;
+import com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer;
+import com.apress.prospring5.ch3.xml.ConfigurableMessageProvider;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+@Configuration
+public class AppConfig {
+ @Bean
+ public MessageProvider messageProvider() {
+ return new ConfigurableMessageProvider();
+ }
+ @Bean
+ public MessageRenderer messageRenderer() {
+ MessageRenderer renderer = new StandardOutMessageRenderer();
+ renderer.setMessageProvider(messageProvider());
+ return renderer;
+ }
+}
+```
+
+```
+import com.apress.prospring5.ch2.decoupled.MessageRenderer;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+public class JavaConfigExampleOne {
+ public static void main(String... args) {
+ ApplicationContext ctx = new
+ AnnotationConfigApplicationContext(AppConfig.class);
+ MessageRenderer renderer =
+ ctx.getBean("messageRenderer", MessageRenderer.class);
+ renderer.render();
+ }
+}
+
+```
+
+```
+import com.apress.prospring5.ch2.decoupled.MessageProvider;
+import com.apress.prospring5.ch2.decoupled.MessageRenderer;
+import com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer;
+import com.apress.prospring5.ch3.xml.ConfigurableMessageProvider;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+public class JavaConfigSimpleExample {
+ @Configuration
+ static class AppConfigOne {
+ @Bean
+ public MessageProvider messageProvider() {
+ return new ConfigurableMessageProvider();
+ }
+ @Bean
+ public MessageRenderer messageRenderer() {
+ MessageRenderer renderer = new StandardOutMessageRenderer();
+ renderer.setMessageProvider(messageProvider());
+ return renderer;
+ }
+ }
+ public static void main(String... args) {
+ ApplicationContext ctx = new
+ AnnotationConfigApplicationContext(AppConfig.class);
+ MessageRenderer renderer =
+ ctx.getBean("messageRenderer", MessageRenderer.class);
+ renderer.render();
+ }
+}
+```
+
+```
+import com.apress.prospring5.ch2.decoupled.MessageProvider;
+import com.apress.prospring5.ch2.decoupled.MessageRenderer;
+import com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.PropertySource;
+import org.springframework.core.env.Environment;
+@Configuration
+@PropertySource(value = "classpath:message.properties")
+public class AppConfigOne {
+ @Autowired
+ Environment env;
+ @Bean
+ public MessageProvider messageProvider() {
+ return new ConfigurableMessageProvider(env.getProperty("message"));
+ }
+ @Bean(name = "messageRenderer")
+ public MessageRenderer messageRenderer() {
+ MessageRenderer renderer = new StandardOutMessageRenderer();
+ renderer.setMessageProvider(messageProvider());
+ return renderer;
+ }
+}
+```
+
+```
+import com.apress.prospring5.ch2.decoupled.MessageProvider;
+import com.apress.prospring5.ch2.decoupled.MessageRenderer;
+import com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.*;
+import org.springframework.core.env.Environment;
+@Configuration
+@PropertySource(value = "classpath:message.properties")
+public class AppConfig {
+ @Autowired
+ Environment env;
+ @Bean
+ @Lazy
+ public MessageProvider messageProvider() {
+ return new ConfigurableMessageProvider(env.getProperty("message"));
+ }
+ @Bean(name = "messageRenderer")
+ @Scope(value="prototype")
+ @DependsOn(value="messageProvider")
+ public MessageRenderer messageRenderer() {
+ MessageRenderer renderer = new StandardOutMessageRenderer();
+ renderer.setMessageProvider(messageProvider());
+ return renderer;
+ }
+}
+```
+
+```
+import com.apress.prospring5.ch2.decoupled.MessageProvider;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+@Service("provider")
+public class ConfigurableMessageProvider implements MessageProvider {
+ private String message;
+ public ConfigurableMessageProvider(
+ @Value("Love on the weekend")String message) {
+ this.message = message;
+ }
+ @Override
+ public String getMessage() {
+ return this.message;
+ }
+}
+```
+
+```
+import com.apress.prospring5.ch2.decoupled.MessageProvider;
+import com.apress.prospring5.ch2.decoupled.MessageRenderer;
+import com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.*;
+@Configuration
+@ComponentScan(basePackages={"com.apress.prospring5.ch4.annotated"})
+public class AppConfigTwo {
+ @Autowired
+ MessageProvider provider;
+ @Bean(name = "messageRenderer")
+ public MessageRenderer messageRenderer() {
+ MessageRenderer renderer =
+ new StandardOutMessageRenderer();
+ renderer.setMessageProvider(provider);
+ return renderer;
+ }
+}
+```
+
+```
+import com.apress.prospring5.ch2.decoupled.MessageRenderer;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+public class JavaConfigExampleTwo {
+ public static void main(String... args) {
+ ApplicationContext ctx = new
+ AnnotationConfigApplicationContext(AppConfigTwo.class);
+ MessageRenderer renderer =
+ ctx.getBean("messageRenderer", MessageRenderer.class);
+ renderer.render();
+ }
+}
+```
+
+```
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+@Configuration
+@ComponentScan(basePackages={"com.apress.prospring5.ch4.annotated"})
+public class AppConfigFour { }
+package com.apress.prospring5.ch4.multiple;
+import com.apress.prospring5.ch2.decoupled.MessageProvider;
+import com.apress.prospring5.ch2.decoupled.MessageRenderer;
+import com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
+@Configuration
+@Import(AppConfigFour.class)
+public class AppConfigThree {
+ @Autowired
+ MessageProvider provider;
+ @Bean(name = "messageRenderer")
+ public MessageRenderer messageRenderer() {
+ MessageRenderer renderer = new StandardOutMessageRenderer();
+ renderer.setMessageProvider(provider);
+ return renderer;
+ }
+}
+```
+
+#### 17.2 Spring Mixed Configuration
+
+```
+<beans ...>
+ <bean id="provider"
+ class="com.apress.prospring5.ch4.ConfigurableMessageProvider"
+ p:message="Love on the weekend" />
+</beans>
+```
+
+```
+import com.apress.prospring5.ch2.decoupled.MessageProvider;
+import com.apress.prospring5.ch2.decoupled.MessageRenderer;
+import com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.ImportResource;
+@Configuration
+@ImportResource(value="classpath:spring/app-context-xml-01.xml")
+public class AppConfigFive {
+ @Autowired
+ MessageProvider provider;
+ @Bean(name = "messageRenderer")
+ public MessageRenderer messageRenderer() {
+ MessageRenderer renderer = new StandardOutMessageRenderer();
+ renderer.setMessageProvider(provider);
+ return renderer;
+ }
+}
+```
+
+```
+<beans ...>
+ <context:annotation-config/>
+ <bean class="com.apress.prospring5.ch4.mixed.AppConfigSix"/>
+ <bean id="messageRenderer"
+ class="com.apress.prospring5.ch2.decoupled.StandardOutMessageRenderer"
+ p:messageProvider-ref="provider"/>
+</beans>
+```
+
+```
+import com.apress.prospring5.ch2.decoupled.MessageProvider;
+import com.apress.prospring5.ch4.annotated.ConfigurableMessageProvider;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+@Configuration
+public class AppConfigSix {
+ @Bean
+ public MessageProvider provider() {
+ return new ConfigurableMessageProvider("Love on the weekend");
+ }
+}
+```
+
+```
+import com.apress.prospring5.ch2.decoupled.MessageRenderer;
+import com.apress.prospring5.ch4.mixed.AppConfigFive;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+public class JavaConfigExampleThree {
+ public static void main(String... args) {
+ ApplicationContext ctx =
+ new ClassPathXmlApplicationContext
+ ("classpath:spring/app-context-xml-02.xml");
+ MessageRenderer renderer =
+ ctx.getBean("messageRenderer", MessageRenderer.class);
+ renderer.render();
+ }
+}
+```
+
+
+
+#### 17.3 Java or XML Configuration?
+
+## 18 Profiles
+
+#### 18.1 An Example of Using the Spring Profiles Feature
+
+## 19 Spring Profiles Using Java Configuration
+
+#### 19.1 Considerations for Using Profiles 
+
+## 20 Environment and PropertySource Abstraction 
+
+
+
+## 21 Configuration Using JSR-330 Annotations
+
+
+
+## 22 Configuration Using Groovy xxx
+
+## 23 Spring Boot
+
+
+
+
+
+
 
 
 
