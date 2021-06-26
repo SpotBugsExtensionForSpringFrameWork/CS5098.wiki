@@ -25,6 +25,10 @@ public class ConfigurableMessageProvider implements MessageProvider {
 ```
 
 ## Solution
+Use SpEL
+```java
+@Value("#{injectSimpleConfig.name}")
+```
 ```xml
 <beans ...>
     <context:component-scan
@@ -49,6 +53,10 @@ Pro Spring - chapter 3 (60 page) <br>
 </beans>
 ```
 
+
+read more "Using Injection Parameters" in Pro Spring 5 (66 page)
+"Injecting Simple Values" 
+"Injecting Values by Using SpEL"
 
 
 
