@@ -19,6 +19,30 @@ public class InvalidInitExampleBean {
 }
 ```
 
+This seems relevant to this (Pro Spring 5 - 109 page)
+"This is a Spring-specific interface that forces an implementation of a setter for an ApplicationContext object. It is automatically detected by the Spring IoC container, and the ApplicationContext that the bean is created in is injected into it. This is done after the constructor of the bean is called, so obviously using ApplicationContext in the constructor will lead to a NullPointerException."
+```java
+import org.springframework.beans.BeansException;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationContextAware;
+public class Singer implements ApplicationContextAware { 
+    ApplicationContext ctx; 
+    @Override
+    public void setApplicationContext( ApplicationContext applicationContext) 
+      				  throws BeansException { 
+        this.ctx = applicationContext;
+    }
+    private Guitar guitar;
+    public Singer(){ // ctx should not be accessed here -> NPE
+    }
+    public void sing() {
+        guitar = ctx.getBean("gopher", Guitar.class);
+        guitar.sing();
+    }
+}
+```
+
+
 ## Solutions
 - Solution 1: use @PostConstruct
 ```java
