@@ -10,8 +10,7 @@
 * [ Try not to hardcode the value in @Value, since it causes a recompile process to change the value. @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice10) 
 * [ Avoid using ApplicationContextAware interface @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice11) 
 * [ Avoid accessing FactoryBean directly and invoking its getObject() manually, and let Spring do it for you @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice12) 
-
-
+* [ Do not replace @Resource with @Autowire + @Qualifier for collection type @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice13) 
 
 
 
