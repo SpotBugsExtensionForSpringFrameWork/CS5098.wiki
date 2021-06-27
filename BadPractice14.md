@@ -28,7 +28,7 @@ string2
 java.lang.String#0 // ID given by Spring. (In the version of Spring before 3.1) the number is limited.
 java.lang.String#1
 ```
-"As a general practice, you should give your bean a name by using the id attribute and then associate the bean with other names by using name aliasing, as discussed in the next section."
+"As a general practice, you should give your bean a name by using the id attribute and then associate the bean with other names by using name aliasing,"
 ```xml
 <beans ...>
     <bean id="john" name="john johnny,jonathan;jim" class="java.lang.String"/>
