@@ -25,7 +25,7 @@ public class BeanNamingTest {
 Result
 string1
 string2
-java.lang.String#0 // ID given by Spring. the number is limited.
+java.lang.String#0 // ID given by Spring. (In the version of Spring before 3.1) the number is limited.
 java.lang.String#1
 ```
 
