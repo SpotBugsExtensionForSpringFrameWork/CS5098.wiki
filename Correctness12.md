@@ -22,3 +22,5 @@ public class BeanB implements IBeanB {
 }
 ```
 Spring will not be able to resolve this kind of wiring scenario 
+## Reference List
+https://www.baeldung.com/spring-beancreationexception#1-the-orgspringframeworkbeansfactorybeancurrentlyincreationexception
