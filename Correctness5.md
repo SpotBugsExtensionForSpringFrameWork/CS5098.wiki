@@ -1,7 +1,6 @@
-Summary: 
+Bug patterns name: One of three forms (Java, XML, Annotation-based) must exist for Spring configuration.
 
 ## Description
-One of three forms (Java, XML, Annotation-based) must exist for Spring configuration.
 ### Java-based config 
 ```java
 @Configuration
