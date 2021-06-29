@@ -9,7 +9,7 @@
 * [ NoSuchMethodException @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness9) 
 * [ NotWritablePropertyException @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness10) 
 * [ Bean should be defined if it is used in the Spring configuration file. (CannotLoadBeanClassException) @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness11) 
-* [ BeanCurrentlyInCreationException @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness12) 
+* [ Using constructor injection, beware of circular dependencies (BeanCurrentlyInCreationException) @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness12) 
 * [ Proxied Beans #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness13) 
 * [ Component Annotation Missing #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness14) 
 * [ Non-unique Dependency Resolution #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness15) 
