@@ -22,5 +22,7 @@ simple - If any dependency is injected in the final fields, then it is considere
 
 
 ## Reference List
-
 Pro Spring 5 (5th edition) - Chapter 3 (65 page)
+
+
+https://stackoverflow.com/questions/34580033/spring-io-autowired-the-blank-final-field-may-not-have-been-initialized
