@@ -22,4 +22,4 @@ public class BeanZ{
 ```
 
 ## Reference List
-https://www.baeldung.com/spring-beancreationexception
+https://www.baeldung.com/spring-beancreationexception#cause-5
