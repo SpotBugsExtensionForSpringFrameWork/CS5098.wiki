@@ -10,7 +10,7 @@
 * [ NotWritablePropertyException @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness10) 
 * [ Bean should be defined if it is used in the Spring configuration file. (CannotLoadBeanClassException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness11) 
 * [ Using constructor injection, beware of circular dependencies (BeanCurrentlyInCreationException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness12) 
-* [ Proxied Beans #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness13) 
+* [ Proxied Beans #BeansExceptions @YooChul @YC:dog:??](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness13) 
 * [ Component Annotation Missing #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness14) 
 * [ Non-unique Dependency Resolution #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness15) 
 * [ BeanDefinitionOverrideException #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness16) 
