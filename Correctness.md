@@ -24,7 +24,6 @@
 * [ @Async - calling the async method from within the same class won't work @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness26) 
 * [ @Autowired annotation can be applied to only one of the constructor methods @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness27) 
 * [ Field injection cannot be used for final fields. @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness28) 
-* [ @AliasFor cannot be used on any stereotype annotations (@Component and its specializations).  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness29) 
 
 
 
@@ -36,7 +35,7 @@
 * [ Bean should be defined if it is used in the Spring configuration file. (CannotLoadBeanClassException) reason: too basic @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness11) 
 * [ NoSuchMethodException @YooChul reason: cannot find evidence and probably default constructor is automatically made in IDE ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness9) 
 * [ One of three forms (Java, XML, Annotation-based) must exist for Spring configuration. @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness5) 
-
+* [ @AliasFor cannot be used on any stereotype annotations (@Component and its specializations).  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness29) 
 
 
 ## Will delete
