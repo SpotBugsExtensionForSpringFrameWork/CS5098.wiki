@@ -15,6 +15,9 @@ private String someProperty;
 some.property=someValue
 ```
 
+## Theory
+
+
 ## Reference List
 https://www.baeldung.com/spring-beandefinitionstoreexception
 
