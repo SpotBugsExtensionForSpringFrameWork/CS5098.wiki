@@ -1,6 +1,6 @@
 Bug pattern name: Infinite Recursion with Jackson Library
 
-## What is it?
+## Description
 User-Item (1:N)
 ```java
 public class User {
