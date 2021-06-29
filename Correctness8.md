@@ -22,4 +22,4 @@ public class Config {
 
 
 ## Reference List
-[Baeldung](https://www.baeldung.com/spring-beandefinitionstoreexception)
+https://www.baeldung.com/spring-beancreationexception#2-javalanginstantiationexception
