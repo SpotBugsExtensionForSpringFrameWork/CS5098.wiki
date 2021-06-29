@@ -1,6 +1,6 @@
-[baeldung](https://www.baeldung.com/spring-nosuchbeandefinitionexception)
+Bug pattern name:
 
-## Cause: Proxied Beans
+## Description
 
 When a bean in the context is proxied using the JDK Dynamic Proxy mechanism, then the proxy will not extend the target bean (it will, however, implement the same interfaces).
 
@@ -42,3 +42,5 @@ public class ServiceB implements IServiceB{
     ...
 }
 ```
+## Reference List
+[baeldung](https://www.baeldung.com/spring-nosuchbeandefinitionexception)
