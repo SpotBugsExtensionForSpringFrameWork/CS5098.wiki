@@ -5,7 +5,7 @@
 * [ One of three forms (Java, XML, Annotation-based) must exist for Spring configuration. @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness5) 
 * [ Property in placeholder should be defined @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness6) 
 * [ Spring doesn't know which component to autowire (NoUniqueBeanDefinitionException) @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness7) 
-* [ InstantiationException @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness8) 
+* [ Bean should not be an abstract class. (InstantiationException) @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness8) 
 * [ NoSuchMethodException @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness9) 
 * [ NotWritablePropertyException @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness10) 
 * [ CannotLoadBeanClassException @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness11) 
