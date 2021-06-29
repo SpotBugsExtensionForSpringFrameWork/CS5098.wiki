@@ -1,10 +1,10 @@
 ## (probably) Fully understood and theorized Bug Patterns 
-* [BugPatternName2 @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness2) 
 * [Inject a Value to static field @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness3) 
 * [ While using constructor injection, beware of circular dependencies (BeanCurrentlyInCreationException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness12) 
 
 
 ## Waiting List for theorization
+* [BugPatternName2 @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness2) 
 * [ Property in placeholder should be defined (BeanDefinitionStoreException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness6) 
 * [ Spring doesn't know which component to autowire (NoUniqueBeanDefinitionException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness7) 
 * [ Bean should not be an abstract class. (InstantiationException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness8) 
