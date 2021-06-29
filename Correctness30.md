@@ -1,8 +1,6 @@
-Bug patterns name:
+Bug patterns name: We can't use @Autowired on a constructor of an abstract class
 
 ## Description
-We can't use @Autowired on a constructor of an abstract class.
-
 Spring doesn't evaluate the @Autowired annotation on a constructor of an abstract class. The subclass should provide the necessary arguments to the super constructor.
 
 Instead, we should use @Autowired on the constructor of the subclass:
