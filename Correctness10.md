@@ -1,6 +1,6 @@
+Bug pattern name: NotWritablePropertyException
 
-[baeldung](https://www.baeldung.com/spring-beancreationexception)
-
+## Description
 Yet another possiblity is defining a bean – BeanA – with a reference to another bean – BeanB – without having the corresponding **setter method** in BeanA:
 ```java
 @Component
@@ -27,3 +27,5 @@ public class BeanA {
     }
 }
 ```
+## Reference List
+[baeldung](https://www.baeldung.com/spring-beancreationexception)
