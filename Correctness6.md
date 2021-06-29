@@ -1,4 +1,5 @@
-Summary: 
+Summary: To use Placeholder, Property must exist in the property file
+
 ## Description
 Could Not Resolve Placeholder - assummed that 'some.property' is not defined.
 ```java
