@@ -22,4 +22,4 @@ public class BeanZ{
 ```
 
 ## Reference List
-[Baeldung](https://www.baeldung.com/spring-beandefinitionstoreexception)
+https://www.baeldung.com/spring-beancreationexception
