@@ -37,9 +37,15 @@ public void givenBidirectionRelation_whenSerializing_thenException()
 - Deserialize With @JsonIdentityInfo
 - Use Custom Deserializer
 
-# How to spot this?
+## Theory
+1 Two entities have a reference to each other and the relation of them is one to many. 
+2 The many side is serialized.
 
-# Reference List
+For Jackson to work well, one of the two sides of the relationship should not be serialized, in order to avoid the infite loop that causes your stackoverflow error.
+
+## How to spot this?
+
+## Reference List
 https://stackoverflow.com/questions/3325387/infinite-recursion-with-jackson-json-and-hibernate-jpa-issue
 https://www.baeldung.com/jackson-bidirectional-relationships-and-infinite-recursion
 
