@@ -1,4 +1,4 @@
-Summary: To use Placeholder, Property must exist in the property file
+Summary: Property in placeholder should be defined
 
 ## Description
 Could Not Resolve Placeholder - assummed that 'some.property' is not defined.
