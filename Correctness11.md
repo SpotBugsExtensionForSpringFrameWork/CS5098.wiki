@@ -9,7 +9,8 @@ Bug pattern name: Bean should be defined if it is used in the Spring configurati
 ```
 
 ## Solution
-Make the bean defined in the configuration file
+Create the bean defined in the configuration file <br>
+Use annotation - any stereotype annotation.
 ```java
 Package com.baeldung.web.BeanZ;
 
