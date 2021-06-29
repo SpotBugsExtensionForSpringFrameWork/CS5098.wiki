@@ -5,6 +5,9 @@
 * [ Spring doesn't know which component to autowire (NoUniqueBeanDefinitionException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness7) 
 * [ Bean should not be an abstract class. (InstantiationException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness8) 
 * [ While using constructor injection, beware of circular dependencies (BeanCurrentlyInCreationException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness12) 
+
+
+## Waiting List for theorization
 * [ Component Annotation Missing #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness14) 
 * [ Non-unique Dependency Resolution #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness15) 
 * [ BeanDefinitionOverrideException #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness16) 
@@ -24,13 +27,16 @@
 * [ @AliasFor cannot be used on any stereotype annotations (@Component and its specializations).  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness29) 
 * [ We can't use @Autowired on a constructor of an abstract class.  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness30) 
 
+
 ## Need to Study
 * [ Proxied Beans #BeansExceptions @YooChul reason: Concept of Proxy and Transaction part is not familiar ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness13) 
+
 
 ## Not Sure
 * [ Bean should be defined if it is used in the Spring configuration file. (CannotLoadBeanClassException) reason: too basic @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness11) 
 * [ NoSuchMethodException @YooChul reason: cannot find evidence and probably default constructor is automatically made in IDE ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness9) 
 * [ One of three forms (Java, XML, Annotation-based) must exist for Spring configuration. @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness5) 
+
 
 
 ## Will delete
