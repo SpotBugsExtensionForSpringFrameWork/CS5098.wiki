@@ -1,7 +1,5 @@
-[Baeldung](https://www.baeldung.com/spring-beandefinitionstoreexception)
-
-Bean should not be an abstract class.
-
+Bug pattern name: Bean should not be an abstract class.
+## Description
 ```java
 @Component
 public abstract class BeanA implements IBeanA { ... }
@@ -21,3 +19,7 @@ public class Config {
 }
 ```
 
+
+
+## Reference List
+[Baeldung](https://www.baeldung.com/spring-beandefinitionstoreexception)
