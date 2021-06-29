@@ -18,5 +18,10 @@ public class BeanZ{
  //...
 }
 ```
+or
+define in XML file
+```
+<bean id="beanZ" class="com.baeldung.web.BeanZ"/>
+```
 ## Reference List
 [Baeldung](https://www.baeldung.com/spring-beandefinitionstoreexception)
