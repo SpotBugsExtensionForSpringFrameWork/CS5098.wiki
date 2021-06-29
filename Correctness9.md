@@ -1,5 +1,4 @@
-
-[baeldung](https://www.baeldung.com/spring-beancreationexception)
+## Description
 If a bean has no default constructor and Spring tries to instantiate it by looking for that constructor, this will result in a runtime exception; for example:
 
 ```java
@@ -12,3 +11,6 @@ public class BeanA implements IBeanA {
     }
 }
 ```
+
+## Reference List
+https://www.baeldung.com/spring-beancreationexception
