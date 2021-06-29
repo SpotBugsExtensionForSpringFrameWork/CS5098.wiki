@@ -16,8 +16,8 @@ some.property=someValue
 ```
 
 ## Theory
+There are two way to load properties files into Spring’s ApplicationContext: XML and Java annotation. 
 
-## Implementation Strategy
 
 
 ## Reference List
