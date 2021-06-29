@@ -1,9 +1,7 @@
 Bug pattern name: While using constructor injection, beware of circular dependencies (BeanCurrentlyInCreationException)
 
 ## Description 
-
-One of the subclasses of BeanCreationException is the BeanCurrentlyInCreationException; this usually occurs when using constructor injection – for example, in a case of circular dependencies:
-
+BeanCurrentlyInCreationException (One of the subclasses of BeanCreationException) will be thrown
 ```java
 // Example 1
 @Component
