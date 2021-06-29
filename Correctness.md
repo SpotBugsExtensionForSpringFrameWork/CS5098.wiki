@@ -1,5 +1,4 @@
 # 
-* [Infinite Recursion #JacksonLibrary @YooChul [Will delete] This seems not to be directly relevant to Spring](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness1) 
 * [BugPatternName2 @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness2) 
 * [Inject a Value to static field @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness3) 
 * [ One of three forms (Java, XML, Annotation-based) must exist for Spring configuration. @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness5) 
@@ -33,7 +32,8 @@
 
 
 
-
+## Will delete - since it is not directly relevant to Spring Framework
+* [Infinite Recursion #JacksonLibrary @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness1) 
 
 
 
