@@ -6,7 +6,7 @@
 * [ Spring doesn't know which component to autowire (NoUniqueBeanDefinitionException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness7) 
 * [ Bean should not be an abstract class. (InstantiationException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness8) 
 * [ NotWritablePropertyException @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness10) 
-* [ Using constructor injection, beware of circular dependencies (BeanCurrentlyInCreationException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness12) 
+* [ While using constructor injection, beware of circular dependencies (BeanCurrentlyInCreationException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness12) 
 * [ Proxied Beans #BeansExceptions @YooChul @YC:dog:??](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness13) 
 * [ Component Annotation Missing #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness14) 
 * [ Non-unique Dependency Resolution #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness15) 
