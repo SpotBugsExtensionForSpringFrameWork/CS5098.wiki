@@ -29,11 +29,12 @@
 * [ We can't use @Autowired on a constructor of an abstract class.  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness30) 
 
 
-
+## Not Sure
+* [ Bean should be defined if it is used in the Spring configuration file. (CannotLoadBeanClassException) reason: too basic @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness11) 
 
 ## Will delete
 * [Infinite Recursion #JacksonLibrary @YooChul reason: since it is not directly relevant to Spring Framework](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness1) 
-* [ Bean should be defined if it is used in the Spring configuration file. (CannotLoadBeanClassException) reason: too basic @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness11) 
+
 
 
 
