@@ -4,7 +4,6 @@
 * [ Property in placeholder should be defined (BeanDefinitionStoreException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness6) 
 * [ Spring doesn't know which component to autowire (NoUniqueBeanDefinitionException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness7) 
 * [ Bean should not be an abstract class. (InstantiationException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness8) 
-* [ NotWritablePropertyException @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness10) 
 * [ While using constructor injection, beware of circular dependencies (BeanCurrentlyInCreationException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness12) 
 * [ Component Annotation Missing #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness14) 
 * [ Non-unique Dependency Resolution #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness15) 
@@ -33,8 +32,12 @@
 * [ NoSuchMethodException @YooChul reason: cannot find evidence and probably default constructor is automatically made in IDE ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness9) 
 * [ One of three forms (Java, XML, Annotation-based) must exist for Spring configuration. @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness5) 
 
+
 ## Will delete
 * [Infinite Recursion #JacksonLibrary @YooChul reason: since it is not directly relevant to Spring Framework](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness1) 
+* [ NotWritablePropertyException @YooChul reason: this is better to be replaced with checking of correct implementation on DI injection rules - setter, constructor, field](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness10) 
+
+
 
 
 
