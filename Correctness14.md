@@ -4,7 +4,7 @@ Bug pattern name: Component Annotation Missing UnsatisfiedDependencyException (o
 ## Description
 UnsatisfiedDependencyException will be thrown when some bean or property dependency isn't satisfied. <br>
 This may happen when Spring application tries to wire a bean and cannot resolve one of the mandatory dependencies.
-Example Application
+Example Application which Component (@Repository) Annotation is Missing
 ```java
 @Service
 public class PurchaseDeptService {
