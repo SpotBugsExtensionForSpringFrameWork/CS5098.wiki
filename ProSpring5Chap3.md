@@ -1294,18 +1294,252 @@ Method replacement can prove quite useful in a variety of circumstances, especia
 
 ### 5.4 Understanding Bean Naming
 
+Every bean must have at least one name that is unique within the containing `ApplicationContext`.
 
+`id` attribute -> as the name
 
+If not, Spring looks for `name` attribute.
 
+If not, Spring uses class name.
 
+#### 
 
+#### 5.4.1 Bean Nme Alisaing
 
+- `name` attribute
 
+Spring allows a bean to have more than one name. You can achieve this by specifying a **space**-, **comma**-, or **semicolon**-**separated** list of names in the name attribute of the bean’s `<bean>` tag.
+
+- `alias` attribute
+
+```xml
+<beans ...>
+
+<bean id="john" name="john johnny,jonathan;jim" class="java.lang.String"/>
+
+<alias name="john" alias="ion"/>
+
+</beans>
+```
+
+##### Importance of name alisaing
+
+> Consider the following scenario: you have an application in which 50 beans, configured using Spring, all require an implementation of the Foo interface. Twenty-five of the beans use the StandardFoo implementation with the bean name standardFoo, and the other 25 use the SuperFoo implementation with the superFoo bean name. Six months after you put the application into production, you decide to move the first 25 beans to the SuperFoo implementation. 
+>
+> To do this, you have three options.
+>
+> The second option is to update the injection configuration for the 25 beans that are changing, which changes the beans’ names from standardFoo to superFoo. This approach is not the most elegant way to proceed. You could perform a find and replace, but then rolling back your changes when management isn’t happy means retrieving an old version of your configuration from your version control system.
+>
+> The third, and most ideal, approach is to remove (or comment out) the definition for the standardFoo bean and make standardFoo an alias to superFoo. This change requires minimal effort, and restoring the system to its previous configuration is just as simple.
 
 ### 
 
+#### 5.4.2 Bean Naming with Annotation Configurations
+
+(Can't understand so many annotations)
+
+
+
+
+
 ### 5.5 Understanding Bean Instantiation Mode
 
+By default, all beans in Spring are **singletons**. This means Spring maintains **a single instance** of the bean, all dependent objects use the same instance, and all calls to `ApplicationContext.getBean()` return the **same instance**.
+
+- Singleton -> Nonsingleton (Prototype)
+
+> although changing the instantiation mode of your bean won’t affect your application code, it does cause some problems if you rely on Spring’s life-cycle interfaces. We cover this in more detail in Chapter 4.
+
+```java
+@Component("nonSingleton")
+@Scope("prototype")
+public class Singer {
+      private String name = "unknown";
+
+      public Singer(@Value("John Mayer") String name) {
+            this.name = name;
+      }
+
+      @Override public String toString() {
+            return  name;
+      }
+}
+```
+
+**@Scope** : The prototype scope instructs Spring to instantiate a new instance of the bean every time a bean instance is requested by the application.
+
+
+
+#### 5.5.1 Choosing an Instantiation Mode
+
+In general, **singletons** should be used in the following scenarios:
+
+- Shared object with no state
+- Shared object with read-only state
+- Shared object with shared state
+- High-throughput objects with writable state
+
+Using **nonsingletons** in the following scenarios:
+
+- Objects with writable state
+- Objects with private state
+
+#### 5.5.2 Implementing Bean Scopes
+
+- Singleton
+- Prototype
+- Request: web application.
+- Session: web application
+- Global session: portlet-based web applications
+- Thread: A new bean instance will be created by Spring when requested by a new thread.
+- Custom
+
+
+
+
+
+
+
+## 6 Resolving Dependencies
+
+During normal operation, Spring is able to resolve dependencies by simply looking at your configuration file or annotations in your classes.
+
+Unfortunately, Spring is not aware of any dependencies that exist between beans in your code that are not specified in the configuration. Spring maybe unaware to inject the dependencies, but simply get an instance of the class.
+
+**Configuration**
+
+```xml
+<beans ...>
+
+  <bean id="johnMayer" class="com.apress.prospring5.ch3.xml.Singer" depends-on="gopher"/> 
+  <bean id="gopher" class="com.apress.prospring5.ch3.xml.Guitar"/>
+
+</beans>
+```
+
+**depends-on**: Spring should take this into consideration when instantiating the beans and ensure that gopher is created before johnMayer.
+
+To do this, though, johnMayer needs to access ApplicationContext. Thus, we also have to **tell Spring to inject this reference**, so when the johnMayer.sing() **method will be called**, **it can be used to procure the gopher** **bean**.
+
+This is done by **making the Singer bean implement the ApplicationContextAware interface**.
+
+```java
+@Component("johnMayer")
+@DependsOn("gopher")
+public class Singer implements ApplicationContextAware{
+
+	ApplicationContext applicationContext;
+
+	@Override 
+  public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
+		this.applicationContext = applicationContext;
+	}
+
+	private Guitar guitar;
+
+	public Singer(){
+	}
+
+	public void sing() {
+		guitar =  applicationContext.getBean("gopher", Guitar.class);
+		guitar.sing();
+	}
+}
+
+```
+
+**@DependsOn** annotation
+
+
+
+
+
+## 7 Autowiring Your Bean
+
+Autowiring feature of spring framework enables you to **inject the object dependency implicitly**. It internally uses setter or constructor injection.
+
+#### Advantage of Autowiring
+
+It requires the **less code** because we don't need to write the code to inject the dependency explicitly.
+
+#### Five modes of autowiring:
+
+- **byName**: The byName mode injects the object dependency according to name of the bean. In such case, **property name** and **bean name** must be same. It internally calls **setter method**.
+- **byType**: The byType mode injects the object dependency according to type. So property name and bean name can be different. It internally calls setter method.
+- **constructor**: This functions just like byType wiring, except that it uses constructors rather than setters to perform the injection. Spring attempts to match the greatest numbers of arguments it can in the constructor.
+- **no**: default
+
+---
+
+### byName
+
+- property name and the bean name must be the same
+
+- setter method
+
+**Actually**, the property name and the bean name do not need to be the same, but the setter method's name which defines the property needs to be exactly the same as the bean's name, except the 'set' word. For example,
+
+`<bean id="barOne" .../>` and `public void setBarOne(Bar bar)` needs to be the same. 除了set和第一个大写字母。
+
+
+
+### byType
+
+- The byType mode injects the object dependency according to type. So property name and bean **name can be different**.
+- It internally calls setter method.
+
+It works fine, but if more than one bean of the same type is available in the container, the framework will throw a fatal **exception**.
+
+To resolve this conflict, we need to tell Spring explicitly which bean we want to inject.
+
+- First is to use `primary` attribute. But it is a solution only when there are just two bean-related types.
+- Second is use **@Qualifier**
+
+
+
+### When to Use Autowiring
+
+In some cases, autowiring can save you time, but it does not really take that much extra effort to define your wiring explicitly, and you benefit from explicit semantics and full flexibility on property naming and on how many instances of the same type you manage.
+
+In all, suggest no.
+
+
+
+
+
+## 8 Setting Bean Inheritance
+
+In some cases, you may need **multiple definitions of beans** that are the same type or implement a shared interface.
+
+Spring allows you to provide a `<bean>` definition that inherits its property settings from another bean in the same ApplicationContext instance.
+
+```xml
+    <bean id="parent" class="com.apress.prospring5.ch3.xml.Singer"
+        p:name="John Mayer" p:age="39" />
+    
+    <bean id="child" class="com.apress.prospring5.ch3.xml.Singer"
+        parent="parent" p:age="0"/>
+
+```
+
+`main` method
+
+```java
+	Singer parent = (Singer) ctx.getBean("parent"); 
+	Singer child = (Singer) ctx.getBean("child");
+```
+
+Result:
+
+```
+Parent:
+Name: John Mayer Age: 39
+
+Child:
+Name: John Mayer Age: 0
+```
+
+As expected, the `inheritChild` bean inherited the value for its name property from the `inheritParent` bean but was able to provide its own value for the age property.
 
 
 
@@ -1315,17 +1549,3 @@ Method replacement can prove quite useful in a variety of circumstances, especia
 
 
 
-
-
-
-
-
-
-
-
-
-## Resolving Dependencies
-
-## Autowiring Your Bean
-
-## Setting Bean Inheritance
