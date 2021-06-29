@@ -1,4 +1,4 @@
-Summary: Property in placeholder should be defined
+Summary: Property in placeholder should be defined (BeanDefinitionStoreException)
 
 ## Description
 Could Not Resolve Placeholder - assummed that 'some.property' is not defined.
@@ -16,6 +16,8 @@ some.property=someValue
 ```
 
 ## Theory
+
+## Implementation Strategy
 
 
 ## Reference List
