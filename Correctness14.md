@@ -1,4 +1,4 @@
-Bug Name: Component Annotation Missing #BeansExceptions
+Bug pattern name: Component Annotation Missing #BeansExceptions
 
 
 ## Description
