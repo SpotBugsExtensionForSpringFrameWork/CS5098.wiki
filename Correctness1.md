@@ -28,10 +28,6 @@ public void givenBidirectionRelation_whenSerializing_thenException()
 ```
 
 
-## Why does it happen?
-
-
-
 ## Solution
 - Use @JsonManagedReference, @JsonBackReference
 - Use @JsonIdentityInfo
