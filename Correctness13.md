@@ -1,4 +1,4 @@
-Bug pattern name:
+Bug pattern name: Proxied Beans #BeansExceptions 
 
 ## Description
 
