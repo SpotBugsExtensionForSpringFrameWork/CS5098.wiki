@@ -43,6 +43,9 @@ constructor: This functions just like byType wiring, except that it uses constru
 - no: This is the default.
 
 
+In the IoC container, more than one bean of the same type should not exist.
+
+
 ## Implement Strategy
 1 Find implementations that inherit the same interface. 
 2 Find lines that autowires with this interface type. (Assumed that byType would be used)
