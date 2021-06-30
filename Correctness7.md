@@ -34,25 +34,19 @@ public class BeanA {
 
 ## Theory
 "Spring supports five modes for autowiring: byName, byType, constructor, default, and no."
-By default, "If your bean has a default (no-arguments) constructor, Spring uses byType; otherwise, it uses constructor."
+By default, 
 
-Autowiring Configuration Example
-```xml
-<beans ...>
-    <bean id="fooOne" class="com.apress.prospring5.ch3.xml.Foo"/>
-    <bean id="barOne" class="com.apress.prospring5.ch3.xml.Bar"/>
-    <bean id="targetByName" autowire="byName"
-          class="com.apress.prospring5.ch3.xml.Target" lazy-init="true"/>
-    <bean id="targetByType" autowire="byType"
-          class="com.apress.prospring5.ch3.xml.Target" lazy-init="true"/>
-    <bean id="targetConstructor" autowire="constructor"
-          class="com.apress.prospring5.ch3.xml.Target" lazy-init="true"/>
-</beans>
-```
+- byName: When using byName autowiring, Spring attempts to wire each property to a bean of the same name. So, if the target bean has a property named foo and a foo bean is defined in ApplicationContext, the foo bean is assigned to the foo property of the target. 
+- byType: When using byType autowiring, Spring attempts to wire each of the properties on the target bean by automatically using a bean of the same type in ApplicationContext.  
+constructor: This functions just like byType wiring, except that it uses constructors rather than setters to perform the injection. Spring attempts to match the greatest numbers of arguments it can in the constructor. So, if your bean has two constructors, one that accepts a String and one that accepts String and an Integer, and you have both a String and an Integer bean in your ApplicationContext, Spring uses the two-argument constructor.  
+- default: Spring will choose between the constructor and byType modes automatically. If your bean has a default (no-arguments) constructor, Spring uses byType; otherwise, it uses constructor. 
+- no: This is the default.
 
-## How to implement
+
+## Implement Strategy
 1 Find implementations that inherit the same interface. 
 2 Find lines that autowires with this interface type. (Assumed that byType would be used)
+    - all DI method should be considered
 3 
 4 
 
