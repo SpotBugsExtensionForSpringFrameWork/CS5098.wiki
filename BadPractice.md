@@ -1,4 +1,5 @@
 ## (probably) Fully understood and theorized Bug Patterns 
+* [ If multiple beans of the same type without an ID or name are declared, Spring will throw an exception @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice14) 
 
 ## Waiting List for theorization
 * [Injected Value To Static Fields @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice2) 
@@ -13,7 +14,6 @@
 * [ Avoid using ApplicationContextAware interface @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice11) 
 * [ Avoid accessing FactoryBean directly and invoking its getObject() manually, and let Spring do it for you @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice12) 
 * [ Do not replace @Resource with @Autowire + @Qualifier for collection type @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice13) 
-* [ If multiple beans of the same type without an ID or name are declared, Spring will throw an exception @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice14) 
 * [ When we use @Autowired on a setter method in an abstract class, we should use the final keyword. @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice15) 
 
 ## Not sure to use
