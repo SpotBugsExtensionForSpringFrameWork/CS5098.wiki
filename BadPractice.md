@@ -1,4 +1,6 @@
-# 
+## (probably) Fully understood and theorized Bug Patterns 
+
+## Waiting List for theorization
 * [Injected Value To Static Fields @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice2) 
 * [Used @Autowired With Static Fields @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice3) 
 * [Leaking Internals @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice4) 
@@ -14,10 +16,10 @@
 * [ If multiple beans of the same type without an ID or name are declared, Spring will throw an exception @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice14) 
 * [ When we use @Autowired on a setter method in an abstract class, we should use the final keyword. @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice15) 
 
+## Not sure to use
 
 
-
-
+## Will delete
 
 
 
