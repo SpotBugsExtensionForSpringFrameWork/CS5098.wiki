@@ -1,3 +1,5 @@
+Bug pattern name:  If multiple beans of the same type without an ID or name are declared, Spring will throw an exception
+
 ## Description
 "If multiple beans of the same type without an ID or name are declared, Spring will throw an exception (of type org.springframework.beans.factory.NoSuchBeanDefinitionException) on injection during ApplicationContext initialization."
 ```xml
