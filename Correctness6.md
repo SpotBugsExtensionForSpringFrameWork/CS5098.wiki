@@ -16,9 +16,10 @@ some.property=someValue
 ```
 
 ## Theory
-There are two way to load properties files into Spring’s ApplicationContext: XML and Java annotation. 
 
+In addition to using SpEL, Environment interface also can be used to get properties. However, in actual development, the Environment interface is rarely used directly. So, the placeholder in SpEL is mostly selected. (196 pages)
 
+In order for Spring's Environment inside the ApplicationContext interface to read properties, the <context:property-placeholder> tag must be used in a configuration file. (Pro Spring 5 - 197 page) With this, Spring can check the location of the property file and read the property value. If the property value does not exist, a BeanDefinitionStoreException error will occur.
 
 ## Reference List
 https://www.baeldung.com/spring-beandefinitionstoreexception
