@@ -1335,8 +1335,6 @@ Setting URL: https://spring.io/
 - From Spring 3
   - Spring introduced the **Type Conversion API** and the **Field Formatting Service Provider Interface** (**SPI**), which provide a simpler and well-structured API to perform type conversion and field formatting. It’s especially useful for web application development. (see details in chapter 10)
 
-어떻게 동작하는지 순서를 모르겠네 
-
 ```java
 public class FullName {
     private String firstName;
