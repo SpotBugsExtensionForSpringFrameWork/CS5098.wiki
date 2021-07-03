@@ -1,19 +1,16 @@
 ## (probably) Fully understood and theorized Bug Patterns 
 * [Inject a Value to static field @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness3) 
-* [ While using constructor injection, beware of circular dependencies (BeanCurrentlyInCreationException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness12) 
+* [ While using constructor injection, beware of circular dependencies (BeanCurrentlyInCreationException) @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness12) 
 * [ @Autowired annotation can be applied to only one of the constructor methods, when multiple constructors are used @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness27) 
 * [ Do not access an autowired field in the constructor @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness24) 
-* [ Property in placeholder should be defined (BeanDefinitionStoreException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness6) 
+* [ Property in placeholder should be defined (BeanDefinitionStoreException) @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness6) 
 
 ## Waiting List for theorization
 * [BugPatternName2 @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness2) 
-* [ Spring doesn't know which component to autowire (NoUniqueBeanDefinitionException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness7) 
-* [ Bean should not be an abstract class. (InstantiationException) @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness8) 
-* [ We can't use @Autowired on a constructor of an abstract class.  @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness30) 
+* [ Spring doesn't know which component to autowire (NoUniqueBeanDefinitionException) @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness7) 
+* [ Bean should not be an abstract class. (InstantiationException) @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness8) 
+* [ We can't use @Autowired on a constructor of an abstract class.  @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness30) 
 * [ Field injection cannot be used for final fields. @YooChul @ZL🐑 ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness28) 
-
-
-
 * [ Component Annotation Missing #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness14) 
 * [ Non-unique Dependency Resolution #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness15) 
 * [ BeanDefinitionOverrideException #BeansExceptions @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness16) 
@@ -27,8 +24,7 @@
 * [ LazyInitializationException #JPA @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness23) 
 * [ @Async must be applied to public methods only @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness25) 
 * [ @Async - calling the async method from within the same class won't work @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness26) 
-
-
+* [ In Spring AOP, you can’t advise final classes. @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness31) 
 
 
 ## Need to Study
@@ -36,7 +32,7 @@
 
 
 ## Not Sure
-* [ Bean should be defined if it is used in the Spring configuration file. (CannotLoadBeanClassException) reason: too basic @YooChul @YC:dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness11) 
+* [ Bean should be defined if it is used in the Spring configuration file. (CannotLoadBeanClassException) reason: too basic @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness11) 
 * [ NoSuchMethodException @YooChul reason: cannot find evidence and probably default constructor is automatically made in IDE ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness9) 
 * [ One of three forms (Java, XML, Annotation-based) must exist for Spring configuration. @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness5) 
 * [ @AliasFor cannot be used on any stereotype annotations (@Component and its specializations).  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness29) 
