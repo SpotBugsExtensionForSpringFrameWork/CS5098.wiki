@@ -2,7 +2,7 @@ Bug Name: If @Async method return void, make custom exception handler
 
 
 ## Description
-When a method return type is a **Future**, exception handling is easy. Future.get() method will throw the exception. But if the return type is **void**, exceptions will not be propagated to the calling thread. So, we **need to add extra configurations** to handle exceptions.
+**When a method return type is a Future**, exception handling is easy. Future.get() method will throw the exception. But **if the return type is void**, exceptions will not be propagated to the calling thread. So, we **need to add extra configurations** to handle exceptions.
 
 ```java
 @Async
