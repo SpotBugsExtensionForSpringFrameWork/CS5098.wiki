@@ -10,4 +10,5 @@ BeanFactory = Lazy Loading  <br>
 ApplicationContext = Eager Loading
 
 ## Reference List
-https://www.baeldung.com/spring-beanfactory-vs-applicationcontext
+https://www.baeldung.com/spring-beanfactory-vs-applicationcontext <br>
+https://stackoverflow.com/questions/243385/beanfactory-vs-applicationcontext
