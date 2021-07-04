@@ -1,44 +1,26 @@
-## Description
+Bug pattern name: Do not define destruction method on the beans with prototype scope
+
+## Description & Theory
+| Destruction purpose : shut down gracefully 
+
 Spring will not call the destruction method for those beans with prototype scope.
-So, destroy definition such as `destroy()` in a bean + `destroy-method` attribute in XML configuration file would not be needed.
+So, destroy definitions such as `destroy()` in a bean + `destroy-method` attribute in an XML configuration file would not be needed.
 
-
-```java
-@Bean(name = "messageRenderer")
-@Scope(value="prototype")
-@DependsOn(value="messageProvider")
-public MessageRenderer messageRenderer() {
-	MessageRenderer renderer = new StandardOutMessageRenderer();
-	renderer.setMessageProvider(messageProvider());
-	return renderer;
-}
-```
-OR
-Annotation
-```java
-@Component("nonSingleton")
-@Scope("prototype")
-public class Singer {
-      private String name = "unknown";
-
-      public Singer(@Value("John Mayer") String name) {
-            this.name = name;
-      }
-
-      @Override public String toString() {
-            return  name;
-      }
-}
-```
+4 way to hook into bean destruction  [link](https://howtodoinjava.com/spring-core/spring-bean-life-cycle/)
+- Custom `destroy()` methods in bean configuration file
+- `DisposableBean` callback interfaces
+  - not much difference between two above. 
+- `@PreDestroy` annotations 
+- `@Bean(initMethod = "afterPropertiesSet", destroyMethod = "destroy")` for Java Configuration
 
 ## Solutions
 Remove destroy-method if there are beans with prototype scope.
 
 ## Implementation Strategy
-1. Find XML or annotation-based bean configuration and find beans with prototype scope.
-2. Check if there is destroy method by checking the existence of `destroy-method` attribute in the XML and `@Bean(destroyMethod="..")` in the annotation-based file. 
-3. If so, let them know the destroy feature will not work
+1. Find (XML or annotation-based) bean configuration files and check if there are beans with prototype scope.
+2. Check if the found prototype beans supposed to do the destruction process - all hooking mechanism should be checked.
+3. If so, let them know that the destruction process will not work
  
 
 ## Reference List
-Pro Spring 5 - chapter 4 (139 page)
+Pro Spring 5, Ch 4 - section of "Hooking into Bean Destruction" (139 page)
