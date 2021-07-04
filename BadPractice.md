@@ -7,7 +7,6 @@
 * [Injected Value To Static Fields @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice2) 
 * [Used @Autowired With Static Fields @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice3) 
 * [ Use ResponseStatusException over @ResponseStatus #MVC @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice6) 
-* [ Use ApplicationContext  over BeanFactory #SpringCore @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice7) 
 * [ If @Async method return void, make custom exception handler @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice8) 
 * [ Spring will not invoke destruction process for beans with prototype scope @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice9) 
 * [ Try not to hardcode the value in @Value, since it causes a recompile process to change the value. @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice10) 
@@ -17,7 +16,8 @@
 * [ When we use @Autowired on a setter method in an abstract class, we should use the final keyword. @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice15) 
 
 ## Not sure to use
-
+* [ Use ApplicationContext over BeanFactory #SpringCore @YooChul reason: One might need only the function of BeanFactory.
+](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice7) 
 
 ## Will delete
 
