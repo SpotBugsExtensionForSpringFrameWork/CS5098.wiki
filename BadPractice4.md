@@ -42,10 +42,11 @@ public class TopTalentData {
 
 1. Find the points where @Entity is used 
 2. Check if the entity has its Data Transfer Object (DTO)
+- Generally, suffixed with DTO.
 3. If not, recommend to use DTO
 
 ## Reference List
 
 https://www.toptal.com/spring/top-10-most-common-spring-framework-mistakes
-
 https://softwareengineering.stackexchange.com/questions/373284/what-is-the-use-of-dto-instead-of-entity
+https://stackoverflow.com/questions/1724774/java-data-transfer-object-naming-convention
