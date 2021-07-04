@@ -1,6 +1,6 @@
 ## (probably) Fully understood and theorized Bug Patterns 
 * [ If multiple beans of the same type without an ID or name are declared, Spring will throw an exception @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice14) 
-* [ Use DTO for not leaking Internals and flexibility @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice4) 
+* [ Use DTO rather than directly sending Entity. @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice4) 
 
 ## Waiting List for theorization
 * [Injected Value To Static Fields @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice2) 
