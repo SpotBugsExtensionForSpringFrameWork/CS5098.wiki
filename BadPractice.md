@@ -8,7 +8,7 @@
 * [Used @Autowired With Static Fields @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice3) 
 * [ Use ResponseStatusException over @ResponseStatus #MVC @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice6) 
 * [ If @Async method return void, make custom exception handler @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice8) 
-* [ Spring will not invoke destruction process for beans with prototype scope @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice9) 
+* [ Do not define destruction method on the beans with prototype scope @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice9) 
 * [ Try not to hardcode the value in @Value, since it causes a recompile process to change the value. @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice10) 
 * [ Avoid using ApplicationContextAware interface @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice11) 
 * [ Avoid accessing FactoryBean directly and invoking its getObject() manually, and let Spring do it for you @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice12) 
