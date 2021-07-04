@@ -36,7 +36,7 @@ Remove destroy-method if there are beans with prototype scope.
 
 ## Implementation Strategy
 1. Find XML or annotation-based bean configuration and find beans with prototype scope.
-2. Check if there is destroy method by checking the existence of destroy-method existence in the XML and `@Bean(destroyMethod="..")` in the annotation-based file. 
+2. Check if there is destroy method by checking the existence of `destroy-method` existence in the XML and `@Bean(destroyMethod="..")` in the annotation-based file. 
 3. If so, let them know the destroy feature will not work
  
 
