@@ -1,6 +1,6 @@
 ## Description
 Spring will not call the destruction method for those beans with prototype scope.
-So, `destroy()` in a bean + `destroy-method` attribute in XML configuration file would not be needed.
+So, destroy definition such as `destroy()` in a bean + `destroy-method` attribute in XML configuration file would not be needed.
 
 
 ```java
@@ -35,8 +35,9 @@ public class Singer {
 Remove destroy-method if there are beans with prototype scope.
 
 ## Implementation Strategy
-1. Find bean configuration only in XML (not annotation-based) and see if the scope is prototype
-2. If so, check if there is destroy method by checking of destroy-method existence. 
+1. Find XML or annotation-based bean configuration and find beans with prototype scope.
+2. Check if there is destroy method by checking the existence of destroy-method existence in the XML and `@Bean(destroyMethod="..")` in the annotation-based file. 
+3. If so, let them know the destroy feature will not work
  
 
 ## Reference List
