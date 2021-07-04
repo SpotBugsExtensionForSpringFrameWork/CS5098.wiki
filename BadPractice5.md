@@ -31,5 +31,5 @@ public class Article {
 ```
 
 ## Reference List
-https://www.baeldung.com/jpa-persisting-enums-in-jpa#ordinal
+https://www.baeldung.com/jpa-persisting-enums-in-jpa#ordinal <br>
 https://stackoverflow.com/questions/6789342/jpa-enum-ordinal-vs-string
