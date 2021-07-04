@@ -42,8 +42,10 @@ public class TopTalentData {
 
 1. Find the points where @Entity is used 
 2. Check if the entity has its Data Transfer Object (DTO)
-- Generally, suffixed with DTO.
+    - Generally, suffixed with DTO.
 3. If not, recommend to use DTO
+
+
 
 ## Reference List
 
