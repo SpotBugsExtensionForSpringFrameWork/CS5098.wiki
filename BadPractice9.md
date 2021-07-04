@@ -3,19 +3,19 @@ Spring will not call the destruction method for those beans with prototype scope
 So, `destroy()` in a bean + `destroy-method` attribute in XML configuration file would not be needed.
 
 
-```
+```java
 @Bean(name = "messageRenderer")
-	@Scope(value="prototype")
-	@DependsOn(value="messageProvider")
-	public MessageRenderer messageRenderer() {
-		MessageRenderer renderer = new StandardOutMessageRenderer();
-		renderer.setMessageProvider(messageProvider());
-		return renderer;
-	}
+@Scope(value="prototype")
+@DependsOn(value="messageProvider")
+public MessageRenderer messageRenderer() {
+	MessageRenderer renderer = new StandardOutMessageRenderer();
+	renderer.setMessageProvider(messageProvider());
+	return renderer;
+}
 ```
 OR
 Annotation
-```
+```java
 @Component("nonSingleton")
 @Scope("prototype")
 public class Singer {
