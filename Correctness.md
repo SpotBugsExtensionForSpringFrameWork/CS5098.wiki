@@ -25,6 +25,8 @@
 * [ @Async must be applied to public methods only @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness25) 
 * [ @Async - calling the async method from within the same class won't work @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness26) 
 * [ In Spring AOP, you can’t advise final classes. @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness31) 
+* [Inject a bean that doesn't exist @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness32) 
+* [Custom Exception in Bean Creation Process @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness33) 
 
 
 ## Need to Study
