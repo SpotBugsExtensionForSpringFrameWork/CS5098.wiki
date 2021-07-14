@@ -27,6 +27,7 @@
 * [ In Spring AOP, you can’t advise final classes. @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness31) 
 * [Inject a bean that doesn't exist @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness32) 
 * [Custom Exception in Bean Creation Process @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness33) 
+* [@PreAuthorize should not combine with public method @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness34)
 
 
 ## Need to Study
