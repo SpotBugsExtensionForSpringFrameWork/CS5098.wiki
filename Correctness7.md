@@ -55,5 +55,6 @@ In the IoC container, more than one bean of the same type should not exist.
 
 
 ## Reference List
-[Baeldung](https://www.baeldung.com/spring-beancreationexception#cause-2)
-Pro Spring (112 page)
+- [Baeldung](https://www.baeldung.com/spring-beancreationexception#cause-2)
+- Pro Spring (112 page)
+- https://stackoverflow.com/questions/9106416/difference-between-qualifier-and-resource
