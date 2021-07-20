@@ -43,10 +43,9 @@ constructor: This functions just like byType wiring, except that it uses constru
 - default: Spring will choose between the constructor and byType modes automatically. If your bean has a default (no-arguments) constructor, Spring uses byType; otherwise, it uses constructor. 
 - no: This is the default.
 
-
 In the IoC container, more than one bean of the same type should not exist.
 
-Example codes
+Example codes (XML configured)
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 
@@ -140,16 +139,34 @@ Using constructor:
 Target(Foo, Bar) called
 ```
 
+This would apply to not only @Component but also to other annotations such as @Repository, @Service, and @Controller. [link](https://www.baeldung.com/spring-bean-annotations) Plus, even though the annotations mentioned are not used, we should also consider the class specified with @Bean in the @Congifuration specified class for Java-based container configuration. 
+
+Example of Java-based vs XML configuration 
+```java
+@Configuration
+public class AppConfig {
+ @Bean
+ public MyService myService() {
+ return new MyServiceImpl();
+ }
+}
+```
+```xml
+<beans>
+ <bean id="myService" class="com.acme.services.MyServiceImpl"/>
+</beans>
+```
 
 ## Implement Strategy
 1 Find implementations that inherit the same interface. 
 2 Find lines that autowires with this interface type. (Assumed that byType would be used)
     - all DI method should be considered
-3 
-4 
+
 
 
 ## Reference List
 - [Baeldung](https://www.baeldung.com/spring-beancreationexception#cause-2)
 - Pro Spring (112 page)
 - https://stackoverflow.com/questions/9106416/difference-between-qualifier-and-resource
+- https://www.baeldung.com/spring-bean-annotations
+- https://docs.spring.io/spring-framework/docs/4.3.25.RELEASE/spring-framework-reference/pdf/spring-framework-reference.pdf
