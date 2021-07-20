@@ -1,4 +1,5 @@
-Bug pattern name: We can't use @Autowired on a constructor of an abstract class
+Bug pattern name: CONSTRUCTOR_INJECTION_IN_ABSTRACT_CLASS
+Short Description: We can't use @Autowired on a constructor of an abstract class
 
 ## Description
 Spring doesn't evaluate the @Autowired annotation on a constructor of an abstract class. The subclass should provide the necessary arguments to the super constructor. 
@@ -49,6 +50,7 @@ And finally, using constructor injection for required dependencies and setter in
 
 So, really we can say that a concrete subclass governs how its abstract parent gets its dependencies. Spring will do the injection as long as Spring wires up the subclass.
 
+## 
 
 ## Reference List
 https://www.baeldung.com/spring-autowired-abstract-class#constructor-injection
