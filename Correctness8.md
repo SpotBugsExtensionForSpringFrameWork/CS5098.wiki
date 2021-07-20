@@ -1,4 +1,6 @@
-Bug pattern name: Bean should not be an abstract class.
+Bug pattern name: ABSTRACT_CLASS_BEAN
+Short Description: Bean should not be an abstract class.
+
 ## Description
 ```java
 @Component
