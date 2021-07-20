@@ -158,7 +158,7 @@ public class AppConfig {
 ```
 
 ## Implement Strategy
-1 Find implementations that inherit the same interface. 
+1 Find implementations that inherit the same interface. <br>
 2 Find lines that autowires with this interface type. (Assumed that byType would be used)
     - all DI method should be considered
 
