@@ -2,6 +2,7 @@ Bug pattern name: ABSTRACT_CLASS_BEAN <br>
 Short Description: Bean should not be an abstract class.
 
 ## Description
+abstract class can't be a bean specifically because we can't instantiate it.
 ```java
 @Component
 public abstract class BeanA implements IBeanA { ... }
@@ -29,3 +30,4 @@ public class Config {
 - https://docs.spring.io/spring-framework/docs/3.0.0.M3/reference/html/ch04s06.html#:~:text=The%20parent%20bean%20cannot%20get,parent%20definition%20for%20child%20definitions.
 - https://www.baeldung.com/spring-bean-annotations
 - https://stackoverflow.com/questions/6827752/whats-the-difference-between-component-repository-service-annotations-in#:~:text=Technically%2C%20there%20is%20no%20difference,and%20within%20the%20defined%20layer.
+- https://stackoverflow.com/questions/31043865/java-lang-instantiationexception-with-abstract-class-using-conponent-scan
