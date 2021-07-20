@@ -10,7 +10,6 @@
 * [ Spring doesn't know which component to autowire (NoUniqueBeanDefinitionException) @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness7) 
 * [ Bean should not be an abstract class. (InstantiationException) @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness8) 
 * [ We can't use @Autowired on a constructor of an abstract class.  @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness30) 
-* [ Field injection cannot be used for final fields. @YooChul @ZL ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness28) 
 * [ Component Annotation Missing #BeansExceptions @YooChul @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness14) 
 * [ Non-unique Dependency Resolution #BeansExceptions @YooChul @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness15) 
 * [ BeanDefinitionOverrideException #BeansExceptions @YooChul @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness16) 
@@ -44,7 +43,7 @@
 ## Will delete
 * [Infinite Recursion #JacksonLibrary @YooChul reason: since it is not directly relevant to Spring Framework](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness1) 
 * [ NotWritablePropertyException @YooChul reason: this is better to be replaced with checking of correct implementation on DI injection rules - setter, constructor, field](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness10) 
-
+* [ Field injection cannot be used for final fields. @YooChul @ZL reason: final injection cannot be compiled so it shows error before application starts ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness28) 
 
 
 
