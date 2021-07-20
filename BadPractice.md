@@ -3,7 +3,7 @@
 * [ Use @Enumerated(EnumType.STRING) over @Enumerated(EnumType.ORDINAL) @YooChul #JPA :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice5) 
 * [ Do not define destruction method on the beans with prototype scope @YooChul :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice9) 
 * [ Custom Exception Using Try-Catch Block @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice16) 
-
+* [ When we use @Autowired on a setter method in an abstract class, we should use the final keyword. @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice15) 
 
 
 ## Waiting List for theorization
@@ -15,7 +15,7 @@
 * [ Avoid using ApplicationContextAware interface @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice11) 
 * [ Avoid accessing FactoryBean directly and invoking its getObject() manually, and let Spring do it for you @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice12) 
 * [ Do not replace @Resource with @Autowire + @Qualifier for collection type @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice13) 
-* [ When we use @Autowired on a setter method in an abstract class, we should use the final keyword. @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice15) 
+
 
 ## Not sure to use
 * [ Use ApplicationContext over BeanFactory #SpringCore @YooChul reason: One might need only the function of BeanFactory.
