@@ -1,4 +1,5 @@
-Bug Name: Do not access an autowired field in the constructor
+Bug Pattern Name: WRONG_ORDER_INJECTION
+Short Description: Do not access an autowired field in the constructor
 
 ## Theory
 There are three types of Dependency Injections: setter, constructor, and field. According to [StackOverflow](https://stackoverflow.com/questions/63826101/spring-dependency-injection-which-takes-precedence), the order of call is 
