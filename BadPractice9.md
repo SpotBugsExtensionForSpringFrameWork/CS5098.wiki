@@ -1,4 +1,6 @@
-Bug pattern name: Do not define destruction method on the beans with prototype scope
+
+Bug Pattern Type: DESTRUCTION_METHOD_DEFINED_ON_PROTOYPE_SCOPED_BEAN
+Short Description: Do not define destruction method on the beans with prototype scope
 
 ## Description & Theory
 | Destruction purpose : shut down gracefully 
