@@ -23,8 +23,6 @@
 * [ @Async must be applied to public methods only @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness25) 
 * [ @Async - calling the async method from within the same class won't work @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness26) 
 * [ In Spring AOP, you can’t advise final classes. @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness31) 
-* [Inject a bean that doesn't exist @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness32) 
-* [Custom Exception in Bean Creation Process @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness33) 
 * [@PreAuthorize should not combine with public method @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness34)
 
 
@@ -43,6 +41,8 @@
 * [Infinite Recursion #JacksonLibrary @YooChul reason: since it is not directly relevant to Spring Framework](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness1) 
 * [ NotWritablePropertyException @YooChul reason: this is better to be replaced with checking of correct implementation on DI injection rules - setter, constructor, field](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness10) 
 * [ Field injection cannot be used for final fields. @YooChul @ZL reason: final injection cannot be compiled so it shows error before application starts ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness28) 
+* [Inject a bean that doesn't exist @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness32) 
+* [Custom Exception in Bean Creation Process @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness33) 
 
 
 
