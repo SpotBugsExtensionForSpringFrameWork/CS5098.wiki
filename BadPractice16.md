@@ -38,7 +38,7 @@ Exception handling methods annotated with @ExceptionHandler will catch the excep
 
 ### Solution
 
-Use `@ControllerAdvice` and `ExceptionHandler` instead of the common try-catch block.
+Use `@ControllerAdvice` and `ExceptionHandler` combined instead of the common try-catch block.
 
 
 
