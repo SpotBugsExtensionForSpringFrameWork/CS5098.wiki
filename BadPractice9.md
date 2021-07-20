@@ -1,5 +1,5 @@
 
-Bug Pattern Type: DESTRUCTION_METHOD_DEFINED_ON_PROTOYPE_SCOPED_BEAN
+Bug Pattern Type: DESTRUCTION_METHOD_DEFINED_ON_PROTOYPE_SCOPED_BEAN <br>
 Short Description: Do not define destruction method on the beans with prototype scope
 
 ## Description & Theory
