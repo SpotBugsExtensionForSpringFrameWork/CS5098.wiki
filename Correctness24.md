@@ -51,7 +51,7 @@ public class InitializingBeanExampleBean implements InitializingBean {
 
     @Autowired
     private Environment environment;
-
+https://www.baeldung.com/running-setup-logic-on-startup-in-spring
     @Override
     public void afterPropertiesSet() throws Exception {
         LOG.info(Arrays.asList(environment.getDefaultProfiles()));
@@ -65,6 +65,7 @@ public class InitializingBeanExampleBean implements InitializingBean {
 - Solution 5: Constructor Injection
 - Solution 6: Spring Boot CommandLineRunner
 - Solution 7: Spring Boot ApplicationRunner 
-
+https://www.baeldung.com/running-setup-logic-on-startup-in-spring
 ## Reference List
-[]()
+- https://www.baeldung.com/running-setup-logic-on-startup-in-spring
+- 
