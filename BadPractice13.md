@@ -55,39 +55,39 @@ public class CollectionInjection {
 ```
 ```xml
 <beans ...>
- <bean id="lyricHolder"
+	<bean id="lyricHolder"
  lass="com.apress.prospring5.ch3.xml.LyricHolder"/>
- <bean id="injectCollection"
+	<bean id="injectCollection"
  class="com.apress.prospring5.ch3.xml.CollectionInjection">
- <property name="map">
- <map>
- <entry key="someValue">
- <value>It's a Friday, we finally made it</value>
- </entry>
- <entry key="someBean">
- <ref bean="lyricHolder"/>
- </entry>
- </map>
- </property>
- <property name="props">
- <props>
- <prop key="firstName">John</prop>
- <prop key="secondName">Mayer</prop>
- </props>
- </property>
- <property name="set">
- <set>
- <value>I can't believe I get to see your face</value>
- <ref bean="lyricHolder"/>
- </set>
- </property>
- <property name="list">
- <list>
- <value>You've been working and I've been waiting</value>
- <ref bean="lyricHolder"/>
- </list>
- </property>
- </bean>
+		<property name="map">
+			<map>
+				<entry key="someValue">
+					<value>It's a Friday, we finally made it</value>
+				</entry>
+				<entry key="someBean">
+					<ref bean="lyricHolder"/>
+				</entry>
+			</map>
+		</property>
+		<property name="props">
+			<props>
+				<prop key="firstName">John</prop>
+				<prop key="secondName">Mayer</prop>
+			</props>
+		</property>
+		<property name="set">
+			<set>
+				<value>I can't believe I get to see your face</value>
+				<ref bean="lyricHolder"/>
+			</set>
+		</property>
+		<property name="list">
+			<list>
+				<value>You've been working and I've been waiting</value>
+				<ref bean="lyricHolder"/>
+			</list>
+		</property>
+	</bean>
 </beans>
 ```
 ## Reference List
