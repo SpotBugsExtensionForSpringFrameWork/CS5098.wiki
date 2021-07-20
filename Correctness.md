@@ -1,7 +1,7 @@
 ## (probably) Fully understood and theorized Bug Patterns 
 * [Inject a Value to static field @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness3) 
 * [ While using constructor injection, beware of circular dependencies (BeanCurrentlyInCreationException) @YooChul @YC :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness12) 
-* [ @Autowired annotation can be applied to only one of the constructor methods, when multiple constructors are used @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness27) 
+* [ @Autowired annotation can be applied to only one of the constructor methods, when multiple constructors are used @YooChul :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness27) 
 * [ Do not access an autowired field in the constructor @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness24) 
 * [ Property in placeholder should be defined (BeanDefinitionStoreException) @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness6) 
 
