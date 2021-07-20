@@ -1,4 +1,5 @@
-Summary: Use @Enumerated(EnumType.STRING) over @Enumerated(EnumType.ORDINAL)
+Bug Pattern Type: INEFFICIENT_ENUMS_PERSISTENCE <br>
+Short Description: Use @Enumerated(EnumType.STRING) over @Enumerated(EnumType.ORDINAL)
 
 ## Description & Theory
 A problem with this kind of mapping arises when we need to modify our enum. **If** we add a new value in the middle or **rearrange** the enum's order, we'll **break the existing data model**. Such issues might be hard to catch, as well as problematic to fix, as we would have to update all the database records.
