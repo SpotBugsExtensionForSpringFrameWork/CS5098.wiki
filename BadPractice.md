@@ -4,7 +4,7 @@
 * [ Do not define destruction method on the beans with prototype scope @YooChul :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice9) 
 * [ Custom Exception Using Try-Catch Block @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice16) 
 * [ When we use @Autowired on a setter method in an abstract class, we should use the final keyword. @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice15) 
-* [ Use @Resource over @Autowire + @Qualifier for collection type injection (to shorten your code). @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice13) 
+* [ Use @Resource over @Autowire + @Qualifier for collection type injection (to shorten your code). @YooChul :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice13) 
 
 ## Waiting List for theorization
 * [Injected Value To Static Fields @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice2) 
