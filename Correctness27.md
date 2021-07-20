@@ -1,4 +1,4 @@
-Bug pattern name: MULTIPLE_AUTOWIRED_CONSTRUCTOR
+Bug pattern name: MULTIPLE_AUTOWIRED_CONSTRUCTOR <br>
 Short description: @Autowired annotation can be applied to only one of the constructor methods, when multiple constructors are used
 
 ## Description
