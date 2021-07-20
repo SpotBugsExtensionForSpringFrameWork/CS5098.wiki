@@ -1,4 +1,5 @@
-Bug pattern name: When two beans inherit the same interface and the bean is not specified, Spring doesn't know which component to autowire (NoUniqueBeanDefinitionException)
+Bug pattern name: AMBIGUOUS_INJECTION_BY_TYPE <br>
+Short description: When two beans inherit the same interface and the bean is not specified, Spring doesn't know which component to autowire (NoUniqueBeanDefinitionException)
 
 ## Description
 BeanB1 and BeanB2 inherit the same interface. BeanA wire IBeanB, but Spring doesn't know which one to wire.
