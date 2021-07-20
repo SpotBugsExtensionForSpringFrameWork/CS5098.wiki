@@ -1,6 +1,5 @@
 ## (probably) Fully understood and theorized Bug Patterns 
 * [ If multiple beans of the same type without an ID or name are declared, Spring will throw an exception @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice14) 
-* [ Use DTO rather than directly sending Entity. @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice4) 
 * [ Use @Enumerated(EnumType.STRING) over @Enumerated(EnumType.ORDINAL) @YooChul #JPA :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice5) 
 * [ Do not define destruction method on the beans with prototype scope @YooChul :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice9) 
 * [ Custom Exception Using Try-Catch Block @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice16) 
@@ -23,6 +22,7 @@
 ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice7) 
 
 ## Will delete
+* [ Use DTO rather than directly sending Entity. @YooChul reason: already implemented in find-sec-bugs  ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice4) 
 
 
 
