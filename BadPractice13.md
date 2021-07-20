@@ -1,4 +1,4 @@
-Bug Pattern Name: COLLECTION_TYPE_EXPLICIT_INJECTION
+Bug Pattern Name: COLLECTION_TYPE_EXPLICIT_INJECTION <br>
 Short Description: Do not replace @Resource with @Autowire + @Qualifier for collection type
 
 ## Description 
