@@ -1,4 +1,4 @@
-Bug pattern name: ABSTRACT_CLASS_BEAN
+Bug pattern name: ABSTRACT_CLASS_BEAN <br>
 Short Description: Bean should not be an abstract class.
 
 ## Description
