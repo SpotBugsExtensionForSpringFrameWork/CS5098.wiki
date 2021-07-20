@@ -1,4 +1,5 @@
-Bug pattern name: @Autowired annotation can be applied to only one of the constructor methods, when multiple constructors are used
+Bug pattern name: MULTIPLE_AUTOWIRED_CONSTRUCTOR
+Short description: @Autowired annotation can be applied to only one of the constructor methods, when multiple constructors are used
 
 ## Description
 "The @Autowired annotation can be applied to only one of the constructor methods. If we apply the annotation to more than one constructor method, Spring will complain while bootstrapping ApplicationContext." 
