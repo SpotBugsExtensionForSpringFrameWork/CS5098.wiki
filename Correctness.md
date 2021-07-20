@@ -3,7 +3,6 @@
 * [ While using constructor injection, beware of circular dependencies (BeanCurrentlyInCreationException) @YooChul @YC :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness12) 
 * [ @Autowired annotation can be applied to only one of the constructor methods, when multiple constructors are used @YooChul :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness27) 
 * [ Do not access an autowired field in the constructor @YooChul :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness24) 
-* [ Property in placeholder should be defined (BeanDefinitionStoreException) @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness6) 
 
 ## Waiting List for theorization
 * [BugPatternName2 @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness2) 
@@ -31,7 +30,7 @@
 
 ## Need to Study
 * [ Proxied Beans #BeansExceptions @YooChul reason: Concept of Proxy and Transaction part is not familiar ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness13) 
-
+* [ Property in placeholder should be defined (BeanDefinitionStoreException) @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness6) 
 
 ## Not Sure
 * [ Bean should be defined if it is used in the Spring configuration file. (CannotLoadBeanClassException) reason: too basic @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness11) 
