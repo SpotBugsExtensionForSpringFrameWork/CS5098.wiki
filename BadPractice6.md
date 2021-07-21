@@ -5,6 +5,7 @@ History: (Before Spring 3.2) HandlerExceptionResolver and @ExceptionHandler anno
 
 We can use the @ResponseStatus annotation to set the status and reason in our HTTP response, BUT it creates tight coupling - all exceptions of type ActorNotFoundException will generate the same error message and status code in the response.
 ```java
+// Bad Case which always makes same error message (causing hard to debug)
 @ResponseStatus(code = HttpStatus.NOT_FOUND, reason = "Actor Not Found")
 public class ActorNotFoundException extends Exception {
     // ...
