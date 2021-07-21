@@ -1,4 +1,5 @@
-Bug Name: Incorrect Result Set Column Count
+Bug Name:  <br>
+Short Description: While using JdbcTemplate, we should distinguish queryForList() and query() depandant on single or multiple columns.
 
 
 ## Description
