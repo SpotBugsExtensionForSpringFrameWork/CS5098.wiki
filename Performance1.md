@@ -15,7 +15,9 @@ for( Item item :items) {
     // select * from USERS where ID = ?
 }
 ```
-Code description: You see one SQL SELECT to load the Item entity instances. Then, while you iterate through all the items, retrieving each User requires an additional SELECT. This amounts to one query for the Item plus n queries depending on how many items you have and whether a particular User is selling more than one Item. Obviously, this is a very inefficient strategy if you know you’ll access the seller of each Item.
+Code description: You see one SQL SELECT to load the Item entity instances. Then, while you iterate through all the items, retrieving each User requires an additional SELECT. This amounts to one query for the Item plus n queries depending on how many items you have and whether a particular User is selling more than one Item. Obviously, this is a very inefficient strategy if you know you’ll access the seller of each Item. 
+<br>
+With what you know so far, you might be tempted to change the default fetch plan in your mappings and put a **FetchType.EAGER** on your seller or bids associations. But doing so can lead to our next topic: the **Cartesian product problem**.
 
 
 ## Solution
