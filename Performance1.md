@@ -30,3 +30,4 @@ With what you know so far, you might be tempted to change the default fetch plan
 - https://stackoverflow.com/questions/97197/what-is-the-n1-selects-problem-in-orm-object-relational-mapping/97253
 - https://stackoverflow.com/questions/32453989/what-is-the-solution-for-the-n1-issue-in-jpa-and-hibernate
 - Java Persistence with Hibernate 2nd ed. (296 page)
+- https://stackoverflow.com/questions/24257449/how-do-i-use-annotations-to-define-different-types-of-relationships-in-hibernate/24257450#24257450
