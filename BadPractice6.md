@@ -1,4 +1,4 @@
-Summary: Use ResponseStatusException over @ExceptionHandler.
+Summary: Use ResponseStatusException over @ResponseStatus.
 
 ## Description
 History: (Before Spring 3.2) HandlerExceptionResolver and @ExceptionHandler annotation, (Since 3.2) @ControllerAdvice, (Spring 5) ResponseStatusException.
