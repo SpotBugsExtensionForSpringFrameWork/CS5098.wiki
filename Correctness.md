@@ -16,7 +16,6 @@
 * [ Non-unique Dependency Resolution #BeansExceptions @YooChul @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness15) 
 * [ BeanDefinitionOverrideException #BeansExceptions @YooChul @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness16) 
 * [ Violation of DB integrity constraint #JPA #Hibernate #Spring Data  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness17) 
-* [ PropertyValueException #JPA #Hibernate #Spring Data  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness18) 
 * [ DuplicateKeyException #JPA #Hibernate #Spring Data  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness19) 
 * [ @ManyToOne @OneToMany Relationships #JPA @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness4) 
 * [ HTTP element should be defined if we use Spring security #Spring Security @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness22) 
@@ -37,6 +36,8 @@
 * [ One of three forms (Java, XML, Annotation-based) must exist for Spring configuration. @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness5) 
 * [ @AliasFor cannot be used on any stereotype annotations (@Component and its specializations).  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness29) 
 * [ BadSqlGrammarException #JPA #Hibernate #Spring Data  @YooChul reason: developers would find it easily... maybe](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness21) 
+* [ PropertyValueException #JPA #Hibernate #Spring Data  @YooChul reason: developers would find it easily... maybe](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness18) 
+
 
 ## Will delete
 * [Infinite Recursion #JacksonLibrary @YooChul reason: since it is not directly relevant to Spring Framework](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness1) 
