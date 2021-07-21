@@ -1,5 +1,5 @@
 Bug Name:  <br>
-Short Description: While using JdbcTemplate, we should distinguish queryForList() and query() dependant on single or multiple columns' queries.
+Short Description: While using JdbcTemplate, we should distinguish queryForList() and query() dependant on single or multiple columns' queries. (IncorrectResultSetColumnCountException)
 
 
 ## Description
