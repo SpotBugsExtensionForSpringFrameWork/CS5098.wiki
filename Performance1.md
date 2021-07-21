@@ -6,6 +6,18 @@ Recommended fetch plan in JPA is lazy loading which loads every association and 
 
 The N+1 query problem happens when the data access framework executed N additional SQL statements to fetch the same data that could have been retrieved when executing the primary SQL query.
 
+Example code
+```
+List<Item> items = em.createQuery("select i from Item i").getResultList();
+// select * from ITEM
+for( Item item :items) {
+    assertNotNull(item.getSeller().getUsername());
+    // select * from USERS where ID = ?
+}
+```
+Code description: You see one SQL SELECT to load the Item entity instances. Then, while you iterate through all the items, retrieving each User requires an additional SELECT. This amounts to one query for the Item plus n queries depending on how many items you have and whether a particular User is selling more than one Item. Obviously, this is a very inefficient strategy if you know you’ll access the seller of each Item.
+
+
 ## Solution
 - Join Fetch 
 - @EntityGraph
