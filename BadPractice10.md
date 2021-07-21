@@ -54,7 +54,8 @@ Use SpEL
     - "Injecting Simple Values" 
     - "Injecting Values by Using SpEL"
 - https://stackoverflow.com/questions/17859199/hardcoding-values-vs-reading-from-file
-- 
+- https://www.baeldung.com/spring-value-annotation
+- https://www.baeldung.com/spring-value-defaults
 
 
 
