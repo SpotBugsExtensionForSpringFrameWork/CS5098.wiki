@@ -1,11 +1,11 @@
 ## (probably) Fully understood and theorized Bug Patterns 
-* [ If multiple beans of the same type without an ID or name are declared, Spring will throw an exception @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice14) 
-* [ Use @Enumerated(EnumType.STRING) over @Enumerated(EnumType.ORDINAL) @YooChul #JPA :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice5) 
-* [ Do not define destruction method on the beans with prototype scope @YooChul :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice9) 
+* [ If multiple beans of the same type without an ID or name are declared, Spring will throw an exception @YooChul @YC ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice14) 
+* [ Use @Enumerated(EnumType.STRING) over @Enumerated(EnumType.ORDINAL) @YooChul #JPA @YC :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice5) 
+* [ Do not define destruction method on the beans with prototype scope @YooChul @YC :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice9) 
 * [ Custom Exception Using Try-Catch Block @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice16) 
-* [ When we use @Autowired on a setter method in an abstract class, we should use the final keyword. @YooChul :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice15) 
-* [ Use @Resource over @Autowire + @Qualifier for collection type injection (to shorten your code). @YooChul :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice13) 
-* [ Use ResponseStatusException over @ResponseStatus #MVC @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice6) 
+* [ When we use @Autowired on a setter method in an abstract class, we should use the final keyword. @YooChul @YC :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice15) 
+* [ Use @Resource over @Autowire + @Qualifier for collection type injection (to shorten your code). @YooChul @YC :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice13) 
+* [ Use ResponseStatusException over @ResponseStatus #MVC @YooChul @YC ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice6) 
 
 
 
