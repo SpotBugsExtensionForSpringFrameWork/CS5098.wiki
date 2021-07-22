@@ -27,6 +27,8 @@ With what you know so far, you might be tempted to change the default fetch plan
 
 ## Reference List
 - https://vladmihalcea.com/n-plus-1-query-problem/
+- https://stackoverflow.com/questions/2990799/difference-between-fetchtype-lazy-and-eager-in-java-persistence-api
+- https://www.baeldung.com/hibernate-lazy-eager-loading
 - https://tech.asimio.net/2020/11/06/Preventing-N-plus-1-select-problem-using-Spring-Data-JPA-EntityGraph.html
 - https://stackoverflow.com/questions/97197/what-is-the-n1-selects-problem-in-orm-object-relational-mapping/97253
 - https://stackoverflow.com/questions/32453989/what-is-the-solution-for-the-n1-issue-in-jpa-and-hibernate
