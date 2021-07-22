@@ -25,4 +25,5 @@ Remove destroy-method if there are beans with prototype scope.
  
 
 ## Reference List
-Pro Spring 5, Ch 4 - section of "Hooking into Bean Destruction" (139 page)
+- Pro Spring 5, Ch 4 - section of "Hooking into Bean Destruction" (139 page)
+- https://stackoverflow.com/questions/50681027/do-spring-prototype-beans-need-to-be-destroyed-manually
