@@ -94,3 +94,4 @@ public class CollectionInjection {
 - Pro Spring 5 (84 page)
 - https://stackoverflow.com/questions/53578270/spring-using-resource-over-autowired-for-better-performance
 - https://github.com/spring-projects/spring-framework/issues/17677
+- https://stackoverflow.com/questions/20450902/inject-and-resource-and-autowired-annotations/20451954#20451954
