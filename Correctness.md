@@ -9,7 +9,7 @@
 * [ If multiple beans of the same type without an ID or name are declared, Spring will throw an exception
  @YooChul @YC](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness35) 
 * [ While using JdbcTemplate, we should distinguish queryForList() and query() dependant on single or multiple columns' queries. (IncorrectResultSetColumnCountException) #JPA #Hibernate #Spring Data  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness20) 
-* [Using @ExceptionHandler to handle @Async exception @Zhuoyang @ZL ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness35) 
+* [Using @ExceptionHandler to handle @Async exception @Zhuoyang @ZL ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness36) 
 
 
 ## Waiting List for theorization
