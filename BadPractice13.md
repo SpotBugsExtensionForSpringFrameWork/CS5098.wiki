@@ -1,4 +1,4 @@
-Bug Pattern Name: COLLECTION_TYPE_EXPLICIT_INJECTION <br>
+Bug Pattern Name: COLLECTION_TYPE_INEXPLICIT_INJECTION <br>
 Short Description: Use @Resource over @Autowire + @Qualifier for collection type injection (to shorten your code).
 
 ## Description 
