@@ -1,4 +1,4 @@
-Bug Pattern Name: UNUSEFUL_EXCEPTION_THROW 
+Bug Pattern Name: NON_SPECIFIC_WRAPPED_EXCEPTION_THROW <br> 
 Short Description: Use ResponseStatusException over @ResponseStatus.
 
 ## Description
