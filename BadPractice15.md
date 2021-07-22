@@ -1,4 +1,4 @@
-Bug patterns name:  <br>
+Bug patterns name: NON_FINAL_SETTER_METHOD_KEYWORD_IN_ABSTRACT_CLASS <br>
 Short Description: When we use @Autowired on a setter method in an abstract class, we should use the final keyword.
 
 ## Description
