@@ -1,4 +1,4 @@
-Bug Name:  <br>
+Bug Pattern Name: INCORRECT_RESULT_SET_COLUMN_COUNT <br>
 Short Description: While using JdbcTemplate, we should distinguish queryForList() and query() dependant on single or multiple columns' queries. (IncorrectResultSetColumnCountException)
 
 
