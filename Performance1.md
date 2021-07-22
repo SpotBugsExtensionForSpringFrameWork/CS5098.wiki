@@ -1,4 +1,4 @@
-Bug Pattern Name: JPA_N_PLUS_ONE_PROBLEM 
+Bug Pattern Name: JPA_N_PLUS_ONE_PROBLEM  <br>
 Short Description: Spring JPA N+1 Problem
 
 
