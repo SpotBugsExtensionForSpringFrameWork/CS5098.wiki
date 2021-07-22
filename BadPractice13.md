@@ -13,7 +13,7 @@ public class CollectionInjection {
      *      @Resource(name="map") is equivalent with @Autowired @Qualifier("map")
      */
     @Autowired
-    @Qualifier("map") // This may (or not) work, and would result in bad performance or throwing exception 
+    @Qualifier("map") 
     private Map<String, Object> map; 
 
     @Resource(name="props")
