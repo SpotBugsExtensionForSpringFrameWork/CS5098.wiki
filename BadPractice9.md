@@ -22,7 +22,7 @@ public class DestructiveBean {
 }
 ```
 
-**Case 2 **
+**Case 2**
 ```xml
 <bean id="destructiveBean"
         class="com.apress.prospring5.ch4.DestructiveBeanWithInterface" />
