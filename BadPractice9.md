@@ -6,7 +6,7 @@ Short Description: Do not define destruction method on the beans with prototype 
 The life cycle of a bean goes through some steps: bean instantiation, dependency injection, bean creation life-cycle callback, and bean destruction life-cycle callbacks. The purpose of the final step is to shut down gracefully. During the step, Spring will not call the destruction method for those beans with prototype scope. Thus, destroy definitions such as `destroy()` in a bean + `destroy-method` attribute in an XML configuration file would not be called. 
 
 ## Implement Strategy
-Since there are some ways to hook into bean destrcution: destroy() methods in bean configuration file, `DisposableBean` callback interfaces, and `@PreDestroy` annotations, the detector should include the cases and also consider not only the XML (`<bean id="" class="" destroy-method="destroy">`) but also Java configuration (e.g., `@Bean(initMethod = "afterPropertiesSet", destroyMethod = "destroy")`).
+Since there are some ways to hook into bean destrcution: destroy() methods in bean configuration file, `DisposableBean` callback interfaces, and `@PreDestroy` annotations (see cases below), the detector should include the cases and also consider not only the XML (`<bean id="" class="" destroy-method="destroy">`) but also Java configuration (e.g., `@Bean(initMethod = "afterPropertiesSet", destroyMethod = "destroy")`).
 <br> <br>
 Case 1
 ```xml
@@ -17,7 +17,7 @@ Case 1
 ```java
 public class DestructiveBean {
     public void destroy() {
-        // Code to release resource
+        // release resource
     }
 }
 ```
@@ -31,16 +31,39 @@ Case 2
 public class DestructiveBeanWithInterface implements DisposableBean {
     @Override
     public void destroy() {
-        System.out.println("Destroying Bean");
-
-        if(!file.delete()) {
-            System.err.println("ERROR: failed to delete file.");
-        }
-
-        System.out.println("File exists: " + file.exists());
+        // release resource
     }
 }
 ```
+<br> 
+Case 3
+```java
+public class DestructiveBeanWithJSR250 {
+    @PreDestroy
+    public void destroy() {
+        // release resource
+    }
+}
+```
+XML configuration
+```xml
+<bean id="destructiveBean"
+        class="com.apress.prospring5.ch4.DestructiveBeanWithJSR250" />
+```
+Java configuration 
+```java
+// Add also <context:annotation-config/> in XML configuration.
+@Configuration
+static class DestructiveBeanConfig {
+	@Lazy
+	@Bean(initMethod = "afterPropertiesSet", destroyMethod = "destroy")
+	DestructiveBeanWithJSR250 destructiveBean() {
+		DestructiveBeanWithJSR250 destructiveBean = new DestructiveBeanWithJSR250();
+		return destructiveBean;
+	}
+}
+```
+
 
 
 ## Solutions
