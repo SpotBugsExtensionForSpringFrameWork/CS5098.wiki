@@ -9,11 +9,6 @@ Short Description: Use @Resource over @Autowire + @Qualifier for collection type
 
 
 ```java
-// Bad Case
-@Autowired
-List<Hello> list;
-
-// Good Case
 @Service("injectCollection")
 public class CollectionInjection {
     //@Resource(name="map") is equivalent with @Autowired @Qualifier("map")
