@@ -4,7 +4,7 @@ Short Description: Use @ResponseStatusException over @ResponseStatus.
 ## Description
 There are many ways to deal with returning HTTP status responses. One of them is @ResponseStatus which is introduced in Spring 3.0 and one of others is @ResponseStatusException which was introduced in Spring 5. 
 
-We can use the @ResponseStatus annotation to set the status and reason in our HTTP response, BUT it creates tight coupling - all exceptions of type ActorNotFoundException will generate the same error message and status code in the response.
+We can use the @ResponseStatus annotation to set the status and reason in our HTTP response, BUT it creates tight coupling - all exceptions of type ActorNotFoundException (see example codes below) will generate the same error message and status code in the response.
 
 
 ResponseStatusException usage has few benefits [baeldung](https://www.baeldung.com/spring-response-status-exception)
