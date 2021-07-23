@@ -2,7 +2,7 @@ Bug Pattern Name: NON_SPECIFIC_WRAPPED_EXCEPTION_THROW <br>
 Short Description: Use @ResponseStatusException over @ResponseStatus.
 
 ## Description
-There are many ways to deal with returning HTTP status responses. One of them is @ResponseStatus which is introduced in Spring 3.0 and @ResponseStatusException was introduced in Spring 5. 
+There are many ways to deal with returning HTTP status responses. One of them is @ResponseStatus which is introduced in Spring 3.0 and one of others is @ResponseStatusException which was introduced in Spring 5. 
 
 
 
