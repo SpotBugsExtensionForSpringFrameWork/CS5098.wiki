@@ -6,7 +6,8 @@ Short Description: Do not define destruction method on the beans with prototype 
 The life cycle of a bean goes through some steps: bean instantiation, dependency injection, bean creation life-cycle callback, and bean destruction life-cycle callbacks. The purpose of the final step is to shut down gracefully. During the step, Spring will not call the destruction method for those beans with prototype scope. Thus, destroy definitions such as `destroy()` in a bean + `destroy-method` attribute in an XML configuration file would not be called. 
 
 ## Implement Strategy
-Since there are some ways to hook into bean destrcution: destroy() methods in bean configuration file, `DisposableBean` callback interfaces, and `@PreDestroy` annotations (see cases below), the detector should include the cases and also consider not only the XML (`<bean id="" class="" destroy-method="destroy">`) but also Java configuration (e.g., `@Bean(initMethod = "afterPropertiesSet", destroyMethod = "destroy")`).
+Since there are some ways to hook into bean destrcution: destroy() methods in bean configuration file, `DisposableBean` callback interfaces, and `@PreDestroy` annotations (see cases below), the detector should include the case of destruction hooking mechanisms and also consider not only the XML (`<bean id="" class="" destroy-method="destroy">`) but also Java configuration (e.g., `@Bean(initMethod = "afterPropertiesSet", destroyMethod = "destroy")`).
+
 <br> <br>
 Case 1
 ```xml
@@ -70,16 +71,8 @@ class DestructiveBeanConfig {
 }
 ```
 
-
-
 ## Solutions
 Remove destroy-method if there are beans with prototype scope.
-
-## Implementation Strategy
-1. Find (XML or annotation-based) bean configuration files and check if there are beans with prototype scope.
-2. Check if the found prototype beans supposed to do the destruction process - all hooking mechanism should be checked.
-3. If so, let them know that the destruction process will not work
- 
 
 ## Reference List
 - Pro Spring 5, Ch 4 - section of "Hooking into Bean Destruction" (139 page)
