@@ -1,4 +1,4 @@
-Bug Name: If @Async method return void, make custom exception handler
+Bad Practice - Proper exception handler with @Async method return void or Future
 
 
 ## Description
