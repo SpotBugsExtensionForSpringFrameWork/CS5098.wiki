@@ -2,8 +2,13 @@ Bug Pattern Name: NON_SPECIFIC_WRAPPED_EXCEPTION_THROW <br>
 Short Description: Use ResponseStatusException over @ResponseStatus.
 
 ## Description
-History: (Before Spring 3.2) HandlerExceptionResolver and @ExceptionHandler annotation, (Since 3.2) @ControllerAdvice, (Spring 5) ResponseStatusException.
-
+In terms of exception handling history, before Spring 3.2, HandlerExceptionResolver and @ExceptionHandler annotation were used, since 3.2 @ControllerAdvice was introduced, in Spring 5 ResponseStatusException was introduced. It is obvious that newer features supplement old ones. Thus, it is better to use ResponseStatusException primarily.
+<br>
+ResponseStatusException usage has few benefits: [baeldung](https://www.baeldung.com/spring-response-status-exception)
+Firstly, exceptions of the same type can be processed separately and different status codes can be set on the response, reducing tight coupling
+Secondly, it avoids the creation of unnecessary additional exception classes
+Finally, it provides more control over exception handling, as the exceptions can be created programmatically
+<br>
 We can use the @ResponseStatus annotation to set the status and reason in our HTTP response, BUT it creates tight coupling - all exceptions of type ActorNotFoundException will generate the same error message and status code in the response.
 ```java
 // Bad Case which always makes same error message (causing hard to debug)
@@ -83,5 +88,5 @@ HTTP/1.1 400
 ```
 
 ## Reference List
-https://www.baeldung.com/spring-response-status-exception#responsestatus
-[need to see more later](https://www.baeldung.com/exception-handling-for-rest-with-spring)
+- https://www.baeldung.com/spring-response-status-exception#responsestatus
+- https://www.baeldung.com/exception-handling-for-rest-with-spring
