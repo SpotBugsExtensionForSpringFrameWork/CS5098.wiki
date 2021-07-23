@@ -1,7 +1,7 @@
 Bug pattern name: While using constructor injection, beware of circular dependencies (BeanCurrentlyInCreationException)
 
 ## Description 
-Spring will not be able to resolve this kind of wiring scenario, circular dependencies. BeanCurrentlyInCreationException (One of the subclasses of BeanCreationException) will be thrown.
+Spring will not be able to resolve this kind of wiring scenario, circular dependencies. BeanCurrentlyInCreationException (One of the subclasses of BeanCreationException) will be thrown. See a detailed explanation in the theory section below.
 ```java
 // Example 1
 @Component
