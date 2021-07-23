@@ -10,7 +10,7 @@
  @YooChul @YC :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness35) 
 * [ While using JdbcTemplate, we should distinguish queryForList() and query() dependant on single or multiple columns' queries. (IncorrectResultSetColumnCountException) #JPA #Hibernate #Spring Data  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness20) 
 * [Using @ExceptionHandler to handle @Async exception @Zhuoyang @ZL ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness36) 
-
+* [Using Try-Catch Block to handle @Async exception with return type void @Zhuoyang @ZL ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness39) 
 
 ## Waiting List for theorization
 * [BugPatternName2 @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness2) 
