@@ -27,6 +27,7 @@ Case 2
 <bean id="destructiveBean"
         class="com.apress.prospring5.ch4.DestructiveBeanWithInterface" />
 ```
+
 ```java
 public class DestructiveBeanWithInterface implements DisposableBean {
     @Override
@@ -36,38 +37,6 @@ public class DestructiveBeanWithInterface implements DisposableBean {
 }
 ```
 
-<br> 
-Case 3
-```java
-public class DestructiveBeanWithJSR250 {
-    @PreDestroy
-    public void destroy() {
-        // release resource
-    }
-}
-```
-
-<br>
-XML configuration
-```xml
-<bean id="destructiveBean"
-        class="com.apress.prospring5.ch4.DestructiveBeanWithJSR250" />
-```
-
-<br>
-Java configuration 
-```java
-// Add also <context:annotation-config/> in XML configuration.
-@Configuration
-class DestructiveBeanConfig {
-	@Lazy
-	@Bean(initMethod = "afterPropertiesSet", destroyMethod = "destroy")
-	DestructiveBeanWithJSR250 destructiveBean() {
-		DestructiveBeanWithJSR250 destructiveBean = new DestructiveBeanWithJSR250();
-		return destructiveBean;
-	}
-}
-```
 
 
 
