@@ -5,7 +5,7 @@ Short Description: Use ResponseStatusException over @ResponseStatus.
 In terms of exception handling history, before Spring 3.2, HandlerExceptionResolver and @ExceptionHandler annotation were used, since 3.2 @ControllerAdvice was introduced, in Spring 5 ResponseStatusException was introduced. It is obvious that newer features supplement old ones. Thus, it is better to use ResponseStatusException primarily.
 
 <br>
-ResponseStatusException usage has few benefits: [baeldung](https://www.baeldung.com/spring-response-status-exception)
+ResponseStatusException usage has few benefits: (baeldung)[https://www.baeldung.com/spring-response-status-exception]
 
 - Firstly, exceptions of the same type can be processed separately and different status codes can be set on the response, reducing tight coupling
 - Secondly, it avoids the creation of unnecessary additional exception classes
