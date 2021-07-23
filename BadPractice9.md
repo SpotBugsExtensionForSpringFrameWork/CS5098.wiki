@@ -45,11 +45,13 @@ public class DestructiveBeanWithJSR250 {
     }
 }
 ```
+<br>
 XML configuration
 ```xml
 <bean id="destructiveBean"
         class="com.apress.prospring5.ch4.DestructiveBeanWithJSR250" />
 ```
+<br>
 Java configuration 
 ```java
 // Add also <context:annotation-config/> in XML configuration.
