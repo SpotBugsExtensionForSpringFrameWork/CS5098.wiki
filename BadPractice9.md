@@ -8,8 +8,8 @@ The life cycle of a bean goes through some steps: bean instantiation, dependency
 ## Implement Strategy
 Since there are some ways to hook into bean destrcution: destroy() methods in bean configuration file, `DisposableBean` callback interfaces, and `@PreDestroy` annotations (see cases below), the detector should include the case of destruction hooking mechanisms and also consider not only the XML (`<bean id="" class="" destroy-method="destroy">`) but also Java configuration (e.g., `@Bean(initMethod = "afterPropertiesSet", destroyMethod = "destroy")`).
 
-<br> <br>
-Case 1
+<br> 
+**Case 1**
 ```xml
 <bean id="destructiveBean" 
         class="com.apress.prospring5.ch4.DestructiveBean"
@@ -23,12 +23,11 @@ public class DestructiveBean {
 }
 ```
 <br> 
-Case 2 
+**Case 2 **
 ```xml
 <bean id="destructiveBean"
         class="com.apress.prospring5.ch4.DestructiveBeanWithInterface" />
 ```
-<br>
 ```java
 public class DestructiveBeanWithInterface implements DisposableBean {
     @Override
@@ -39,7 +38,7 @@ public class DestructiveBeanWithInterface implements DisposableBean {
 ```
 
 <br> 
-Case 3
+**Case 3**
 ```java
 public class DestructiveBeanWithJSR250 {
     @PreDestroy
@@ -50,14 +49,14 @@ public class DestructiveBeanWithJSR250 {
 ```
 
 <br>
-XML configuration
+**Case 3 - XML configuration**
 ```xml
 <bean id="destructiveBean"
         class="com.apress.prospring5.ch4.DestructiveBeanWithJSR250" />
 ```
 
 <br>
-Java configuration 
+**Case 3 - Java configuration**
 ```java
 // Add also <context:annotation-config/> in XML configuration.
 @Configuration
