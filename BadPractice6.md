@@ -6,6 +6,7 @@ In terms of exception handling history, before Spring 3.2, HandlerExceptionResol
 
 <br>
 ResponseStatusException usage has few benefits: [baeldung](https://www.baeldung.com/spring-response-status-exception)
+
 - Firstly, exceptions of the same type can be processed separately and different status codes can be set on the response, reducing tight coupling
 - Secondly, it avoids the creation of unnecessary additional exception classes
 - Finally, it provides more control over exception handling, as the exceptions can be created programmatically
