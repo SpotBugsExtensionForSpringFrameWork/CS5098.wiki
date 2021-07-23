@@ -7,7 +7,22 @@ The life cycle of a bean goes through some steps: bean instantiation, dependency
 
 ## Implement Strategy
 Since there are some ways to hook into bean destrcution: destroy() methods in bean configuration file, `DisposableBean` callback interfaces, and `@PreDestroy` annotations, the detector should include the cases and also consider not only the XML (`<bean id="" class="" destroy-method="destroy">`) but also Java configuration (e.g., `@Bean(initMethod = "afterPropertiesSet", destroyMethod = "destroy")`).
-
+<br> <br>
+Case 1
+```xml
+<bean id="destructiveBean" 
+        class="com.apress.prospring5.ch4.DestructiveBean"
+        destroy-method="destroy"/>
+```
+```java
+public class DestructiveBean {
+    public void destroy() {
+        // Code to release resource
+    }
+}
+```
+<br> 
+Case 2 
 
 ## Solutions
 Remove destroy-method if there are beans with prototype scope.
