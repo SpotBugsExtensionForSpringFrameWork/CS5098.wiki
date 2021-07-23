@@ -23,6 +23,25 @@ public class DestructiveBean {
 ```
 <br> 
 Case 2 
+```xml
+<bean id="destructiveBean"
+        class="com.apress.prospring5.ch4.DestructiveBeanWithInterface" />
+```
+```java
+public class DestructiveBeanWithInterface implements DisposableBean {
+    @Override
+    public void destroy() {
+        System.out.println("Destroying Bean");
+
+        if(!file.delete()) {
+            System.err.println("ERROR: failed to delete file.");
+        }
+
+        System.out.println("File exists: " + file.exists());
+    }
+}
+```
+
 
 ## Solutions
 Remove destroy-method if there are beans with prototype scope.
