@@ -4,13 +4,15 @@ Short Description: Use ResponseStatusException over @ResponseStatus.
 ## Description
 In terms of exception handling history, before Spring 3.2, HandlerExceptionResolver and @ExceptionHandler annotation were used, since 3.2 @ControllerAdvice was introduced, in Spring 5 ResponseStatusException was introduced. It is obvious that newer features supplement old ones. Thus, it is better to use ResponseStatusException primarily.
 
-<br>
-[baeldung](https://www.baeldung.com/spring-response-status-exception) ResponseStatusException usage has few benefits 
+
+[baeldung](https://www.baeldung.com/spring-response-status-exception) 
+ResponseStatusException usage has few benefits 
+
 - Firstly, exceptions of the same type can be processed separately and different status codes can be set on the response, reducing tight coupling
 - Secondly, it avoids the creation of unnecessary additional exception classes
 - Finally, it provides more control over exception handling, as the exceptions can be created programmatically
 
-<br>
+
 We can use the @ResponseStatus annotation to set the status and reason in our HTTP response, BUT it creates tight coupling - all exceptions of type ActorNotFoundException will generate the same error message and status code in the response.
 
 ```java
