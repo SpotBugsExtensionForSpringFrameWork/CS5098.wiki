@@ -5,6 +5,7 @@
 * [ When we use @Autowired on a setter method in an abstract class, we should use the final keyword. @YooChul @YC :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice15) 
 * [ Use @Resource over @Autowire + @Qualifier for collection type injection (to shorten your code). @YooChul @YC :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice13) 
 * [ Use ResponseStatusException over @ResponseStatus #MVC @YooChul @YC :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice6) 
+* [ Custom Exception Using Try-Catch Block @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice17) 
 
 
 
