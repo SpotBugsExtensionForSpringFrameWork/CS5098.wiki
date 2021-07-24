@@ -159,7 +159,7 @@ public class AppConfig {
 
 ## Implement Strategy
 1 Find implementations that inherit the same interface. <br>
-2 Find lines that autowires with this interface type. (Assumed that byType would be used)
+2 Find @Autowire that inject an interface type. (Assumed that byType would be used)
     - all DI method should be considered
 
 
@@ -167,6 +167,7 @@ public class AppConfig {
 ## Reference List
 - [Baeldung](https://www.baeldung.com/spring-beancreationexception#cause-2)
 - Pro Spring (112 page)
+- https://stackoverflow.com/questions/874505/difference-between-using-bean-id-and-name-in-spring-configuration-file
 - https://stackoverflow.com/questions/9106416/difference-between-qualifier-and-resource
 - https://www.baeldung.com/spring-bean-annotations
 - https://docs.spring.io/spring-framework/docs/4.3.25.RELEASE/spring-framework-reference/pdf/spring-framework-reference.pdf
