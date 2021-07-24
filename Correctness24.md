@@ -18,7 +18,7 @@ public class InvalidInitExampleBean {
     private Environment env;
 
     public InvalidInitExampleBean() {
-        env.getActiveProfiles(); // not yet initialized fields -> NullPointerExceptions occur 
+        env.getActiveProfiles(); // access to not yet initialized fields -> NullPointerExceptions occur 
     }
 }
 ```
