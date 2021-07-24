@@ -32,15 +32,16 @@ public class HelloBean{
 
 Another be careful - in the case of @Profile code, the bean ID can be the same, as the properties file can help Spring with recognition of active bean.
 ```java
-@Service("InternationalLanguageSupport")
+// Code from GURU Spring Framework
+@Service("i18nService")
 @Profile("EN")
 class EnglishGreetingService implement GreetingService{}
 // ------------------------------------------
-@Service("InternationalLanguageSupport")
+@Service("i18nService")
 @Profile("DE")
 class GermanGreetingService implement GreetingService{}
 // ------------------------------------------
-// property file
+// property file 
 spring.profiles.active = EN 
 ```
 
