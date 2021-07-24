@@ -43,6 +43,11 @@ class GermanGreetingService implement GreetingService{}
 // ------------------------------------------
 // property file 
 spring.profiles.active = EN 
+// ------------------------------------------
+// Default can be used
+@Service("i18nService")
+@Profile({"EN", "default"})
+class EnglishGreetingService implement GreetingService{}
 ```
 
 
