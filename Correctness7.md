@@ -117,8 +117,8 @@ public IBeanB beanB1() {
 
 What is important thing is that, in the IoC container, "If there's more than one bean of that type, the framework throws an exception."
 
-- need to write later
-- This would apply to not only @Component but also to other annotations such as @Repository, @Service, and @Controller. [link](https://www.baeldung.com/spring-bean-annotations) 
+> #### need to write later
+> This would apply to not only @Component but also to other annotations such as @Repository, @Service, and @Controller. [link](https://www.baeldung.com/spring-bean-annotations) 
 
 Comparison between Java-based and XML configuration 
 ```java
