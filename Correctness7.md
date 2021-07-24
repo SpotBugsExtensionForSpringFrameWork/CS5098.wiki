@@ -139,7 +139,7 @@ Using constructor:
 Target(Foo, Bar) called
 ```
 
-This would apply to not only @Component but also to other annotations such as @Repository, @Service, and @Controller. [link](https://www.baeldung.com/spring-bean-annotations) Plus, even though the annotations mentioned are not used, we should also consider the class specified with @Bean in the @Congifuration specified class for Java-based container configuration. 
+This would apply to not only @Component but also to other annotations such as @Repository, @Service, and @Controller. [link](https://www.baeldung.com/spring-bean-annotations) Plus, even though the annotations mentioned are not used, we should also consider the class specified with @Bean in the @Congifuration class, i.e., Java-based configuration. 
 
 Example of Java-based vs XML configuration 
 ```java
