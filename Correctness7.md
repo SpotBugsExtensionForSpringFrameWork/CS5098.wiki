@@ -120,7 +120,7 @@ What is important thing is that, in the IoC container, "If there's more than one
 > #### need to write later
 > This would apply to not only @Component but also to other annotations such as @Repository, @Service, and @Controller. [link](https://www.baeldung.com/spring-bean-annotations) 
 
-Comparison between Java-based and XML configuration 
+**Comparison between Java-based and XML configuration**
 ```java
 @Configuration
 public class AppConfig {
@@ -136,13 +136,25 @@ public class AppConfig {
 </beans>
 ```
 
+> need to add later
+> "Spring supports quite a complex bean-naming structure that allows you the flexibility to handle many situations. Every bean must have at least one name that is unique within the containing ApplicationContext. Spring follows a simple resolution process to determine what name is used for the bean. If you give the tag an id attribute, the value of that attribute is used as the name. If no id attribute is specified, Spring looks for a name attribute, and if one is defined, it uses the first name defined in the name attribute. If neither the id nor the name attribute is specified, Spring uses the bean’s class name as the name, provided, of course, that no other bean is using the same class name. If multiple beans of the same type without an ID or name are declared, Spring will throw an exception (NoSuchBeanDefinitionException) on injection during ApplicationContext initialization." In summary, if there is no name and id when looking for a bean in a definition file, the class name (type) is set as the bean name, but if the same class (type) exists, Spring does not know which one to choose. <br>
+> "If multiple beans of the same type without an ID or name are declared, Spring will throw an exception (of type org.springframework.beans.factory.NoSuchBeanDefinitionException) on injection during ApplicationContext initialization." 
+>```xml
+<beans ...>
+    <bean id="string1" class="java.lang.String"/>
+    <bean name="string2" class="java.lang.String"/>
+    <bean class="java.lang.String"/> // avoid this
+    <bean class="java.lang.String"/> // avoid this
+</beans>
+```
+
 ## Implement Strategy
 1 Find beans that implement the same interface. <be>
 2 Check if the beans have own id by looking at XML or Java-based configuration file.
 
 ## Reference List
 - [Baeldung](https://www.baeldung.com/spring-beancreationexception#cause-2)
-- Pro Spring (112 page)
+- Pro Spring 5 (112 page)  (95 page)
 - https://stackoverflow.com/questions/874505/difference-between-using-bean-id-and-name-in-spring-configuration-file
 - https://stackoverflow.com/questions/9106416/difference-between-qualifier-and-resource
 - https://www.baeldung.com/spring-bean-annotations
