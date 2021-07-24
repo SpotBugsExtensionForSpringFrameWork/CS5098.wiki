@@ -7,9 +7,10 @@ Here, byType autowiring method is used - namely by its interface, and Spring doe
 ```java
 @Component
 public class BeanB1 implements IBeanB { ... } 
+//------------------------------------------------
 @Component
 public class BeanB2 implements IBeanB { ... }
-
+//------------------------------------------------
 @Component
 public class BeanA {
 
@@ -17,6 +18,11 @@ public class BeanA {
     private IBeanB dependency; // error
     ...
 }
+```
+```xml
+ <bean class="com.example.demo.BeanA"/>
+ <bean class="com.example.demo.BeanB1"/>
+ <bean class="com.example.demo.BeanB2"/>
 ```
 
 ## Solutions
