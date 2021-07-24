@@ -1,4 +1,4 @@
-Bug Pattern Name: WRONG_ORDER_INJECTION
+Bug Pattern Name: WRONG_ORDER_INJECTION <br>
 Short Description: Do not access an autowired field in the constructor
 
 ## Theory
