@@ -73,7 +73,8 @@ public class BeanA {
 @Component
 public class BeanA {
     private IBeanB dependency;
-    BeanA ( @Qualifier("beanB2") IBeanA dependency){
+    // @Qualifier("beanB2") can be used here as well
+    BeanA ( @Qualifier("beanB2") IBeanA dependency){ 
        this.dependency =  dependency;
     }
 }
