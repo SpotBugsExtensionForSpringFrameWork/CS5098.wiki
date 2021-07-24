@@ -34,11 +34,11 @@ Another be careful - in the case of @Profile code, the bean ID can be the same, 
 ```java
 @Service("InternationalLanguageSupport")
 @Profile("EN")
-class BeanA implement GreetingService{}
+class EnglishGreetingService implement GreetingService{}
 // ------------------------------------------
 @Service("InternationalLanguageSupport")
 @Profile("DE")
-class BeanB implement GreetingService{}
+class GermanGreetingService implement GreetingService{}
 // ------------------------------------------
 // property file
 spring.profiles.active = EN 
