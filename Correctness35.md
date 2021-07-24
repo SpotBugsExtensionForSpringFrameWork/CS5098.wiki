@@ -22,6 +22,14 @@ Bug pattern name:  If multiple beans of the same type without an ID or name are 
 </beans>
 ```
 
+Be careful - we cannot alert in the case that the same type is defined in XML configuration file, since the id could be defined in annotation like below.
+```java
+@Component("anyBeanName")
+public class HelloBean{
+
+}
+```
+
 ## Solution
 
 "As a general practice, you should give your bean a name by using the id attribute and then associate the bean with other names by using name aliasing,"
