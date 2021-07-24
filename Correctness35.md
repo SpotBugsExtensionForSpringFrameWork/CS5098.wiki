@@ -30,6 +30,8 @@ public class HelloBean{
 }
 ```
 
+Another be careful - in the case of @Profile code, the bean ID can be the same, as the properties file can help Spring with recognition of active bean.
+
 ## Solution
 
 "As a general practice, you should give your bean a name by using the id attribute and then associate the bean with other names by using name aliasing,"
