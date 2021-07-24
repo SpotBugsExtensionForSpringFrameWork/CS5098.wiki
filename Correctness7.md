@@ -26,9 +26,9 @@ public class BeanA {
 ```
 
 ## Solutions
-- use @Primary 
+- use Primary 
 ```java
-// Java-based Configuration in Configuration File
+// Solution 1: Java-based Configuration in Configuration File
 @Configuration
 @ComponentScan(basePackages = "com.example.demo")
 public class AppConfig {
@@ -46,7 +46,7 @@ public class AppConfig {
     }
 }
 
-// Java-based Configuration in Component class
+// Solution 2: Java-based Configuration in Component class
 @Component
 @Primary
 public class BeanB1 implements IBeanB {
@@ -54,7 +54,7 @@ public class BeanB1 implements IBeanB {
 ```
 
 ```XML
-<!-- XML configuration --->
+<!-- Solution 3: XML configuration --->
 <bean id="beanB1" primary="true" class="com.example.demo.BeanB1"/>
 <bean id="beanB2" class="com.example.demo.BeanB2"/>
 ```
