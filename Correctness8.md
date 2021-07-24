@@ -2,7 +2,7 @@ Bug pattern name: ABSTRACT_CLASS_BEAN <br>
 Short Description: Bean should not be an abstract class.
 
 ## Description
-abstract class can't be a bean specifically because we can't instantiate it.
+"an abstract class isn't component-scanned since it can't be instantiated without a concrete subclass."
 ```java
 @Component
 public abstract class BeanA implements IBeanA { ... }
