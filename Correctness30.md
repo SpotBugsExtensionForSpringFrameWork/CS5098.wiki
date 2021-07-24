@@ -1,4 +1,4 @@
-Bug pattern name: CONSTRUCTOR_INJECTION_IN_ABSTRACT_CLASS
+Bug pattern name: CONSTRUCTOR_INJECTION_IN_ABSTRACT_CLASS <br>
 Short Description: We can't use @Autowired on a constructor of an abstract class
 
 ## Description
