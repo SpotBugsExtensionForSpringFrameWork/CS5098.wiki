@@ -22,6 +22,9 @@ class AppConfig{
 class BeanA{
     
 }
+
+// Case 3 - XML configuration
+<bean id="beanA" class="com.~.BeanA" scope="prototype"/>
 ```
 
 ## Implement Strategy
