@@ -28,22 +28,28 @@ public class BeanA {
 ## Solutions
 - use @Primary 
 ```java
-// Java-based Configuration
+// Java-based Configuration in Configuration File
 @Configuration
 @ComponentScan(basePackages = "com.example.demo")
 public class AppConfig {
     @Bean
+    @Primary
     public IBeanB beanB1() {
         BeanB1 beanB1 = new BeanB1();
         return beanB1;
     }
 
     @Bean
-    @Primary
     public IBeanB beanB2() {
         BeanB2 beanB2 = new BeanB2();
         return beanB2;
     }
+}
+
+// Java-based Configuration in Component class
+@Component
+@Primary
+public class BeanB1 implements IBeanB {
 }
 ```
 
@@ -52,6 +58,7 @@ public class AppConfig {
 <bean id="beanB1" primary="true" class="com.example.demo.BeanB1"/>
 <bean id="beanB2" class="com.example.demo.BeanB2"/>
 ```
+
 
 - use @Qualifier 
 ```java
