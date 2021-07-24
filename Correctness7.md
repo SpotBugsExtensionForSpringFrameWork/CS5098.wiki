@@ -28,7 +28,7 @@ public class BeanA {
 ## Solutions
 - use Primary 
 ```java
-// Solution 1: Java-based Configuration in Configuration File
+// Solution 1: case 1: Java-based Configuration in Configuration File
 @Configuration
 @ComponentScan(basePackages = "com.example.demo")
 public class AppConfig {
@@ -45,7 +45,7 @@ public class AppConfig {
         return beanB2;
     }
 }
-
+//------------------------------------------------------
 // Solution 2: Java-based Configuration in Component class
 @Component
 @Primary
@@ -67,7 +67,15 @@ public class BeanA {
     @Autowired
     @Qualifier("beanB2") // solved
     private IBeanB dependency;
-    ...
+}
+//------------------------------------------------------
+// In the other injection modes, @Qualifier can also be used.
+@Component
+public class BeanA {
+    private IBeanB dependency;
+    BeanA ( @Qualifier("beanB2") IBeanA dependency){
+       this.dependency =  dependency;
+    }
 }
 ```
 
