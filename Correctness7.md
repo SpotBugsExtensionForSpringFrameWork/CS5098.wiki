@@ -40,135 +40,105 @@ public class BeanA {
 ```
 
 ## Theory
-"Spring supports five modes for autowiring: byName, byType, constructor, default, and no."
-By default, 
+"Spring supports five modes for autowiring: byName, byType, constructor, default, and no.". 
 
+> ### Five autowiring modes 
 > - byName: When using byName autowiring, Spring attempts to wire each property to a bean of the same name. So, if the target bean has a property named foo and a foo bean is defined in ApplicationContext, the foo bean is assigned to the foo property of the target. 
 > - byType: When using byType autowiring, Spring attempts to wire each of the properties on the target bean by automatically using a bean of the same type in ApplicationContext.  
 > - constructor: This functions just like byType wiring, except that it uses constructors rather than setters to perform the injection. Spring attempts to match the greatest numbers of arguments it can in the constructor. So, if your bean has two constructors, one that accepts a String and one that accepts String and an Integer, and you have both a String and an Integer bean in your ApplicationContext, Spring uses the two-argument constructor.  
 > - default: Spring will choose between the constructor and byType modes automatically. If your bean has a default (no-arguments) constructor, Spring uses byType; otherwise, it uses constructor. 
 > - no: This is the default.
 
-In the IoC container, more than one bean of the same type should not exist.
 
-Example codes (XML configured)
+As there are many ways to autowire, here only byType is considered. If XML configuration file is like below (i.e., without bean ID), Spring use byType by default. 
+
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-
-<beans xmlns="http://www.springframework.org/schema/beans"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.springframework.org/schema/beans
-        http://www.springframework.org/schema/beans/spring-beans.xsd">
-
-    <bean id="fooOne" class="com.apress.prospring5.ch3.xml.Foo"/>
-    <bean id="barOne" class="com.apress.prospring5.ch3.xml.Bar"/>
-    
-    <bean id="targetByName" autowire="byName" class="com.apress.prospring5.ch3.xml.Target"
-        lazy-init="true"/>
-
-    <bean id="targetByType" autowire="byType" class="com.apress.prospring5.ch3.xml.Target"
-        lazy-init="true"/>
-
-    <bean id="targetConstructor" autowire="constructor" 
-        class="com.apress.prospring5.ch3.xml.Target" lazy-init="true"/>
+<beans ...>
+    <bean class="com.example.demo.BeanA"/>
+    <bean class="com.example.demo.BeanB1"/>
+    <bean class="com.example.demo.BeanB2"/>
 </beans>
 ```
 
+The beans, BeanB1 and BeanB2, are defined without ID. With this case, problem occur when the beans implement same interface and other beans autowire the interface like below.
+
 ```java
-// Source from Pro Spring 5
-public class Target {
-    private Foo fooOne;
-    private Foo fooTwo;
-    private Bar bar;
+@Component
+public class BeanB1 implements IBeanB { ... } 
+//------------------------------------------------
+@Component
+public class BeanB2 implements IBeanB { ... }
+//------------------------------------------------
+@Component
+public class BeanA {
+    @Autowired
+    private IBeanB dependency; // error
+}
+```
+When Spring inject the dependency of IBeanB type in BeanA class, Spring doesn't know which one to wire. One of solution for this is to add @Qualifier like below. 
 
-    public Target() {
-    }
-    
-    public Target(Foo foo) {
-        System.out.println("Target(Foo) called");
-    }
-    
-    public Target(Foo foo, Bar bar) {
-        System.out.println("Target(Foo, Bar) called");
-    }
-    
-    public void setFooOne(Foo fooOne) {
-        this.fooOne = fooOne;
-        System.out.println("Property fooOne set");
-    }
-    
-    public void setFooTwo(Foo foo) {
-        this.fooTwo = foo;
-        System.out.println("Property fooTwo set");
+```java
+@Autowired
+@Qualifier("beanB1") // or @Qualifier("beanB2") 
+private IBeanB dependency;
+```
+
+When Java-based configuration is used, it comes like below.
+
+```java
+@Configuration
+@ComponentScan(basePackages = "com.example.demo")
+public class AppConfig {
+    @Bean
+    public IBeanB beanB1() {
+        BeanB1 beanB1 = new BeanB1();
+        return beanB1;
     }
 
-    public void setBar(Bar bar) {
-        this.bar = bar;
-        System.out.println("Property bar set");
-    }
-
-    public static void main(String... args) {
-        GenericXmlApplicationContext ctx = new GenericXmlApplicationContext();
-        ctx.load("classpath:spring/app-context-03.xml");
-        ctx.refresh();
-
-        Target t = null;
-        
-        System.out.println("Using byName:\n");
-        t = (Target) ctx.getBean("targetByName");
-        
-        System.out.println("\nUsing byType:\n");
-        t = (Target) ctx.getBean("targetByType");
-        
-        System.out.println("\nUsing constructor:\n");
-        t = (Target) ctx.getBean("targetConstructor");
-
-        ctx.close();
+    @Bean
+    public IBeanB beanB2() {
+        BeanB2 beanB2 = new BeanB2();
+        return beanB2;
     }
 }
 ```
 
-``` 
-// Result
-Using byName:
+If name attribute is not defined in @Bean, method name become the id by default, i.e., beanB1 for BeanB1 and beanB2 for BeanB2.
 
-Property fooOne set
+To specify own name of bean, it is like below.
 
-Using byType:
-
-Property bar set
-Property fooOne set
-Property fooTwo set
-
-Using constructor:
-
-Target(Foo, Bar) called
+```java
+@Bean1(name="specialBean")
+public IBeanB beanB1() {
+    BeanB1 beanB1 = new BeanB1();
+    return beanB1;
+}
 ```
 
-This would apply to not only @Component but also to other annotations such as @Repository, @Service, and @Controller. [link](https://www.baeldung.com/spring-bean-annotations) Plus, even though the annotations mentioned are not used, we should also consider the class specified with @Bean in the @Congifuration class, i.e., Java-based configuration. 
+What is important thing is that, in the IoC container, "If there's more than one bean of that type, the framework throws an exception."
 
-Example of Java-based vs XML configuration 
+- need to write later
+- This would apply to not only @Component but also to other annotations such as @Repository, @Service, and @Controller. [link](https://www.baeldung.com/spring-bean-annotations) 
+
+Comparison between Java-based and XML configuration 
 ```java
 @Configuration
 public class AppConfig {
  @Bean
  public MyService myService() {
- return new MyServiceImpl();
+   return new MyServiceImpl();
  }
 }
 ```
 ```xml
 <beans>
- <bean id="myService" class="com.acme.services.MyServiceImpl"/>
+  <bean id="myService" class="com.acme.services.MyServiceImpl"/>
 </beans>
 ```
 
 ## Implement Strategy
-1 Find implementations that inherit the same interface. <br>
-2 Find @Autowire that inject an interface type. (Assumed that byType would be used)
-    - all DI method should be considered
-
-
+1 Find beans that implement the same interface. <be>
+2 Check if the beans have own id by looking at XML or Java-based configuration file.
 
 ## Reference List
 - [Baeldung](https://www.baeldung.com/spring-beancreationexception#cause-2)
