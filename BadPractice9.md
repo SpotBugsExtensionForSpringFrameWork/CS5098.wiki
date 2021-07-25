@@ -123,3 +123,4 @@ Remove destroy-method if there are beans with prototype scope.
 - https://howtodoinjava.com/spring-core/spring-bean-life-cycle/
 - https://www.baeldung.com/spring-bean-scopes
 - https://docs.spring.io/spring-framework/docs/3.0.0.M3/reference/html/ch04s04.html
+- https://programmersought.com/article/75127516273/
