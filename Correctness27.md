@@ -17,15 +17,17 @@ public class ConstructorConfusion {
 ```
 ## Theory
 
+"Only one constructor of any given bean class may declare @Autowired with the required attribute set to true, indicating the constructor to autowire when used as a Spring bean. As a consequence, if the required attribute is left at its default value true, only a single constructor may be annotated with @Autowired. If multiple constructors declare the annotation, they will all have to declare required=false in order to be considered as candidates for autowiring (analogous to autowire=constructor in XML). The constructor with the greatest number of dependencies that can be satisfied by matching beans in the Spring container will be chosen. If none of the candidates can be satisfied, then a primary/default constructor (if present) will be used. Similarly, if a class declares multiple constructors but none of them is annotated with @Autowired, then a primary/default constructor (if present) will be used. If a class only declares a single constructor to begin with, it will always be used, even if not annotated. Note that an annotated constructor does not have to be public." [Spring 5 docs](https://docs.spring.io/spring-framework/docs/current/reference/html/core.html#spring-core)
+
 "As of Spring Framework 4.3, an @Autowired annotation on such a constructor is no longer necessary if the target bean defines only one constructor to begin with. However, if several constructors are available and there is no primary/default constructor, at least one of the constructors must be annotated with @Autowired in order to instruct the container which one to use." ([Spring Document](https://docs.spring.io/spring-framework/docs/4.3.x/spring-framework-reference/htmlsingle/#beans-autowired-annotation)) 
 
 Regarding the default constructor: You either need the default constructor, **a constructor with the `@Autowired` annotation when you have multiple constructors**, or only one constructor in your class with or without the `@Autowired` annotation.([StackOverflow](https://stackoverflow.com/questions/41092751/spring-injects-dependencies-in-constructor-without-autowired-annotation))
 
 ## Solution
-
+https://stackoverflow.com/questions/24723403/spring-3-2-annotation-autowiring-with-multiple-constructors
 ## Reference List
-Pro Spring 5 - Chapter 3 (63 page)
-
+- Pro Spring 5 - Chapter 3 (63 page)
+- https://stackoverflow.com/questions/24723403/spring-3-2-annotation-autowiring-with-multiple-constructors
 
 
 
