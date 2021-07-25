@@ -50,7 +50,47 @@ public class BeanA {
         System.out.println("constructor 1");
     }
 
-    //@Autowired
+    //@Autowired @Nullable
+    public Constructor<?>[] determineCandidateConstructors(Class<?> beanClass, String beanName) throws BeanCreationException {
+//...
+        List<Constructor<?>> candidates = new ArrayList(rawCandidates.length);
+//...
+        while(true){
+            //...
+            if (requiredConstructor == null) {
+                if (defaultConstructor != null) {
+                    candidates.add(defaultConstructor);
+                } else if (candidates.size() == 1 && this.logger.isInfoEnabled()) {
+                    this.logger.info("Inconsistent constructor declaration on bean with name '" + beanName + "': single autowire-marked constructor flagged as optional - this constructor is effectively required since there is no default constructor to fall back to: " + candidates.get(0));
+                }
+            } @Nullable
+    public Constructor<?>[] determineCandidateConstructors(Class<?> beanClass, String beanName) throws BeanCreationException {
+//...
+        List<Constructor<?>> candidates = new ArrayList(rawCandidates.length);
+//...
+        while(true){
+            //...
+            if (requiredConstructor == null) {
+                if (defaultConstructor != null) {
+                    candidates.add(defaultConstructor);
+                } else if (candidates.size() == 1 && this.logger.isInfoEnabled()) {
+                    this.logger.info("Inconsistent constructor declaration on bean with name '" + beanName + "': single autowire-marked constructor flagged as optional - this constructor is effectively required since there is no default constructor to fall back to: " + candidates.get(0));
+                }
+            }
+            //...
+        }
+
+//...
+        if (requiredConstructor != null) {
+            throw new BeanCreationException(beanName, "Invalid autowire-marked constructor: " + candidate + ". Found constructor with 'required' Autowired annotation already: " + requiredConstructor);
+        }}
+            //...
+        }
+
+//...
+        if (requiredConstructor != null) {
+            throw new BeanCreationException(beanName, "Invalid autowire-marked constructor: " + candidate + ". Found constructor with 'required' Autowired annotation already: " + requiredConstructor);
+        }}
     public BeanA(BeanC beanC) {
         this.beanC = beanC;
         System.out.println("constructor 2");
@@ -69,27 +109,28 @@ public class BeanA {
 
 ```java
 // In AutowiredAnnotationBeanPostProcessor class,
- @Nullable
-    public Constructor<?>[] determineCandidateConstructors(Class<?> beanClass, String beanName) throws BeanCreationException {
+@Nullable
+public Constructor<?>[] determineCandidateConstructors(Class<?> beanClass, String beanName) throws BeanCreationException {
 //...
-List<Constructor<?>> candidates = new ArrayList(rawCandidates.length);
+    List<Constructor<?>> candidates = new ArrayList(rawCandidates.length);
 //...
-while(true){
-    //...
-    if (requiredConstructor == null) {
-        if (defaultConstructor != null) {
-            candidates.add(defaultConstructor);
-        } else if (candidates.size() == 1 && this.logger.isInfoEnabled()) {
-            this.logger.info("Inconsistent constructor declaration on bean with name '" + beanName + "': single autowire-marked constructor flagged as optional - this constructor is effectively required since there is no default constructor to fall back to: " + candidates.get(0));
+    while (true) {
+        //...
+        if (requiredConstructor == null) {
+            if (defaultConstructor != null) {
+                candidates.add(defaultConstructor);
+            } else if (candidates.size() == 1 && this.logger.isInfoEnabled()) {
+                this.logger.info("Inconsistent constructor declaration on bean with name '" + beanName + "': single autowire-marked constructor flagged as optional - this constructor is effectively required since there is no default constructor to fall back to: " + candidates.get(0));
+            }
         }
+        //...
     }
-    //...
-}
 
 //...
- if (requiredConstructor != null) {
-                                    throw new BeanCreationException(beanName, "Invalid autowire-marked constructor: " + candidate + ". Found constructor with 'required' Autowired annotation already: " + requiredConstructor);
-                                }
+    if (requiredConstructor != null) {
+        throw new BeanCreationException(beanName, "Invalid autowire-marked constructor: " + candidate + ". Found constructor with 'required' Autowired annotation already: " + requiredConstructor);
+    }
+}
 ```
 
 
