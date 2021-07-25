@@ -99,13 +99,7 @@ public class DestructiveBeanWithJSR250 {
 }
 ```
 
-**Case 3 - XML configuration**
-```xml
-<bean id="destructiveBean"
-        class="com.apress.prospring5.ch4.DestructiveBeanWithJSR250" />
-```
-
-**Case 3 - Java configuration**
+**Case 4 - Java configuration**
 ```java
 // Add also <context:annotation-config/> in XML configuration.
 @Configuration
@@ -118,6 +112,7 @@ class DestructiveBeanConfig {
 	}
 }
 ```
+
 
 ## Solutions
 Remove destroy-method if there are beans with prototype scope.
