@@ -9,3 +9,14 @@ While `@Async` annotation provides developers an conveninent way to implement as
 #### Bug pattern
 
 Just using `@Async` without any configuration.
+
+### Solution
+
+In this case, the most improtant thing is to customize `executor`. We have three ways to configure this.
+
+- Implements `AsyncConfigurer`
+- Extends `AsyncConfigurerSupport`
+- Customize bean name as "taskExecutor"
+
+
+
