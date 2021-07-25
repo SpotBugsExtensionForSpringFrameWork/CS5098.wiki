@@ -15,6 +15,55 @@ public class ConstructorConfusion {
     }
 }
 ```
+
+```java
+public class ConstructorMain {
+    public static void main(String[] args) throws ClassNotFoundException {
+        GenericApplicationContext ctx = new AnnotationConfigApplicationContext(AppConfig.class);
+        BeanA bean = (BeanA) ctx.getBean("beanA");
+    }
+}
+//--------------------------------------------
+@Configuration
+@ComponentScan(basePackages = "com.example.myspringdemo1.constructor")
+class AppConfig {}
+//--------------------------------------------
+@Component
+public class BeanB {}
+//--------------------------------------------
+@Component
+public class BeanC {}
+//--------------------------------------------
+@Component
+public class BeanD {}
+//--------------------------------------------
+@Component
+public class BeanA {
+    BeanB beanB;
+    BeanC beanC;
+    BeanD beanD;
+
+    @Autowired
+    public BeanA(BeanB beanB) {
+        this.beanB = beanB;
+        System.out.println("constructor 1");
+    }
+
+    @Autowired
+    public BeanA(BeanC beanC) {
+        this.beanC = beanC;
+        System.out.println("constructor 2");
+    }
+
+    @Autowired
+    public BeanA(BeanD beanB) {
+        this.beanD = beanD;
+        System.out.println("constructor 3");
+    }
+}
+```
+
+
 ## Theory
 
 ```java
