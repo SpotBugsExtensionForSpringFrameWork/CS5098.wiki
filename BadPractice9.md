@@ -44,7 +44,6 @@ AS can be seen below, Spring code specified that only singletons are a target fo
 /**
 	 * Actually performs context closing: publishes a ContextClosedEvent and
 	 * destroys the singletons in the bean factory of this application context.
-	 * <p>Called by both {@code close()} and a JVM shutdown hook, if any.
 	 * ...
 	 */
 protected void doClose() {
