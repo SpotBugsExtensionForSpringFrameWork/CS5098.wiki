@@ -7,7 +7,7 @@
 * [ Use ResponseStatusException over @ResponseStatus #MVC @YooChul @YC :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice6) 
 * [ Should use `AsyncResult<V>` return type to handle @Async exception instead of `Future<V>` return type @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice18) 
 * [ Proper exception handler with @Async method `void` return type @YooChul @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice8) 
-* [ Use @PreDestroy over DisposableBean @YooChul @YC ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice19) 
+* [ Use @PreDestroy and @PostConstruct over InitializingBean and DisposableBean @YooChul @YC ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice19) 
  
 ## Waiting List for theorization
 * [Injected Value To Static Fields @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice2) 
