@@ -6,12 +6,12 @@
 * [ Use @Resource over @Autowire + @Qualifier for collection type injection (to shorten your code). @YooChul @YC :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice13) 
 * [ Use ResponseStatusException over @ResponseStatus #MVC @YooChul @YC :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice6) 
 * [ Should use `AsyncResult<V>` return type to handle @Async exception instead of `Future<V>` return type @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice18) 
+* [ Proper exception handler with @Async method `void` return type @YooChul @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice8) 
 * [ Use @PreDestroy over DisposableBean @YooChul @YC ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice19) 
  
 ## Waiting List for theorization
 * [Injected Value To Static Fields @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice2) 
 * [Used @Autowired With Static Fields @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice3) 
-* [ Proper exception handler with @Async method return void or Future @YooChul @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice8) 
 * [ Try not to hardcode the value in @Value, since it causes a recompile process to change the value. @YooChul](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice10) 
 * [in progress](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice17)
 
