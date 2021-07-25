@@ -27,6 +27,39 @@ class BeanA{
 <bean id="beanA" class="com.~.BeanA" scope="prototype"/>
 ```
 
+## Evidence 
+(Write more on - There are two types of destruction: Manual destruction and Automatic destruction [link](https://programmersought.com/article/75127516273/))
+AS can be seen below, Spring code specified that only singletons are a target for the destruction cycle.
+```java
+
+//---------------------------------------------
+@Override
+	public void close() {
+		synchronized (this.startupShutdownMonitor) {
+			doClose();
+			// ...
+		}
+	}
+//---------------------------------------------
+/**
+	 * Actually performs context closing: publishes a ContextClosedEvent and
+	 * destroys the singletons in the bean factory of this application context.
+	 * <p>Called by both {@code close()} and a JVM shutdown hook, if any.
+	 * ...
+	 */
+protected void doClose() {
+			//...
+			destroyBeans();
+			//...
+}
+//---------------------------------------------
+protected void destroyBeans() {
+		getBeanFactory().destroySingletons(); // Only singleton beans are destroyed
+}
+```
+
+
+
 ## Implement Strategy
 Since there are some ways to hook into bean destrcution: destroy() methods in bean configuration file, `DisposableBean` callback interfaces, and `@PreDestroy` annotations (see cases below), the detector should include the case of destruction hooking mechanisms and also consider not only the XML (`<bean id="" class="" destroy-method="destroy">`) but also Java configuration (e.g., `@Bean(initMethod = "afterPropertiesSet", destroyMethod = "destroy")`).
 
