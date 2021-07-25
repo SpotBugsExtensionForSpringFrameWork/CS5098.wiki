@@ -26,6 +26,49 @@ public abstract class BallService {
     }
 }
 ```
+## Evidence
+Here's a minimal example to show the problem:
+```java
+@SpringBootApplication
+@RestController
+public class DemoApplication extends AutowiredBase {
+
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+
+    @GetMapping
+    public String get() {
+        return timeProvider.getTime();
+    }
+
+    @Override
+    public void setTimeProvider(final TimeProvider timeProvider) {
+        // never called, because this method is not autowired
+        super.setTimeProvider(timeProvider);
+    }
+
+}
+
+@Component
+class TimeProvider {
+    public String getTime() {
+        return Instant.now().toString();
+    }
+}
+
+class AutowiredBase {
+    protected TimeProvider timeProvider;
+
+    @Autowired
+    public void setTimeProvider(final TimeProvider timeProvider) {
+        System.out.println("Autowiring time provider");
+        this.timeProvider = timeProvider;
+    }
+}
+```
+`DemoApplication#setTimeProvider` will never be called, therefore calling the get() method will result in an NPE. If you comment the overridden method and leave the base method, everything works as expected.
 
 ## Reference List
-https://www.baeldung.com/spring-autowired-abstract-class
+- https://www.baeldung.com/spring-autowired-abstract-class
+- https://stackoverflow.com/questions/68501985/why-should-i-use-final-keyword-on-autowired-method-of-abstract-classes
