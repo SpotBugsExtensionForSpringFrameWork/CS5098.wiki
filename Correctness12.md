@@ -1,4 +1,5 @@
-Bug pattern name: While using constructor injection, beware of circular dependencies (BeanCurrentlyInCreationException)
+Bug pattern name: CONSTRUCTOR_CIRCULAR_DEPENDENCY <br>
+Short Description: While using constructor injection, beware of circular dependencies (BeanCurrentlyInCreationException)
 
 ## Description 
 
