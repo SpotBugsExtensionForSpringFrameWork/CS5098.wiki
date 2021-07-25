@@ -29,7 +29,7 @@ class BeanA{
 
 ## Evidence 
 (Write more on - There are two types of destruction: Manual destruction and Automatic destruction [link](https://programmersought.com/article/75127516273/))
-AS can be seen below, Spring code specified that only singletons are a target for the destruction cycle.
+AS can be seen below, Spring code specified that only singletons are targets for the destruction cycle.
 ```java
 
 //---------------------------------------------
