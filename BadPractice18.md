@@ -44,9 +44,19 @@ public void testAsyncAnnotationForMethodsWithReturnType() {
 
 ### Theory
 
-We can learn from the code that we want to catch ArithmeticException thrown by class `asyncMethodWithReturnType`, howerver, the exception will not be handled by the  invoked class because of the specification of asynchonous method.
+When the return type of the asynchonous method is `Future<V>`, the exception thrown during the execution can be accessed by the caller. That's because there is a method `Future.get()` that throws `ExecutionException` which means developers can use the `get()` method to obtain any exception thrown during the execution.
 
-Spring provides a way to handle exception of invoked method. `AsyncResult<V>` is a Spring provided class implements interface `Future<V>` which can track the result of asynchronous method execution. Also, since Spring 4.2, it provides a method to retrieve thrown exception during the execution of the asynchonous method.
+```java
+public interface Future<V> {
+	...
+
+  V get() throws InterruptedException, ExecutionException;
+
+  ...
+}
+```
+
+Although `Future<V>` has the ability to catch exception, Spring provides a way to handle exception of invoked method. `AsyncResult<V>` is a Spring provided class implements interface `ListenableFuture<V>` which can track the result of asynchronous method execution. Also, since Spring 4.2, it provides a method to retrieve thrown exception during the execution of the asynchonous method.
 
 ```java
 public class AsyncResult<V> implements ListenableFuture<V> {
@@ -68,7 +78,7 @@ public class AsyncResult<V> implements ListenableFuture<V> {
 }
 ```
 
-
+---
 
 ### Solution
 
