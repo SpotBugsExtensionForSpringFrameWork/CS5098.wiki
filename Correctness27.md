@@ -10,7 +10,7 @@ public class ConstructorConfusion {
     // @Autowired -> no!!
     public ConstructorConfusion(String someValue) {
     }
-    @Autowired // One is enough!
+    @Autowired 
     public ConstructorConfusion(@Value("90") int someValue) {
     }
 }
