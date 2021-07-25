@@ -106,8 +106,8 @@ public class BeanA {
 
 
 ## Theory
-
 ```java
+// Spring Code
 // In AutowiredAnnotationBeanPostProcessor class,
 @Nullable
 public Constructor<?>[] determineCandidateConstructors(Class<?> beanClass, String beanName) throws BeanCreationException {
