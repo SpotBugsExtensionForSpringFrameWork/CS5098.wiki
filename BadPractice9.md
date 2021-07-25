@@ -6,7 +6,7 @@ Short Description: Do not define destruction method on the beans with prototype 
 The life cycle of a bean goes through some steps: bean instantiation, dependency injection, bean creation life-cycle callback, and bean destruction life-cycle callbacks. The purpose of the final step is to shut down gracefully. During the step, Spring will not call the destruction method for those beans with prototype scope ([Spring framework defines 6 types of scopes:singleton, prototype, request, session, application, and websocket](https://www.baeldung.com/spring-bean-scopes)). Thus, destroy definitions such as `destroy()` in a bean + `destroy-method` attribute in an XML configuration file would not be called. <be>
 
 ```java
-// Example of bean with protype scope
+// Bean scope definition examples 
 // Case 1 - in configuration class
 class AppConfig{
     @Bean
