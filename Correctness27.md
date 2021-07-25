@@ -15,8 +15,9 @@ public class ConstructorConfusion {
     }
 }
 ```
-Sample Code To Test
+
 ```java
+//Sample Code To Test 
 public class ConstructorMain {
     public static void main(String[] args) throws ClassNotFoundException {
         GenericApplicationContext ctx = new AnnotationConfigApplicationContext(AppConfig.class);
