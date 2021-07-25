@@ -6,7 +6,7 @@
 * [ Use @Resource over @Autowire + @Qualifier for collection type injection (to shorten your code). @YooChul @YC :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice13) 
 * [ Use ResponseStatusException over @ResponseStatus #MVC @YooChul @YC :dog:](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice6) 
 * [ Should use `AsyncResult<V>` return type to handle @Async exception instead of `Future<V>` return type @Zhuoyang @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice18) 
-* [ Use @PreDestroy over DisposableBean @YooChul @YC ] (https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice19) 
+* [ Use @PreDestroy over DisposableBean @YooChul @YC ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice19) 
  
 ## Waiting List for theorization
 * [Injected Value To Static Fields @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/BadPractice2) 
