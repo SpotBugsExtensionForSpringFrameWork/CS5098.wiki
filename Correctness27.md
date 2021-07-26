@@ -68,7 +68,7 @@ Exception in thread "main" org.springframework.beans.factory.BeanCreationExcepti
 ```
 
 ## Theory
-The required attribute in @Autowried is set true by default (see Autowired annotation below) and Spring doc stated "**Only one constructor of any given bean class may declare @Autowired with the required attribute set to true**, ~" [Spring 5 docs](https://docs.spring.io/spring-framework/docs/current/reference/html/core.html#spring-core)". I.e., if multiple constructors are used, others except for the required constructor should be set false.
+The required attribute in @Autowried is set true by default (see Autowired annotation below) and Spring doc stated "**Only one constructor of any given bean class may declare @Autowired with the required attribute set to true**, ~" ([Spring 5 docs](https://docs.spring.io/spring-framework/docs/current/reference/html/core.html#spring-core))", i.e., if multiple constructors are used, others except for the required constructor should be set false.
 
 ```java
 // Spring Code
@@ -79,9 +79,13 @@ The required attribute in @Autowried is set true by default (see Autowired annot
 public @interface Autowired {
 	boolean required() default true; 
 }
+```
 
-
+```java
+// Spring Code
 // In AutowiredAnnotationBeanPostProcessor class,
+// All constructors become candidate
+// If there are more than one required Constructor, throw BeanCreationException
 @Nullable
 public Constructor<?>[] determineCandidateConstructors(Class<?> beanClass, String beanName) throws BeanCreationException {
 //...
