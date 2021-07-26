@@ -27,6 +27,7 @@ public class BeanA {
 
 ## Solutions
 - use Primary 
+- "Because autowiring by type may lead to multiple candidates, it is often necessary to have more control over the selection process. One way to accomplish this is with Spring’s @Primary annotation. @Primary indicates that a particular bean should be given preference when multiple beans are candidates to be autowired to a single-valued dependency. If exactly one 'primary' bean exists among the candidates, it will be the autowired value." ([Spring 4 docs](https://docs.spring.io/spring-framework/docs/4.3.25.RELEASE/spring-framework-reference/pdf/spring-framework-reference.pdf))
 ```java
 // Solution 1: case 1: Java-based Configuration in Configuration File
 @Configuration
@@ -52,13 +53,24 @@ public class AppConfig {
 public class BeanB1 implements IBeanB {
 }
 ```
-
+XML configuration
 ```XML
 <!-- Solution 3: XML configuration --->
 <bean id="beanB1" primary="true" class="com.example.demo.BeanB1"/>
 <bean id="beanB2" class="com.example.demo.BeanB2"/>
 ```
-
+Java-based configuration
+```java
+@Configuration
+public class AppConfig {
+ @Bean
+ @Primary
+ public IBeanB beanB1() { ... }
+ @Bean
+ public IBeanB beanB2() { ... }
+ // ...
+}
+```
 
 - use @Qualifier 
 ```java
