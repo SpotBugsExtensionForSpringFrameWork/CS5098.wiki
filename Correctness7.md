@@ -93,6 +93,10 @@ public class BeanA {
 ```
 
 ## Theory
+- "Allows a property to be autowired if exactly one bean of the property type exists in the container. If more than one exists, a fatal exception is thrown, which indicates that you may not use byType autowiring for that bean. If there are no matching beans, nothing happens; the property is not set." ([spring docs](https://docs.spring.io/spring-framework/docs/4.2.x/spring-framework-reference/html/beans.html#beans-autowired-annotation-primary))
+
+
+
 "Spring supports five modes for autowiring: byName, byType, constructor, default, and no.". 
 
 > ### Five autowiring modes 
