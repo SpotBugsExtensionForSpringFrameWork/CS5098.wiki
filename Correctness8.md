@@ -21,6 +21,37 @@ public class Config {
     }
 }
 ```
+
+```java
+// Test code
+
+//Sample Code To Test 
+public class ConstructorMain {
+    public static void main(String[] args) throws ClassNotFoundException {
+        GenericApplicationContext ctx = new AnnotationConfigApplicationContext(AppConfig.class);
+        BeanA bean = (BeanA) ctx.getBean("beanA");
+    }
+}
+//--------------------------------------------
+@Configuration
+@ComponentScan(basePackages = "com.example.myspringdemo1.constructor")
+class AppConfig {}
+@Component
+public class BeanB {} // no error occurred
+//--------------------------------------------
+@Component
+public class BeanA {
+    BeanB beanB;
+
+    @Autowired
+    public BeanA(BeanB beanB) { 
+        this.beanB = beanB;
+    }
+}
+//--------------------------------------------
+@Component
+public abstract class BeanB {} // error occurred
+```
 ## Implement Strategy
 - Find classes annotated with @Component, @Service, @Repository and @Controller. Or @Bean (in @Cofiguration class).
 - Check if any of them is an abstract class
