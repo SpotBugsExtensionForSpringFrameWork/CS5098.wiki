@@ -22,6 +22,36 @@ public class InvalidInitExampleBean {
     }
 }
 ```
+```java
+// Test code
+public class ConstructorMain {
+    public static void main(String[] args) throws ClassNotFoundException {
+        GenericApplicationContext ctx = new AnnotationConfigApplicationContext(AppConfig.class);
+        BeanA bean = (BeanA) ctx.getBean("beanA");
+    }
+}
+//------------------------------------------
+@Configuration
+@ComponentScan(basePackages = "com.example.demo.constructor")
+class AppConfig {}
+//------------------------------------------
+@Component
+public class BeanA {
+    BeanB beanB;
+
+    @Autowired
+    BeanC beanC;
+
+    @Autowired
+    public BeanA(BeanB beanB) {
+        this.beanB = beanB;
+        beanC.toString();
+    }
+}
+//-----------------------------------------
+@Component
+public class BeanB {}
+```
 
 ## Solutions
 - Solution 1: use @PostConstruct
