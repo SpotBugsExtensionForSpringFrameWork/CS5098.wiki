@@ -14,7 +14,7 @@
 
 
 ## Waiting List for theorization
-* [BugPatternName2 @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness2) 
+* [Using `new` operator to instantiate beans without autowired @Zhuoyang ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness2) 
 * [ BeanDefinitionOverrideException #BeansExceptions @YooChul @ZL](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness16) 
 * [ Violation of DB integrity constraint #JPA #Hibernate #Spring Data  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness17) 
 * [ DuplicateKeyException #JPA #Hibernate #Spring Data  @YooChul ](https://github.com/SpotBugsExtensionForSpringFrameWork/CS5098/wiki/Correctness19) 
