@@ -1,6 +1,6 @@
 
 Bug Pattern Type: DESTRUCTION_METHOD_DEFINED_ON_PROTOYPE_SCOPED_BEAN <br>
-Short Description: Do not define destruction method on the beans with prototype scope
+Short Description: Do not desire the destruction process in the prototype-scoped bean.
 
 ## Description 
 The life cycle of a bean goes through some steps: bean instantiation, dependency injection, bean creation life-cycle callback, and bean destruction life-cycle callbacks. The purpose of the final step is to shut down gracefully. During the step, Spring will not call the destruction method for those beans with prototype scope ([Spring framework defines 6 types of scopes:singleton, prototype, request, session, application, and websocket](https://www.baeldung.com/spring-bean-scopes)). Thus, destroy definitions such as `destroy()` in a bean + `destroy-method` attribute in an XML configuration file would not be called. <be>
@@ -112,10 +112,6 @@ class DestructiveBeanConfig {
 	}
 }
 ```
-
-
-## Solutions
-Do not desire the destruction process in the prototype-scoped bean.
 
 ## Reference List
 - Pro Spring 5, Ch 4 - section of "Hooking into Bean Destruction" (139 page)
