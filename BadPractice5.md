@@ -1,4 +1,4 @@
-Bug Pattern Type: INEFFICIENT_ENUMS_PERSISTENCE <br>
+Bug Pattern Type: INEFFICIENT_ORDINAL_ENUM_MAPPING <br>
 Short Description: Use @Enumerated(EnumType.STRING) over @Enumerated(EnumType.ORDINAL)
 
 ## Description & Theory
