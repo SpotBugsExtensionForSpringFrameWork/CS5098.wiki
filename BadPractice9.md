@@ -115,7 +115,7 @@ class DestructiveBeanConfig {
 
 
 ## Solutions
-Remove destroy-method if there are beans with prototype scope.
+Do not desire the destruction process in the prototype-scoped bean.
 
 ## Reference List
 - Pro Spring 5, Ch 4 - section of "Hooking into Bean Destruction" (139 page)
