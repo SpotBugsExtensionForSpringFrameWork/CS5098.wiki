@@ -1,3 +1,5 @@
+By referring [this](https://stackoverflow.com/questions/24723403/spring-3-2-annotation-autowiring-with-multiple-constructors), I realized that this coding error is not good for use.
+
 Bug pattern name: MULTIPLE_AUTOWIRED_CONSTRUCTOR <br>
 Short description: @Autowired annotation can be applied to only one of the constructor methods, when multiple constructors are used
 
