@@ -17,4 +17,5 @@ public void whenRetrievingMultipleColumns_thenIncorrectResultSetColumnCountExcep
 https://stackoverflow.com/questions/33008205/incorrectresultsetcolumncountexception-incorrect-column-count-expected-1-actu
 
 ## Reference List
-[baeldung - incorrect resultset column count exception](https://www.baeldung.com/nontransientdataaccessexception#1-incorrectresultsetcolumncountexception)
+- [baeldung - incorrect resultset column count exception](https://www.baeldung.com/nontransientdataaccessexception#1-incorrectresultsetcolumncountexception)
+- https://stackoverflow.com/questions/6917906/return-type-for-jdbctemplate-queryforlistsql-object-classtype
